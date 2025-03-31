@@ -1,13 +1,13 @@
-package ContactList.UserManger.project;
+package de.fhms.sweng.contactlist;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ProjectApplication {
+public class ContactlistApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ProjectApplication.class, args);
+		SpringApplication.run(ContactlistApplication.class, args);
 	}
 
 }

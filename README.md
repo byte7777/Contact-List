@@ -1,4 +1,4 @@
-# ContatlList+userManager
+# contactlist
 
 
 
@@ -15,14 +15,14 @@ Already a pro? Just edit this README.md and make it your own. Want to make it ea
 
 ```
 cd existing_repo
-git remote add origin https://git.fh-muenster.de/sweng/sweng_team09/contatllist-usermanager.git
+git remote add origin https://git.fh-muenster.de/sweng/sweng_team09/contactlist.git
 git branch -M main
 git push -uf origin main
 ```
 
 ## Integrate with your tools
 
-- [ ] [Set up project integrations](https://git.fh-muenster.de/sweng/sweng_team09/contatllist-usermanager/-/settings/integrations)
+- [ ] [Set up project integrations](https://git.fh-muenster.de/sweng/sweng_team09/contactlist/-/settings/integrations)
 
 ## Collaborate with your team
 

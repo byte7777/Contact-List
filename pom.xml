@@ -8,11 +8,11 @@
 		<version>3.4.4</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>ContactList.UserManger</groupId>
-	<artifactId>project</artifactId>
+	<groupId>de.fhms.sweng</groupId>
+	<artifactId>contactlist</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>project</name>
-	<description>MicroserviceProject</description>
+	<name>contactlist</name>
+	<description>contactlist ms</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -32,49 +32,63 @@
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter</artifactId>
+			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
-
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+<!-- Für automatische Pipeline (Anfang) -->
+<!-- Mithilfe von CI/DC Pipline soll später automatisch deployt werden
+	 Pipline überprüft nach jedem Deployment, ob Microservice auf Anfragen reagiert (Healthcheck)
+	 Damit dieser Endpunkt angeboten wird, muss die pom.xml die folgenden Dependencies haben -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency> <dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+<!-- Für Automatische Pipeline (Ende) -->
 	</dependencies>
 
 	<build>
-    <plugins>
-        <plugin>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-maven-plugin</artifactId>
-            <configuration>
-                <docker>
-                    <publishRegistry>
-                        <username>${docker.publishRegistry.username}</username>
-                        <password>${docker.publishRegistry.password}</password>
-                    </publishRegistry>
-                </docker>
-            </configuration>
-        </plugin>
-        <plugin>
-            <groupId>org.jacoco</groupId>
-            <artifactId>jacoco-maven-plugin</artifactId>
-            <version>0.8.11</version>
-            <executions>
-                <execution>
-                    <goals>
-                        <goal>prepare-agent</goal>
-                    </goals>
-                </execution>
-                <execution>
-                    <id>generate-code-coverage-report</id>
-                    <phase>test</phase>
-                    <goals>
-                        <goal>report</goal>
-                    </goals>
-                </execution>
-            </executions>
-        </plugin>
-    </plugins>
- </build>
+		<plugins>
+			<!-- hier durch kann die Deployment Pipeline später ein Docker Image meiner Anwendung speichern
+				 und das Werkzeug JaCoCo zu Ermittlung der Testabdeckung benutzen -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<docker>
+						<publishRegistry>
+							<username>${docker.publishRegistry.username}</username>
+							<password>${docker.publishRegistry.password}</password>
+						</publishRegistry>
+					</docker>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.jacoco</groupId>
+				<artifactId>jacoco-maven-plugin</artifactId>
+				<version>0.8.11</version>
+				<executions>
+					<execution>
+							<goals>
+								<goal>prepare-agent</goal>
+							</goals>
+						</execution>
+					<execution>
+					<id>generate-code-coverage-report</id>
+					<phase>test</phase>
+					<goals>
+						<goal>report</goal>
+					</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
 </project>

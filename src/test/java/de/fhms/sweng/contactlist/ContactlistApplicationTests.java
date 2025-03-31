@@ -1,10 +1,10 @@
-package ContactList.UserManger.project;
+package de.fhms.sweng.contactlist;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ProjectApplicationTests {
+class ContactlistAlicationTests {
 
 	@Test
 	void contextLoads() {

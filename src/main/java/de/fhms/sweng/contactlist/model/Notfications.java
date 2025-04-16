@@ -1,5 +1,9 @@
 package de.fhms.sweng.contactlist.model;
 
-public class Notfications {
-//TODO
+public abstract class Notfications {
+
+    private String sender;
+    private String receiver;
+    private Integer timeStamp;
+
 }

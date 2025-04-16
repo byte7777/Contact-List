@@ -62,22 +62,19 @@ public class FriendList {
 
     //adds a friend to the List and returns it
     public void addFriend(User user) throws Exception{
-        if (user != null) {
-            friendList.add(user);
-        }
-        else {
+        if (user == null) {
             throw new Exception("Not found friend");
         }
+        friendList.add(user);
     }
 
      //removes a friend to the List and returns it
     public void removeFriend(User user) throws Exception{
-        if (user != null) {
-            friendList.remove(user);
-        }
-        else {
+        if (user == null) {
             throw new Exception("Not found friend");
-        } 
+        }
+        friendList.remove(user);
+        
     }
 
     

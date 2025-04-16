@@ -2,19 +2,23 @@ package de.fhms.sweng.contactlist.model;
 import java.util.Objects;
 
 import org.springframework.*;
-import org.springframework.boot.autoconfigure.domain.EntityScan; 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import jakarta.persistence.*;
 
 
 
-//TODO add @annotations !!
 
-//@Entity
+
+
+@Entity
+@Table(name = "users")
 public class User {
     
     //primative attributes
 
-    //@Id
-    //@GeneratedValue
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     protected int id; 
     protected String firstname;
     protected String lastname;
@@ -22,33 +26,40 @@ public class User {
     protected String birthday; 
     protected String number;
     protected String email;
+    protected String password; 
     protected String notes; 
 
     //attributes with dep of other classes
-    protected Address address;
-    protected FriendList friendList;
-    protected Notfications notfiy;
+   // @Autowired
+    //@OneToMany
+    ////protected FriendList friendList;
+    
+ 
+    //@Autowired
+    //protected Notfications notfiy;
 
+    public User() {}
     
     //basis construtor 
-    public User(String firstname, int age) {
-        this.firstname = firstname;
-        this.age = age;
-    }
-
-    public User(int id, String firstname, String lastname, int age, String birthday, String number, String email,
-            String notes, Address address, FriendList friendList, Notfications notfiy) {
-        this.id = id;
+    public User(String firstname, String lastname, int age) {
         this.firstname = firstname;
         this.lastname = lastname;
         this.age = age;
-        this.birthday = birthday;
-        this.number = number;
-        this.email = email;
-        this.notes = notes;
-        this.address = address;
-        this.friendList = friendList;
-        this.notfiy = notfiy;
+    }
+
+    @Autowired
+    public User(Builder builder) {
+        this.id = builder.id;
+        this.firstname = builder.firstname;
+        this.lastname = builder.lastname;
+        this.age = builder.age;
+        this.birthday = builder.birthday;
+        this.number = builder.number;
+        this.email = builder.email;
+        this.notes = builder.notes;
+      //  this.address = builder.address;
+       // this.friendList = builder.friendList;
+      //  this.notfiy = builder.notfiy;
     }
 
     //get & setter
@@ -92,18 +103,19 @@ public class User {
     public String getEmail() {
         return email;
     }
-    public void setEmail(String email) {
+    public User setEmail(String email) {
         this.email = email;
-    }
+        return this;
+        }
     public String getNotes() {
         return notes;
     }
     public void setNotes(String notes) {
         this.notes = notes;
     }
-    public Address getAddress() {
-        return address;
-    }
+  //  public Address getAddress() {
+   //     return address; }
+   /* 
     public void setAddress(Address address) {
         this.address = address;
     }
@@ -119,7 +131,7 @@ public class User {
     public void setNotfiy(Notfications notfiy) {
         this.notfiy = notfiy;
     }
-
+    */
 
     //other java stuff 
     @Override
@@ -134,9 +146,9 @@ public class User {
         result = prime * result + ((number == null) ? 0 : number.hashCode());
         result = prime * result + ((email == null) ? 0 : email.hashCode());
         result = prime * result + ((notes == null) ? 0 : notes.hashCode());
-        result = prime * result + ((address == null) ? 0 : address.hashCode());
-        result = prime * result + ((friendList == null) ? 0 : friendList.hashCode());
-        result = prime * result + ((notfiy == null) ? 0 : notfiy.hashCode());
+     //   result = prime * result + ((address == null) ? 0 : address.hashCode());
+      //  result = prime * result + ((friendList == null) ? 0 : friendList.hashCode());
+      //  result = prime * result + ((notfiy == null) ? 0 : notfiy.hashCode());
         return result;
     }
     @Override
@@ -182,7 +194,7 @@ public class User {
                 return false;
         } else if (!notes.equals(other.notes))
             return false;
-        if (address == null) {
+  /*      if (address == null) {
             if (other.address != null)
                 return false;
         } else if (!address.equals(other.address))
@@ -196,16 +208,24 @@ public class User {
             if (other.notfiy != null)
                 return false;
         } else if (!notfiy.equals(other.notfiy))
-            return false;
+            return false; */ 
         return true;
     }
+    /* 
     @Override
     public String toString() {
         return "User [id=" + id + ", firstname=" + firstname + ", lastname=" + lastname + ", age=" + age + ", birthday="
-                + birthday + ", number=" + number + ", email=" + email + ", notes=" + notes + ", address=" + address
-                + ", friendList=" + friendList + ", notfiy=" + notfiy + "]";
+                + birthday + ", number=" + number + ", email=" + email + ", notes=" + notes + ", address=" 
+                , address="  + address + ", friendList=" + friendList + ", notfiy=" + notfiy + "]";
     } 
+    */
 
+    @Override
+    public String toString() {
+        return "User [id=" + id + ", firstname=" + firstname + ", lastname=" + lastname + ", age=" + age + ", birthday="
+                + birthday + ", number=" + number + ", email=" + email + ", password=" + password + ", notes=" + notes
+                + "]";
+    }
 
     
     

@@ -1,0 +1,9 @@
+Was noch gemacht werden muss (bis auf natürlich alles auf aktuellen stand der VL bringen)
+
+Stand der Projekt im bezug auf vgl mit der VL: 6
+
+Was gemacht werdne muss: 
+1. Annotationen
+2. many to many usw klären
+3. einzelne Methoden 
+4. Objektintialisierung noch überdenken so blöd wie jetzt ?

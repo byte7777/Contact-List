@@ -1,14 +1,11 @@
 package de.fhms.sweng.contactlist.model;
+import java.util.List;
 import java.util.Objects;
 
 import org.springframework.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import jakarta.persistence.*;
-
-
-
-
 
 
 @Entity
@@ -32,7 +29,7 @@ public class User {
     //attributes with dep of other classes
    // @Autowired
     //@OneToMany
-    ////protected FriendList friendList;
+    protected FriendList friendList;
     
  
     //@Autowired
@@ -58,7 +55,7 @@ public class User {
         this.email = builder.email;
         this.notes = builder.notes;
       //  this.address = builder.address;
-       // this.friendList = builder.friendList;
+       //this.friendList = builder.friendList;
       //  this.notfiy = builder.notfiy;
     }
 
@@ -115,16 +112,16 @@ public class User {
     }
   //  public Address getAddress() {
    //     return address; }
-   /* 
-    public void setAddress(Address address) {
-        this.address = address;
-    }
+   
+   // public void setAddress(Address address) {
+  //      this.address = address;
+ //   }
     public FriendList getFriendList() {
         return friendList;
     }
     public void setFriendList(FriendList friendList) {
         this.friendList = friendList;
-    }
+    } /* 
     public Notfications getNotfiy() {
         return notfiy;
     }

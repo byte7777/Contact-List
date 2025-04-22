@@ -1,6 +1,9 @@
 package de.fhms.sweng.contactlist.model;
 
 import java.util.List;
+import de.fhms.sweng.contactlist.Exception.*;
+
+import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 
 public class FriendList {
 
@@ -63,7 +66,7 @@ public class FriendList {
     //adds a friend to the List and returns it
     public void addFriend(User user) throws Exception{
         if (user == null) {
-            throw new Exception("Not found friend");
+            throw new NotFoundException();
         }
         friendList.add(user);
     }

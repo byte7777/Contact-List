@@ -1,0 +1,85 @@
+import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.*;
+import org.springframework.data.domain.Example;
+
+import de.fhms.sweng.contactlist.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.Exception.UserAlreadyExisits;
+import de.fhms.sweng.contactlist.Service.UserService;
+import de.fhms.sweng.contactlist.Model.User;
+import de.fhms.sweng.contactlist.Repository.UserRepository;
+
+@SpringBootTest
+public class UserServiceTest {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @InjectMocks
+    private UserService userService;
+
+    private User user;
+
+    @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+        user = new User();
+        user.setId(1L);
+        user.setUsername("max");
+        user.setEmail("max@example.com");
+    }
+
+    // Test für saveUser
+    @Test
+    public void testSaveUser_UserIsNull_ThrowsNotFoundException() {
+        User nullUser = null;
+        assertThrows(NotFoundException.class, () -> userService.saveUser(nullUser));
+    }
+
+    @Test
+    public void testSaveUser_UserAlreadyExists_ThrowsUserAlreadyExistsException() {
+        // Setze das Verhalten von exists() auf true
+        when(userRepository.exists(Example.of(user))).thenReturn(true);
+
+        assertThrows(UserAlreadyExisits.class, () -> userService.saveUser(user));
+    }
+
+    @Test
+    public void testSaveUser_UserDoesNotExist_SuccessfullySaved() throws UserAlreadyExisits, NotFoundException {
+        // Setze das Verhalten von exists() auf false
+        when(userRepository.exists(Example.of(user))).thenReturn(false);
+        
+        userService.saveUser(user);
+        
+        // Überprüfen, ob save aufgerufen wurde
+        verify(userRepository, times(1)).save(user);
+    }
+
+    // Test für deleteUserById
+    @Test
+    public void testDeleteUserById_IdIsNull_ThrowsNotFoundException() {
+        assertThrows(NotFoundException.class, () -> userService.deleteUserById(null));
+    }
+
+    @Test
+    public void testDeleteUserById_UserNotFound_ThrowsNotFoundException() {
+        // Setze das Verhalten von existsById auf false
+        when(userRepository.existsById(user.getId())).thenReturn(false);
+
+        assertThrows(NotFoundException.class, () -> userService.deleteUserById(user.getId()));
+    }
+
+    @Test
+    public void testDeleteUserById_UserExists_SuccessfullyDeleted() throws NotFoundException {
+        // Setze das Verhalten von existsById auf true
+        when(userRepository.existsById(user.getId())).thenReturn(true);
+
+        userService.deleteUserById(user.getId());
+
+        // Überprüfen, ob deleteById aufgerufen wurde
+        verify(userRepository, times(1)).deleteById(user.getId());
+    }
+}

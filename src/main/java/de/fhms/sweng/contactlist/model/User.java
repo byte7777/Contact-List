@@ -16,7 +16,7 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    protected int id; 
+    protected Long id; 
     protected String firstname;
     protected String lastname;
     protected int age; 
@@ -27,13 +27,17 @@ public class User {
     protected String notes; 
 
     //attributes with dep of other classes
-   // @Autowired
-    //@OneToMany
+    @Autowired
     protected FriendList friendList;
     
- 
     //@Autowired
     //protected Notfications notfiy;
+
+
+    //db ref stuff
+    @OneToMany(mappedBy = "users")
+    private List<FriendList> friendListDB;
+
 
     public User() {}
     
@@ -61,10 +65,10 @@ public class User {
 
     //get & setter
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
     public String getFirstname() {
@@ -135,7 +139,7 @@ public class User {
     public int hashCode() {
         final int prime = 31;
         int result = 1;
-        result = prime * result + id;
+        result = prime * result;
         result = prime * result + ((firstname == null) ? 0 : firstname.hashCode());
         result = prime * result + ((lastname == null) ? 0 : lastname.hashCode());
         result = prime * result + age;

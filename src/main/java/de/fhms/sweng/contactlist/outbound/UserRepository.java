@@ -10,6 +10,9 @@ import de.fhms.sweng.contactlist.model.User;
 public interface UserRepository extends JpaRepository<User, Integer> {
     
     //basic functions
+    User findById(Long id);
+    boolean existsById(Long id);
+    void deleteById(Long id);
     User findByfirstname(String name);
     User findBylastname(String name);
     User findByage(Integer age);
@@ -17,6 +20,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     User findBynumber(String number);
     User findByemail(String email);
     User findBynotes(String notes);
+   
 
     //custom qurreys
 

@@ -2,17 +2,32 @@ package de.fhms.sweng.contactlist.model;
 
 import java.util.List;
 import de.fhms.sweng.contactlist.Exception.*;
-
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 
+@Entity
 public class FriendList {
 
-    private List<User> friendList;
+    //for DB 
+    //ref to User -> many User can have 1 Friendlist
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user; 
 
-
-    //constructor
-    public FriendList(List<User> friendList) {
-        this.friendList = friendList;
+    @Id
+    @GeneratedValue
+    private Long id;
+    
+        private List<User> friendList;
+    
+        //constructor
+        public FriendList(List<User> friendList) {
+            this.friendList = friendList;
     }
 
     //getter/setter

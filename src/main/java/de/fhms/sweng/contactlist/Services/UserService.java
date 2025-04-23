@@ -23,7 +23,8 @@ public class UserService {
         return userRepository.findAll();
     }
 
-    
+    //TO DO
+    //Wirft keine Expection ? also (Example.of(user)) ist scheisse 
     public void saveUser(User user) throws NotFoundException, UserAlreadyExisits{
         //if given User is null
         if (user == null)  throw new NotFoundException("User not Found"); 

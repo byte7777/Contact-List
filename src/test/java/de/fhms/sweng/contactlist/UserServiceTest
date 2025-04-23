@@ -12,7 +12,7 @@ import de.fhms.sweng.contactlist.Service.UserService;
 import de.fhms.sweng.contactlist.Model.User;
 import de.fhms.sweng.contactlist.Repository.UserRepository;
 
-@SpringBootTest
+@DataJpaTest
 public class UserServiceTest {
 
     @Mock

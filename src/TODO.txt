@@ -10,3 +10,4 @@ Was gemacht werdne muss:
 5. Maybe FriendList als eigene Entity is a bit too much ?? -> Weil die Ref kann auch via der User Klasse gehandelt werden, 
 und muss nicht unbedingt via einer Eignen Klasse gemacht werden 
 6. @EmendetEntity (oder so) nochma anschauen für @ManyTOMany/OneToOne usw beziehung anschauen -> damit nimmt jpa die Ref raus für die Tabellen 
+7. Testklassen mal nachschauen die gehen irgendwie net ???

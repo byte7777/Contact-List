@@ -1,4 +1,5 @@
 package de.fhms.sweng.contactlist.model;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -11,6 +12,14 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "users")
 public class User {
+
+    
+
+    //db ref stuff
+    //One User can one FriendList
+    @OneToOne(mappedBy = "user")
+    private FriendList friendList;  // Jeder User hat eine FriendList
+
     
     //primative attributes
 
@@ -27,16 +36,11 @@ public class User {
     protected String notes; 
 
     //attributes with dep of other classes
-    @Autowired
-    protected FriendList friendList;
+    //
+    // -->
     
     //@Autowired
     //protected Notfications notfiy;
-
-
-    //db ref stuff
-    @OneToMany(mappedBy = "users")
-    private List<FriendList> friendListDB;
 
 
     public User() {}

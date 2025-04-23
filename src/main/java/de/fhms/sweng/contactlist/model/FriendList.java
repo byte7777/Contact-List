@@ -1,40 +1,54 @@
 package de.fhms.sweng.contactlist.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import de.fhms.sweng.contactlist.Exception.*;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
+import de.fhms.sweng.contactlist.Exception.*;
 
 @Entity
 public class FriendList {
 
     //for DB 
-    //ref to User -> many User can have 1 Friendlist
-    @ManyToOne
+    //ref to User -> one User can have 1 Friendlist
+    @OneToOne
     @JoinColumn(name = "user_id")
-    private User user; 
+    private User user;  // Jeder User hat eine FriendList
+
+    
+    //normal attribues: 
 
     @Id
     @GeneratedValue
     private Long id;
     
-        private List<User> friendList;
-    
-        //constructor
-        public FriendList(List<User> friendList) {
-            this.friendList = friendList;
+    @ManyToMany
+    @JoinTable(
+        name = "user_friends",
+        joinColumns = @JoinColumn(name = "friendlist_id"),
+        inverseJoinColumns = @JoinColumn(name = "user_id"))
+    private List<User> friendList;  // Liste der Freunde des Users
+  
+
+    //getter/setter & constructor & java stuff
+
+       //constructor
+     public FriendList(List<User> friendList) {
+        this.friendList = friendList;
+}
+    public FriendList(){ 
     }
 
-    //getter/setter
-
-    public FriendList() {
-        //TODO Auto-generated constructor stub
-    }
 
     public List<User> getFriendList() {
         return friendList;
@@ -79,17 +93,17 @@ public class FriendList {
 
 
     //adds a friend to the List and returns it
-    public void addFriend(User user) throws Exception{
+    public void addFriend(User user) throws de.fhms.sweng.contactlist.Exception.NotFoundException {
         if (user == null) {
-            throw new NotFoundException();
+            throw new de.fhms.sweng.contactlist.Exception.NotFoundException("User is null");
         }
         friendList.add(user);
     }
 
      //removes a friend to the List and returns it
-    public void removeFriend(User user) throws Exception{
+    public void removeFriend(User user) throws de.fhms.sweng.contactlist.Exception.NotFoundException{
         if (user == null) {
-            throw new Exception("Not found friend");
+            throw new de.fhms.sweng.contactlist.Exception.NotFoundException("User is null");
         }
         friendList.remove(user);
         

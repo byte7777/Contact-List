@@ -1,0 +1,79 @@
+UserService:
+Die getFristNameByUser usw. mehtodne machen kein sinn, weil man das objekt ja so oder so hat, und man keine db aufrufe machen muss -> entfernen
+Man könnte noch Filter hinzufügen für bstm suche 
+
+UserRepository:
+Wenn in db ein Feld NULL ist, wird in java auch null gemachtr
+
+
+Das meinte chatGBT zur Frage: 
+Was ist besser den User direkt via einer Update methode anzupassen oder sich den user zu holen und das intern anpassen und ihn dann wieder uu speichern?
+//also ob es besser ist den User erst aus der db zu holen und dann anzupassen und danach wieder zu speichern oder das eben via ner updated statement via sql eben zu machen?
+
+
+Das ist eine sehr gute und wichtige Frage! 🤔
+Beide Ansätze haben ihre Vor- und Nachteile. Lass uns das einmal detailliert durchgehen, damit du den besten Ansatz für deinen Fall findest.
+1. Direktes Update mit einer @Modifying-Methode (ohne Entity laden)
+Beispiel:
+
+@Transactional
+@Modifying
+@Query("UPDATE User u SET u.firstName = :newFirstName WHERE u.id = :id")
+int updateFirstNameById(@Param("id") int id, @Param("newFirstName") String newFirstName);
+
+Vorteile:
+
+    Performance: Das Update ist schnell und effizient, weil du nur das benötigte Feld in der Datenbank änderst, ohne das gesamte User-Objekt aus der DB zu laden.
+
+    Weniger Datenverkehr: Du musst das User-Objekt nicht durch die Anwendung und DB transportieren, was bei großen Entitäten vorteilhaft sein kann.
+
+    Schnellere Ausführung: Wenn du nur ein Feld ändern möchtest, ist es effizienter, eine reine Update-Abfrage zu machen, anstatt das ganze Objekt zu laden und wieder zu speichern.
+
+Nachteile:
+
+    Keine Validierungen: Du kannst keine Validierungen oder komplexe Logik durchführen, bevor du den Wert änderst (z.B. prüfend, ob der Name gültig ist, oder ob der User in einer bestimmten State ist).
+
+    Keine Synchronisation mit dem Entity-Manager: Falls du nach dem Update weitere Änderungen am User-Objekt in deinem Code machst, wird der Entity-Manager diese Änderungen möglicherweise nicht direkt erkennen, weil er das User-Objekt nie geladen hat.
+
+2. Den User Laden, Anpassen und Wieder Speichern
+Beispiel:
+
+User user = userRepository.findById(id)
+    .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
+
+user.setFirstName(newFirstName);
+userRepository.save(user);
+
+Vorteile:
+
+    Flexibilität: Du hast das gesamte User-Objekt zur Verfügung, kannst also neben dem firstName auch andere Felder ändern und dabei mehr Logik oder Validierungen anwenden.
+
+    Validierungen und Business-Logik: Du kannst sicherstellen, dass alle Business-Regeln und Validierungen korrekt angewendet werden, bevor du das Objekt speicherst (z.B. prüfen, ob der Vorname überhaupt gültig ist).
+
+    Automatische Synchronisation mit EntityManager: Das Objekt ist bereits im Entity-Manager, sodass Änderungen automatisch erkannt werden, und du musst dich nicht um die Persistenz kümmern.
+
+Nachteile:
+
+    Performance: Du musst das komplette User-Objekt aus der Datenbank laden, was zusätzliche Ressourcen verbraucht (besonders bei sehr großen Entitäten).
+
+    Datenverkehr: Wenn du nur ein Feld ändern möchtest, ist dies weniger effizient, da du mehr Daten durch die Anwendung transportierst, als du benötigst.
+
+    Doppelte Operationen: Es gibt eine zusätzliche save()-Operation, die den Datensatz wieder in der DB speichert, was in manchen Fällen zu unnötigen Schreibvorgängen führen kann.
+
+Wann solltest du welchen Ansatz wählen?
+Szenario	Besserer Ansatz
+Einzelne Felder schnell ändern (z.B. Vorname, Nachname, Status)	@Modifying-Methode (Direct Update) → Performance ist entscheidend, du brauchst keine Geschäftslogik.
+Komplexe Logik, Validierungen oder mehrere Felder gleichzeitig ändern	Entity laden, anpassen, speichern → Du brauchst Flexibilität und Validierungen, und möchtest sicherstellen, dass das gesamte Objekt konsistent bleibt.
+Empfehlung:
+
+    Wenn du nur ein Feld wie den firstName änderst und keine komplexen Logiken oder Validierungen brauchst, dann ist direktes Update via @Modifying die performantere und effizientere Wahl.
+
+    Wenn du mehrere Felder ändern willst oder die Daten validieren oder eine Komplexe Geschäftslogik anwenden möchtest, dann ist das Laden, Anpassen und Speichern des gesamten Objekts die bessere Wahl.
+
+Fazit:
+
+    Direktes Update: Ideal, wenn du nur ein Feld ändern musst und keine komplexe Logik erforderlich ist.
+
+    Entity laden und speichern: Besser, wenn du mehrere Felder ändern, Validierungen durchführen oder komplexe Logik anwenden möchtest.
+
+Möchtest du, dass ich dir ein Beispiel für eine mehrstufige Validierung zeige, wenn du das User-Objekt lädst und speicherst? 🚀

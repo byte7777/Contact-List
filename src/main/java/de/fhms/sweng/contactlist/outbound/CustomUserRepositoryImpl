@@ -1,0 +1,12 @@
+@Repository
+public class CustomUserRepositoryImpl implements CustomUserRepository {
+
+    @Autowired
+    private EntityManager em;
+
+    @Transactional
+    @Override
+    public void someCustomMethod(User user) {
+        // Deine eigene Logik hier
+    }
+}

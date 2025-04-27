@@ -54,19 +54,7 @@ public class UserServiceJpaTest {
     public void testSaveUser_NullUser_ThrowsNotFoundException() {
         assertThrows(NotFoundException.class, () -> userService.saveUser(null));
     }
-/* 
-    @Test
-    public void testSaveUser_NullUser_ThrowsNotFoundException2.0 () {
-    try {
-        userService.saveUser(null);
-        fail("❌ Es wurde keine NotFoundException geworfen!");
-    } catch (NotFoundException e) {
-        System.out.println("✅ Erwartete NotFoundException wurde geworfen.");
-    } catch (Exception e) {
-        fail("❌ Unerwartete Exception: " + e.getClass().getSimpleName());
-    }
-}
-    */
+
 
 @Test
 public void testsaveUser_NullUser() throws UserAlreadyExisits {

@@ -4,10 +4,17 @@ Stand der Projekt im bezug auf vgl mit der VL: 6
 
 Was gemacht werdne muss: 
 1. Annotationen
-2. many to many usw klären --> FriendList zu User 1:1 -> 1 User kann 1 FriendList haben
+2. many to many usw klären --> FriendList zu User 1:1 -> 1 User kann 1 FriendList haben ###### gelöst!
 3. einzelne Methoden 
 4. Objektintialisierung noch überdenken so blöd wie jetzt ?
 5. Maybe FriendList als eigene Entity is a bit too much ?? -> Weil die Ref kann auch via der User Klasse gehandelt werden, 
 und muss nicht unbedingt via einer Eignen Klasse gemacht werden 
 6. @EmendetEntity (oder so) nochma anschauen für @ManyTOMany/OneToOne usw beziehung anschauen -> damit nimmt jpa die Ref raus für die Tabellen 
 7. Testklassen mal nachschauen die gehen irgendwie net ???
+8. Man könnte in der UserRepository noch custom querrys für updates hinzufügen
+9. Wie manged man das mit dem Password?
+10. in der FriendListServvice noch mal die Mehtoden addFriendToFriendList und removeFr... anschauen weil nicht typsicher 
+11. die exption nachrichten noch sinnvoll anpassen!!
+12. Kommentare für die Beschreibung der Methoden 
+13. Methoden für Filter machen für sachen die ähnlich sind 
+14. 2 und 3 namen noch hinzufügen -> das am besten generisch machen ??

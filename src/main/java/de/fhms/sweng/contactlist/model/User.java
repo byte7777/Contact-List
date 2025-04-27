@@ -25,10 +25,10 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    protected Long id; 
+    protected int id; 
     protected String firstname;
     protected String lastname;
-    protected int age; 
+    protected int age;  //vielleicht age usw. als -1 deklaieren damit dass für validierung machen kann? 
     protected String birthday; 
     protected String number;
     protected String email;
@@ -54,7 +54,7 @@ public class User {
 
     @Autowired
     public User(Builder builder) {
-        this.id = builder.id;
+        this.id = (int) builder.id;
         this.firstname = builder.firstname;
         this.lastname = builder.lastname;
         this.age = builder.age;
@@ -69,10 +69,10 @@ public class User {
 
     //get & setter
 
-    public Long getId() {
+    public int getId() {
         return id;
     }
-    public void setId(Long id) {
+    public void setId(int id) {
         this.id = id;
     }
     public String getFirstname() {
@@ -232,6 +232,11 @@ public class User {
                 + "]";
     }
 
+
+    //TODO
+    //Noch Validierungsmehtoden für email, age und brithday usw machen
+    //auch hinzu dass umlaute ä,ö,ü usw nicht erlaubt sind !
+    //TODO
     
     
 

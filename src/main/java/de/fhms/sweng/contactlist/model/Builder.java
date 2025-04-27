@@ -2,7 +2,7 @@ package de.fhms.sweng.contactlist.model;
 
 public class Builder {
 
-    public Long id;
+    public int id;
      public String firstname;
      public String lastname;
      public int age;
@@ -20,10 +20,10 @@ public class Builder {
     }
 
 
-    public Builder setId(Long id) {
-        this.id = id;
-        return this;
-    }
+   // public Builder setId(Long id) {
+  //      this.id = id;
+   //     return this;
+ //   }
 
     public Builder setFirstname(String firstname) {
         this.firstname = firstname;

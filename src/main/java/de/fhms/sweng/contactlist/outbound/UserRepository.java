@@ -1,16 +1,22 @@
 package de.fhms.sweng.contactlist.outbound;
 
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import de.fhms.sweng.contactlist.model.User;
 
-public interface UserRepository extends JpaRepository<User, Integer> {
+@Component
+public interface UserRepository extends JpaRepository<User, Integer>, CustomUserRepository {
     
     //basic functions
-    User findById(Long id);
+
+    //müsste noch die rückgabe anpasen 
     boolean existsById(Long id);
     void deleteById(Long id);
     User findByfirstname(String name);
@@ -20,15 +26,40 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     User findBynumber(String number);
     User findByemail(String email);
     User findBynotes(String notes);
-   
+    
+    //
+    //Custom querrys
+    //
 
-    //custom qurreys
 
-      //UPDATES 4 DB
-        /* 
-      @Modifying
-      @Query("UPDATE User u SET u.firstname = :firstname WHERE u.id = :id")
-      int updateFirstnameById(@Param("id") Long id, @Param("firstname") String firstname);
-      */
+        //
+        //Updates 4 db
+        //
+
+    //update firstname
+    @Transactional
+    @Modifying
+    @Query("UPDATE User u SET u.firstName = :newFirstName WHERE u.id = :id")
+    int updateFirstNameById(@Param("id") int id, @Param("newFirstName") String newFirstName);
+
+    //update lastname
+    @Transactional
+    @Modifying
+    @Query("UPDATE User u SET u.lastName = :newLastName WHERE u.id = :id")
+    int updateLastNameById(@Param("id") int id, @Param("newLastName") String newLastName);
+
+    //update frist and secend name
+    @Transactional
+    @Modifying
+    @Query("UPDATE User u SET u.firstName = :newFirstName, u.lastName = :newLastName WHERE u.id = :id")
+    int updateFirstAndLastNameById(@Param("id") int id, @Param("newFirstName") String newFirstName, @Param("newLastName") String newLastName);
+
+
+    //update age
+    @Transactional
+    @Modifying
+    @Query("UPDATE User u SET u.age = :newAge WHERE u.id = :id")
+    int updateAgeById(@Param("id") int id, @Param("newAge") int newAge);
+
 
 }

@@ -17,7 +17,7 @@ import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 import de.fhms.sweng.contactlist.Exception.*;
 
 @Entity
-public class FriendList {
+public class FriendList extends ArrayList<User> {
 
     //for DB 
     //ref to User -> one User can have 1 Friendlist
@@ -25,12 +25,9 @@ public class FriendList {
     @JoinColumn(name = "user_id")
     private User user;  // Jeder User hat eine FriendList
 
-    
-    //normal attribues: 
-
     @Id
     @GeneratedValue
-    private Long id;
+    private int id;
     
     @ManyToMany
     @JoinTable(
@@ -58,6 +55,12 @@ public class FriendList {
         this.friendList = friendList;
     }
 
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -89,6 +92,7 @@ public class FriendList {
     }
 
 
+
     //methods ! ------------------------------------------------------------------------------------------
 
 
@@ -107,6 +111,16 @@ public class FriendList {
         }
         friendList.remove(user);
         
+    }
+
+    public int getFriendListSize() {
+        return friendList.size();
+    }
+    public boolean isFriendListEmpty() {
+        return friendList.isEmpty();
+    }
+    public boolean isFriendInList(User user) {
+        return friendList.contains(user);
     }
 
     

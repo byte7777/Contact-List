@@ -17,4 +17,7 @@ und muss nicht unbedingt via einer Eignen Klasse gemacht werden
 11. die exption nachrichten noch sinnvoll anpassen!!
 12. Kommentare für die Beschreibung der Methoden 
 13. Methoden für Filter machen für sachen die ähnlich sind 
-14. 2 und 3 namen noch hinzufügen -> das am besten generisch machen ??
+14. 2 und 3 namen noch hinzufügen -> das am besten generisch machen ???
+15. Logging hinzufügen
+16: !!!!!!!!!!!! SUPER WICHTIG !!!!! ===> Bei UserService hinzufügen dass man sich anmelden, regrestieren, pw ändern !!!
+17: !!!!!!!!!!!! SUPER WICHTIG !!!!! ===> Bei FriendListService hinzufügen dass man FriendRequest machen kann und annehmen und ablehnen und status -> maybe via FriendRequest

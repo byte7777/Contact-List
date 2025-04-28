@@ -3,8 +3,8 @@ package de.fhms.sweng.contactlist;
 import de.fhms.sweng.contactlist.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.Exception.UserAlreadyExisits;
 import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.Services.UserService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-import de.fhms.sweng.contactlist.Services.UserService;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,6 +58,7 @@ public class UserServiceJpaTest {
 
 @Test
 public void testsaveUser_NullUser() throws UserAlreadyExisits {
+    System.err.println("test");
     try {
         userService.saveUser(null);
     } catch (NotFoundException e) {

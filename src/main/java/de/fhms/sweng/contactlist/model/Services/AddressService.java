@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.Services;
+package de.fhms.sweng.contactlist.model.Services;
 
 import org.springframework.stereotype.Service;
 

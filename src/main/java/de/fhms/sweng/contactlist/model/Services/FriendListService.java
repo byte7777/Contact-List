@@ -252,6 +252,9 @@ public class FriendListService {
         }
     }
     
+    
+
+    //TODO MAYBE: SameFriendList -> check if the friend is already in the friendlist 
     //TODO send/accept/rejectFriendRequest areFriends
 
 

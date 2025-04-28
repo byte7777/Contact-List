@@ -67,7 +67,7 @@ public class UserService {
      * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ...
      */ 
     public void deleteUserById(Long id) throws Exception, NotFoundException {
-        //TODO delete User from FriendList and Notfications asynchron communicate with the other classes and delete the user from there as well
+        LOGGER.trace("Started deleteUserById for user ID {}", id);
         //TODO delete User from Notfications asynchron communicate with the other classes and delete the user from there as well
         LOGGER.info("Attempting to delete user with ID {}", id);
         // if givben Id is null
@@ -378,7 +378,7 @@ public class UserService {
      */
     public User updateFirstNameById (int id, String newFristName) throws Exception, NotUpdatedExpetion {
         LOGGER.info("Attempting to update firstname for user ID {} to {}", id, newFristName);
-//tryed halt wieder ob er auf db zuugreifen kann und fehler werden halt unten gecatched, überprüft dann ob der das geupdetet hat
+    //tryed halt wieder ob er auf db zuugreifen kann und fehler werden halt unten gecatched, überprüft dann ob der das geupdetet hat
         try {
             int changedStatus = userRepository.updateFirstNameById(id, newFristName);
             if (changedStatus == 0) throw new NotUpdatedExpetion("Firstname was not updatet of the User with id: " + id); //wenn das 0 ist, dann hat er nichts geändert

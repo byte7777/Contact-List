@@ -10,6 +10,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -21,7 +22,7 @@ public class FriendList extends ArrayList<User> {
 
     //for DB 
     //ref to User -> one User can have 1 Friendlist
-    @OneToOne
+    @OneToOne(mappedBy = "friendList", cascade = CascadeType.ALL)
     @JoinColumn(name = "user_id")
     private User user;  // Jeder User hat eine FriendList
 

@@ -17,8 +17,13 @@ public class User {
 
     //db ref stuff
     //One User can one FriendList
-    @OneToOne(mappedBy = "user")
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL) // One User can have one FriendList
+    //add cascade = CascadeType.ALL to save the friendlist with the user
     private FriendList friendList;  // Jeder User hat eine FriendList
+
+    //One User can have one Address
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private Address address; // Jeder User hat eine Adresse
 
     
     //primative attributes

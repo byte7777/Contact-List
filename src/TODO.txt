@@ -21,3 +21,4 @@ und muss nicht unbedingt via einer Eignen Klasse gemacht werden
 15. Logging hinzufügen
 16: !!!!!!!!!!!! SUPER WICHTIG !!!!! ===> Bei UserService hinzufügen dass man sich anmelden, regrestieren, pw ändern !!!
 17: !!!!!!!!!!!! SUPER WICHTIG !!!!! ===> Bei FriendListService hinzufügen dass man FriendRequest machen kann und annehmen und ablehnen und status -> maybe via FriendRequest
+18: Noch Hinzu dass asynchron nachricht gesendet wird, wenn user oder adresse oder so gelöscht wird 

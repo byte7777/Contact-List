@@ -7,6 +7,8 @@ import java.util.List;
 //TODO MAybe noch ändern weil so komisch irgendwie
 public class FriendListDTO extends ArrayList<UserDTO> {
 
+    private int id;
+    private int userId;
     private List<UserDTO> friends;
 
     public FriendListDTO() {
@@ -27,5 +29,17 @@ public class FriendListDTO extends ArrayList<UserDTO> {
 
     public void removeFriend(UserDTO friend) {
         this.friends.remove(friend);
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getUserId() {
+        return this.userId;
+    }
+
+    public int getId() {
+        return this.id;
     }
 }

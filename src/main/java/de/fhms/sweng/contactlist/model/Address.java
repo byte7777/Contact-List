@@ -10,8 +10,8 @@ import jakarta.persistence.OneToOne;
 public class Address {
 
     @OneToOne(mappedBy = "address", cascade = CascadeType.ALL)
-    private User user; 
-    
+    private User user;
+
     @Id
     @GeneratedValue
     private int id;
@@ -102,7 +102,5 @@ public class Address {
         Address address = (Address) obj;
         return id == address.id;
     }
-
-
 
 }

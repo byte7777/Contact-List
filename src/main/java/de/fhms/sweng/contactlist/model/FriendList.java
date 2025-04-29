@@ -16,11 +16,27 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 
-import de.fhms.sweng.contactlist.model.ExceptionModel.*;
-
 @Entity
 public class FriendList extends ArrayList<User> {
 
+    @Id
+    @GeneratedValue
+    private int id;
+
+    // Ein User besitzt genau eine FriendList
+    @OneToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    // Liste der Freunde dieses Users
+    @ManyToMany
+    @JoinTable(
+        name = "user_friends",
+        joinColumns = @JoinColumn(name = "friendlist_id"),
+        inverseJoinColumns = @JoinColumn(name = "user_id"))
+    private List<User> friendList;
+
+    /* 
     //for DB 
     //ref to User -> one User can have 1 Friendlist
     @OneToOne(mappedBy = "friendList", cascade = CascadeType.ALL)
@@ -36,7 +52,7 @@ public class FriendList extends ArrayList<User> {
         name = "user_friends",
         joinColumns = @JoinColumn(name = "friendlist_id"),
         inverseJoinColumns = @JoinColumn(name = "user_id"))
-    private List<User> friendList;  // Liste der Freunde des Users
+    private List<User> friendList;  // Liste der Freunde des Users*/
   
 
     //getter/setter & constructor & java stuff
@@ -123,6 +139,14 @@ public class FriendList extends ArrayList<User> {
     }
     public boolean isFriendInList(User user) {
         return friendList.contains(user);
+    }
+    public FriendList getUser() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getUser'");
+    }
+    public void setUser(User user2) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'setUser'");
     }
 
     

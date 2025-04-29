@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
+import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.Notfications;
 import de.fhms.sweng.contactlist.model.User;
@@ -370,9 +371,31 @@ public class UserService {
     }
     */
 
-    public User getNotesById(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getNotesById'");
+    /**
+     * 
+     *Retrieves the Email of a user by their ID.
+     *
+     * @param id The ID of the user.
+     * @return The updated Notes
+     * @throws NotFoundException If the user is not found in the database.
+     * @throws Exception For unexpected database errors.
+     */
+    public String getNotesById(Integer id) throws Exception {
+        try {
+            User user = userRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("User not found with Id: " + id));
+
+            //notes are allowed to be null
+            String notes = user.getNotes();
+            return notes;
+    
+        } catch (NotFoundException e) { 
+            LOGGER.error("NotFoundException occurred while fetching notes for user ID {}: {}", id, e.getMessage(), e);
+            throw new NotFoundException("User does not have any Notes");
+        } catch (Exception e) {
+            LOGGER.error("Unexpected error occurred while fetching notes for user ID {}: {}", id, e.getMessage(), e);
+            throw new Exception(e.toString());
+        }
     }
 
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
@@ -383,6 +406,34 @@ public class UserService {
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
 
+
+    /**
+     * updates a user 
+     * @param id
+     * @param updatedUser
+     * @throws Exception
+     */
+    public void updateUser(int id, User updatedUser) throws Exception {
+    try {
+    User existingUser = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
+
+    // Optionales Mapping (nur wenn Werte gesetzt sind)
+    if (updatedUser.getFirstname() != null) existingUser.setFirstname(updatedUser.getFirstname());
+    if (updatedUser.getLastname() != null) existingUser.setLastname(updatedUser.getLastname());
+    if (updatedUser.getEmail() != null) existingUser.setEmail(updatedUser.getEmail());
+    if (updatedUser.getNumber() != null) existingUser.setNumber(updatedUser.getNumber());
+    if (updatedUser.getAge() == 0) existingUser.setAge(updatedUser.getAge());
+    if (updatedUser.getBirthday() != null) existingUser.setBirthday(updatedUser.getBirthday());
+    if (updatedUser.getNotes() != null) existingUser.setNotes(updatedUser.getNotes());
+
+    userRepository.save(existingUser);
+    } catch (Exception e) {
+        LOGGER.error("Failed to update firstname for user ID {}: {}", id, e.getMessage(), e);
+        e.printStackTrace();
+        throw new Exception(e.toString());
+        }
+}
   
     /**
      * find a certain user and change the firstname by changeing the name via a update querry ////
@@ -404,6 +455,37 @@ public class UserService {
             return userRepository.findById(id)
             .orElseThrow(() -> new Exception("User with id " + id + " not found after update.")); //wenn er aus der db den User NICHT findet
 
+//catch teil eig wie oben einfach        
+    } catch (Exception e) {
+        LOGGER.error("Failed to update firstname for user ID {}: {}", id, e.getMessage(), e);
+        e.printStackTrace();
+        throw new Exception(e.toString());
+        }
+    }
+
+     /**
+     * find a certain user and change the firstname by changeing the name via a update querry ////
+     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
+     * @param id the user with the id that gets a new name
+     * @param newFristName the new firstname
+     * @return the User with the updated name by reqeusting the updated user from the db
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
+     * @throws NotUpdatedExpetion when the db did not updatet the users firstname
+     *
+     */
+    public User updateFirstNameById2(int id, String newFristName) throws Exception, NotUpdatedExpetion {
+        LOGGER.info("Attempting to update firstname for user ID {} to {}", id, newFristName);
+    //tryed halt wieder ob er auf db zuugreifen kann und fehler werden halt unten gecatched, überprüft dann ob der das geupdetet hat
+        try {
+            User user =  userRepository.findById(id)
+            .orElseThrow(() -> new Exception("User with id " + id + " not found after update.")); //wenn er aus der db den User NICHT findet
+            
+            String oldName = user.getFirstname();
+            user.setFirstname(newFristName);
+            userRepository.save(user);
+            LOGGER.info("Saved new firstname for user ID {} from {] to {}", id, oldName, newFristName);
+            return user;
+            
 //catch teil eig wie oben einfach        
     } catch (Exception e) {
         LOGGER.error("Failed to update firstname for user ID {}: {}", id, e.getMessage(), e);
@@ -577,9 +659,21 @@ public class UserService {
         }
     }
 
-    public User updateNotesById(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getNotesById'");
+    public User updateNotesById(Integer id, String newNotes) throws Exception {
+        LOGGER.info("Attempting to update Notes for user ID {} to {}", id, newNotes);
+        try {
+            int changedStatus = userRepository.updateNotesById(id, newNotes);
+            if (changedStatus == 0) throw new NotUpdatedExpetion("Notes was not updatet of the User with id: " + id);
+            LOGGER.info("Successfully updated Notes for user ID {}", id);
+            return userRepository.findById(id)
+            .orElseThrow(() -> new Exception("User with id " + id + " not found after update.")); //wenn er aus der db den User NICHT findet
+
+//catch teil eig wie oben einfach        
+    } catch (Exception e) {
+        LOGGER.error("Failed to update Notes for user ID {}: {}", id, e.getMessage(), e);
+        e.printStackTrace();
+        throw new Exception(e.toString());
+        }
     }
 
     //TODO REGEISTER 

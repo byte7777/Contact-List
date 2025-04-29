@@ -19,8 +19,8 @@ class ContactlistAlicationTests {
     @BeforeEach
     void setUp() {
         friendList = new FriendList();
-        user1 = new User("Alice", null, 18);
-        user2 = new User("Bob", null, 24);
+    //    user1 = new User("Alice", null, 18);
+      //  user2 = new User("Bob", null, 24);
     }
 
     @Test

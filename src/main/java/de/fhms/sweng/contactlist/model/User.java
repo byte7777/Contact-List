@@ -12,9 +12,7 @@ import jakarta.persistence.*;
 @Entity
 @Table(name = "users")
 public class User {
-
-    
-
+    /* 
     //db ref stuff
     //One User can one FriendList
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL) // One User can have one FriendList
@@ -22,8 +20,17 @@ public class User {
     private FriendList friendList;  // Jeder User hat eine FriendList
 
     //One User can have one Address
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    @OneToOne(cascade = CascadeType.ALL)
     private Address address; // Jeder User hat eine Adresse
+    */
+
+    //One User can one FriendList
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private FriendList friendList;
+
+    //One User can have one Address
+    @OneToOne(cascade = CascadeType.ALL)
+    private Address address;
 
     
     //primative attributes
@@ -109,12 +116,12 @@ public class User {
     public void setNotes(String notes) {
         this.notes = notes;
     }
-  //  public Address getAddress() {
-   //     return address; }
-   
-   // public void setAddress(Address address) {
-  //      this.address = address;
- //   }
+    public Address getAddress() {
+        return address;
+    }
+    public void setAddress(Address address) {
+        this.address = address;
+    }
     public FriendList getFriendList() {
         return friendList;
     }
@@ -142,7 +149,7 @@ public class User {
         result = prime * result + ((number == null) ? 0 : number.hashCode());
         result = prime * result + ((email == null) ? 0 : email.hashCode());
         result = prime * result + ((notes == null) ? 0 : notes.hashCode());
-     //   result = prime * result + ((address == null) ? 0 : address.hashCode());
+        result = prime * result + ((address == null) ? 0 : address.hashCode());
       //  result = prime * result + ((friendList == null) ? 0 : friendList.hashCode());
       //  result = prime * result + ((notfiy == null) ? 0 : notfiy.hashCode());
         return result;
@@ -190,12 +197,12 @@ public class User {
                 return false;
         } else if (!notes.equals(other.notes))
             return false;
-  /*      if (address == null) {
+        if (address == null) {
             if (other.address != null)
                 return false;
         } else if (!address.equals(other.address))
             return false;
-        if (friendList == null) {
+  /*      if (friendList == null) {
             if (other.friendList != null)
                 return false;
         } else if (!friendList.equals(other.friendList))

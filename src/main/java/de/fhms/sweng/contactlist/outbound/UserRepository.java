@@ -40,44 +40,52 @@ public interface UserRepository extends JpaRepository<User, Integer>, CustomUser
     //update firstname
     @Transactional
     @Modifying
-    @Query("UPDATE User u SET u.firstName = :newFirstName WHERE u.id = :id")
-    int updateFirstNameById(@Param("id") int id, @Param("newFirstName") String newFirstName);
+    @Query("UPDATE User u SET u.firstName = :firstName WHERE u.id = :id")
+    int updateFirstNameById(@Param("id") int id, @Param("firstName") String firstName);
+    
 
     //update lastname
     @Transactional
     @Modifying
-    @Query("UPDATE User u SET u.lastName = :newLastName WHERE u.id = :id")
-    int updateLastNameById(@Param("id") int id, @Param("newLastName") String newLastName);
+    @Query("UPDATE User u SET u.lastName = :lastName WHERE u.id = :id")
+    int updateLastNameById(@Param("id") int id, @Param("lastName") String lastName);
 
-    //update frist and secend name
-    @Transactional
-    @Modifying
-    @Query("UPDATE User u SET u.firstName = :newFirstName, u.lastName = :newLastName WHERE u.id = :id")
-    int updateFirstAndLastNameById(@Param("id") int id, @Param("newFirstName") String newFirstName, @Param("newLastName") String newLastName);
+// update first and last name
+@Transactional
+@Modifying
+@Query("UPDATE User u SET u.firstName = :firstName, u.lastName = :lastName WHERE u.id = :id")
+int updateFirstAndLastNameById(@Param("id") int id, @Param("firstName") String firstName, @Param("lastName") String lastName);
 
-    //update age
-    @Transactional
-    @Modifying
-    @Query("UPDATE User u SET u.age = :newAge WHERE u.id = :id")
-    int updateAgeById(@Param("id") int id, @Param("newAge") int newAge);
+// update age
+@Transactional
+@Modifying
+@Query("UPDATE User u SET u.age = :age WHERE u.id = :id")
+int updateAgeById(@Param("id") int id, @Param("age") int age);
 
-       //update brithday
-       @Transactional
-       @Modifying
-       @Query("UPDATE User u SET u.birthday = :newBirthday WHERE u.id = :id")
-       int updateBirthdayById(@Param("id") int id, @Param("newBirthday") String birthday);
+// update birthday
+@Transactional
+@Modifying
+@Query("UPDATE User u SET u.birthday = :birthday WHERE u.id = :id")
+int updateBirthdayById(@Param("id") int id, @Param("birthday") String birthday);
 
-         //update number
-         @Transactional
-         @Modifying
-         @Query("UPDATE User u SET u.number = :newNumber WHERE u.id = :id")
-         int updateNumberById(@Param("id") int id, @Param("newNumber") String newNumber);
+// update number
+@Transactional
+@Modifying
+@Query("UPDATE User u SET u.number = :number WHERE u.id = :id")
+int updateNumberById(@Param("id") int id, @Param("number") String number);
 
-        //update email
-       @Transactional
-       @Modifying
-       @Query("UPDATE User u SET u.email = :newEmail WHERE u.id = :id")
-       int updateEmailById(@Param("id") int id, @Param("newEmail") String newEmail);
+// update email
+@Transactional
+@Modifying
+@Query("UPDATE User u SET u.email = :email WHERE u.id = :id")
+int updateEmailById(@Param("id") int id, @Param("email") String email);
+
+// update notes
+@Transactional
+@Modifying
+@Query("UPDATE User u SET u.notes = :notes WHERE u.id = :id")
+int updateNotesById(@Param("id") int id, @Param("notes") String notes);
+
 
 
 }

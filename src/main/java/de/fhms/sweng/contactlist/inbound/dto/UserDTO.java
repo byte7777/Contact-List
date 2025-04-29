@@ -40,6 +40,10 @@ public class UserDTO {
         this.password = password;
         this.notes = notes;
         this.friendListDTO = new FriendListDTO(); // Initialize with an empty FriendListDTO
+    } //TODO NOCH CON ANAPPSEN
+
+    public UserDTO() {
+    this.friendListDTO = new FriendListDTO(); // Initialize with an empty FriendListDTO        
     }
 
     // Getters and Setters
@@ -127,5 +131,10 @@ public class UserDTO {
                 ", email='" + email + '\'' +
                 ", notes='" + notes + '\'' +
                 '}';
+    }
+
+    public int getUserId() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getUserId'");
     }
 }

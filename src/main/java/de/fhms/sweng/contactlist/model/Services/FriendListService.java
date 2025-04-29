@@ -142,11 +142,11 @@ public class FriendListService {
      * @return The updated FriendList object.
      * @throws Exception If the user or new friends are null, or if the user is not found.
      */
-    public FriendList addManyUserToFriendListFromId(int id, User[] newFriends) throws Exception {
+    public FriendList addManyUserToFriendListFromId(int id, FriendList newFriends) throws Exception {
         LOGGER.info("Attempting to add multiple friends to the friend list of user with ID {}", id);
         try {
             //Check if user or friend is null and if user is already in the Friendlist
-            if (newFriends == null) throw new NotFoundException("User or newFriends is null");
+            if (friendList == null) throw new NotFoundException("User or newFriends is null");
 
             //find User via der Id und throwed halt ne Expcetion bei nem Fehler
             User user = userRepository.findById(id)

@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.Exception;
+package de.fhms.sweng.contactlist.model.ExceptionModel;
 
 public class UserAlreadyExisits extends Exception{
 

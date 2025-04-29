@@ -5,8 +5,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
-import de.fhms.sweng.contactlist.Exception.*;
 import de.fhms.sweng.contactlist.model.Address;
+import de.fhms.sweng.contactlist.model.ExceptionModel.*;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 

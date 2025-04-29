@@ -10,13 +10,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
-import de.fhms.sweng.contactlist.Exception.*;
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.Notfications;
 import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.ExceptionModel.*;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
-import de.fhms.sweng.contactlist.Exception.*;
 
 @Service
 public class UserService {
@@ -29,8 +28,11 @@ public class UserService {
     @Autowired
     private UserService userService;
 
-
-
+    //POST AND DELETE METHODS //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS 
+     //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS 
+      //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS 
+       //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS 
+        //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS  //POST AND DELETE METHODS 
     
     /**
      * Creates a new User. If the user is already in the db it throws a new UserAleradyExitits expetion and does NOT UPDATE the User!!
@@ -39,6 +41,7 @@ public class UserService {
      * @throws NotFoundException
      * @throws UserAlreadyExisits
      */ 
+    //TODO ADD JWT 
     public void registerUser(User user) throws NotFoundException, UserAlreadyExisits{
         //if given User is null
         if (user == null)  {
@@ -55,8 +58,10 @@ public class UserService {
         LOGGER.info("User with ID {} has been saved successfully", user.getId());
     }
 
-    public void loginUser(User user) throws NotFoundException, UserAlreadyExisits{
-        //TO DO
+    //TODO ADD JWT 
+    public User loginUser(User user) throws NotFoundException, UserAlreadyExisits{
+        //TODO
+        return null;
     }
 
     /**
@@ -66,19 +71,27 @@ public class UserService {
      * @throws NotFoundException when the user is not found in the db
      * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ...
      */ 
-    public void deleteUserById(Long id) throws Exception, NotFoundException {
+    //TODO ADD JWT 
+    public void deleteUserById(int id) throws Exception, NotFoundException {
         LOGGER.trace("Started deleteUserById for user ID {}", id);
         //TODO delete User from Notfications asynchron communicate with the other classes and delete the user from there as well
         LOGGER.info("Attempting to delete user with ID {}", id);
         // if givben Id is null
-        if (id == null) throw new NotFoundException("ID is null");
+        //if (id == null) throw new NotFoundException("ID is null");
 
         //if given User is not in db
+        try {
         if (!userRepository.existsById(id)) throw new NotFoundException("User not Found in DB");
 
         //delete User
         userRepository.deleteById(id);
         LOGGER.info("Successfully deleted user with ID {}", id);
+        } catch (NotFoundException e) {
+            throw new NotFoundException(e.toString());
+        } catch (Exception e) {
+            throw new Exception(e.toString()); 
+        }
+
     }
 
 
@@ -357,6 +370,11 @@ public class UserService {
     }
     */
 
+    public User getNotesById(Integer id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getNotesById'");
+    }
+
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
@@ -559,16 +577,21 @@ public class UserService {
         }
     }
 
+    public User updateNotesById(Integer id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getNotesById'");
+    }
+
     //TODO REGEISTER 
     //TODO CHANGE PW
     //TODO ANMELDUEN
 
 
     //test ding
-    public void testUser () {
+    /*public void testUser () {
         User user = new User("Ilyas", "Charrar", 36)
                         .setEmail("ilyas.charrar@test.com");
         user.setEmail("null");
-    }
+    }*/
 
 }

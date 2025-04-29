@@ -51,25 +51,11 @@ public class User {
     public User() {}
     
     //basis construtor 
-    public User(String firstname, String lastname, int age) {
+    public User(String firstname, String lastname, int age, String email) {
         this.firstname = firstname;
         this.lastname = lastname;
         this.age = age;
-    }
-
-    @Autowired
-    public User(Builder builder) {
-        this.id = (int) builder.id;
-        this.firstname = builder.firstname;
-        this.lastname = builder.lastname;
-        this.age = builder.age;
-        this.birthday = builder.birthday;
-        this.number = builder.number;
-        this.email = builder.email;
-        this.notes = builder.notes;
-      //  this.address = builder.address;
-       //this.friendList = builder.friendList;
-      //  this.notfiy = builder.notfiy;
+        this.email = email;
     }
 
     //get & setter

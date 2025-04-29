@@ -10,7 +10,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 
-import de.fhms.sweng.contactlist.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.UserService;
 
 

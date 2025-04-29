@@ -2,7 +2,7 @@ package de.fhms.sweng.contactlist.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import de.fhms.sweng.contactlist.Exception.*;
+
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
@@ -15,7 +15,8 @@ import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
-import de.fhms.sweng.contactlist.Exception.*;
+
+import de.fhms.sweng.contactlist.model.ExceptionModel.*;
 
 @Entity
 public class FriendList extends ArrayList<User> {
@@ -98,17 +99,17 @@ public class FriendList extends ArrayList<User> {
 
 
     //adds a friend to the List and returns it
-    public void addFriend(User user) throws de.fhms.sweng.contactlist.Exception.NotFoundException {
+    public void addFriend(User user) throws de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException {
         if (user == null) {
-            throw new de.fhms.sweng.contactlist.Exception.NotFoundException("User is null");
+            throw new de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException("User is null");
         }
         friendList.add(user);
     }
 
      //removes a friend to the List and returns it
-    public void removeFriend(User user) throws de.fhms.sweng.contactlist.Exception.NotFoundException{
+    public void removeFriend(User user) throws de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException{
         if (user == null) {
-            throw new de.fhms.sweng.contactlist.Exception.NotFoundException("User is null");
+            throw new de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException("User is null");
         }
         friendList.remove(user);
         

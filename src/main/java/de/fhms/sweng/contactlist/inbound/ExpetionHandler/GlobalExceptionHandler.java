@@ -106,6 +106,26 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
 
+
+    //FOR REFLECTOION ERRORS FOR UPDATING FOR THE GENERIC METHOD updateAttributeById in userService
+    @ExceptionHandler(IllegalAccessException.class)
+    public ResponseEntity<String> handleIllegalAccessException(IllegalAccessException ex) {
+    return ResponseEntity
+            .status(HttpStatus.INTERNAL_SERVER_ERROR)
+            .body("Auf ein Feld oder eine Methode konnte nicht zugegriffen werden: " + ex.getMessage());
+    }
+
+    //FOR REFLECTOION ERRORS FOR UPDATING FOR THE GENERIC METHOD updateAttributeById in userService
+    @ExceptionHandler(NoSuchFieldException.class)
+    public ResponseEntity<String> handleNoSuchFieldException(NoSuchFieldException ex) {
+    return ResponseEntity
+            .status(HttpStatus.BAD_REQUEST)
+            .body("Das angegebene Feld existiert nicht: " + ex.getMessage());
+    }
+
+
+
+    //FOR DB ERORRS
     @ExceptionHandler({
     DataIntegrityViolationException.class,
     DataAccessResourceFailureException.class,

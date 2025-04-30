@@ -28,9 +28,9 @@ und muss nicht unbedingt via einer Eignen Klasse gemacht werden
 17: !!!!!!!!!!!! SUPER WICHTIG !!!!! ===> Bei FriendListService hinzufügen dass man FriendRequest machen kann und annehmen und ablehnen und status -> maybe via FriendRequest
 18: Noch Hinzu dass asynchron nachricht gesendet wird, wenn user oder adresse oder so gelöscht wird 
 19: Bei UserService die Post/delete methoden noch richtig ausbauen 
-20: Die Expetions noch bei den Methoden richtig hinzufügen
-21: Expetions handling noch abändern, weil wenn in der Inbound schicht eine Expetions geworfen wird, dann bricht ganzer Service komplett ab 
-
+20: Die Expetions noch bei den Methoden richtig hinzufügen und abändern, dass das passt
+21: Expetions handling noch abändern, weil wenn in z.B der Inbound schicht eine Expetions geworfen wird, dann bricht ganzer Service komplett ab 
+22: 
 
 
 inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht:

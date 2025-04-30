@@ -10,13 +10,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
-import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.Exception.*;
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.Notfications;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.ExceptionModel.*;
+import de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException;
+import de.fhms.sweng.contactlist.model.ExceptionModel.UserAlreadyExisits;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
+
 
 @Service
 public class UserService {
@@ -413,27 +415,9 @@ public class UserService {
      * @param updatedUser
      * @throws Exception
      */
-    public void updateUser(int id, User updatedUser) throws Exception {
-    try {
-    User existingUser = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("User not found with id: " + id));
-
-    // Optionales Mapping (nur wenn Werte gesetzt sind)
-    if (updatedUser.getFirstname() != null) existingUser.setFirstname(updatedUser.getFirstname());
-    if (updatedUser.getLastname() != null) existingUser.setLastname(updatedUser.getLastname());
-    if (updatedUser.getEmail() != null) existingUser.setEmail(updatedUser.getEmail());
-    if (updatedUser.getNumber() != null) existingUser.setNumber(updatedUser.getNumber());
-    if (updatedUser.getAge() == 0) existingUser.setAge(updatedUser.getAge());
-    if (updatedUser.getBirthday() != null) existingUser.setBirthday(updatedUser.getBirthday());
-    if (updatedUser.getNotes() != null) existingUser.setNotes(updatedUser.getNotes());
-
-    userRepository.save(existingUser);
-    } catch (Exception e) {
-        LOGGER.error("Failed to update firstname for user ID {}: {}", id, e.getMessage(), e);
-        e.printStackTrace();
-        throw new Exception(e.toString());
-        }
-}
+ 
+       
+/*/
   
     /**
      * find a certain user and change the firstname by changeing the name via a update querry ////
@@ -445,7 +429,8 @@ public class UserService {
      * @throws NotUpdatedExpetion when the db did not updatet the users firstname
      *
      */
-    public User updateFirstNameById (int id, String newFristName) throws Exception, NotUpdatedExpetion {
+
+    /* */    public User updateFirstNameById (int id, String newFristName) throws Exception, NotUpdatedExpetion {
         LOGGER.info("Attempting to update firstname for user ID {} to {}", id, newFristName);
     //tryed halt wieder ob er auf db zuugreifen kann und fehler werden halt unten gecatched, überprüft dann ob der das geupdetet hat
         try {
@@ -461,9 +446,11 @@ public class UserService {
         e.printStackTrace();
         throw new Exception(e.toString());
         }
-    }
+ 
 
-     /**
+       */
+
+  /**
      * find a certain user and change the firstname by changeing the name via a update querry ////
      * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
      * @param id the user with the id that gets a new name
@@ -473,26 +460,23 @@ public class UserService {
      * @throws NotUpdatedExpetion when the db did not updatet the users firstname
      *
      */
-    public User updateFirstNameById2(int id, String newFristName) throws Exception, NotUpdatedExpetion {
+    public User updateFirstNameByI2d (int id, StringnewFristName) throws Exception, NotUpdatedExpetion {
         LOGGER.info("Attempting to update firstname for user ID {} to {}", id, newFristName);
     //tryed halt wieder ob er auf db zuugreifen kann und fehler werden halt unten gecatched, überprüft dann ob der das geupdetet hat
         try {
-            User user =  userRepository.findById(id)
-            .orElseThrow(() -> new Exception("User with id " + id + " not found after update.")); //wenn er aus der db den User NICHT findet
-            
-            String oldName = user.getFirstname();
-            user.setFirstname(newFristName);
+           ;
             userRepository.save(user);
             LOGGER.info("Saved new firstname for user ID {} from {] to {}", id, oldName, newFristName);
             return user;
-            
-//catch teil eig wie oben einfach        
+    
+
+//caustch teil eig wie oben einfach        
     } catch (Exception e) {
         LOGGER.error("Failed to update firstname for user ID {}: {}", id, e.getMessage(), e);
         e.printStackTrace();
         throw new Exception(e.toString());
         }
-    }
+    }   }
 
     /**
      * find a certain user and change the lastname by changeing the name via a update querry ////
@@ -682,10 +666,10 @@ public class UserService {
 
 
     //test ding
-    /*public void testUser () {
+    public void testUser () {
         User user = new User("Ilyas", "Charrar", 36)
                         .setEmail("ilyas.charrar@test.com");
         user.setEmail("null");
-    }*/
+    }
 
 }

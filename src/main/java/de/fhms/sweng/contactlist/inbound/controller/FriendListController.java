@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.inbound.controller;
 
 import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,16 +24,31 @@ public class FriendListController {
     
     private FriendListService FriendListService;
 
-    @PutMapping()
+    @PutMapping("/add-Friend")
     public FriendListDTO addFriendToFriendList(@PathVariable Integer id, @RequestBody UserDTO newFriend) {
-        try {
            FriendList friendList = this.FriendListService.addUserToFriendListFromId(id, userMapper.toEntity(newFriend));
            return FriendListMapper.toDTO(friendList);
-    } catch (NotFoundException e) {
-        throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage(), e);
+    }
+
+    @DeleteMapping("delete-Friend")
+    public void deleteFriendFromFriendLis(@PathVariable Integer id, @RequestBody UserDTO oldFriend) {
+        try {
+            this.FriendListService.deleteUserFromFriendListFromId(id, userMapper.toEntity(oldFriend));
+
+           
+        } catch (NotFoundException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, e.getMessage(), e);
         } catch (Exception e) {
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Unbekannter Fehler", e);
         }  
+        }
+
+
+
+
+
+
+
     }
 
     /*
@@ -46,4 +62,4 @@ public class FriendListController {
         }  
     }
      */
-}
+

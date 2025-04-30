@@ -17,6 +17,7 @@ public class FriendListMapper {
         return dto;
     }
 
+    //TODO DAS IST NOCH SO SCHEISSE 
     public static FriendList toEntity(UserDTO newFriend) {
         FriendList entity = new FriendList();
         User user = new User();

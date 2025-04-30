@@ -30,7 +30,7 @@ und muss nicht unbedingt via einer Eignen Klasse gemacht werden
 19: Bei UserService die Post/delete methoden noch richtig ausbauen 
 20: Die Expetions noch bei den Methoden richtig hinzufügen und abändern, dass das passt
 21: Expetions handling noch abändern, weil wenn in z.B der Inbound schicht eine Expetions geworfen wird, dann bricht ganzer Service komplett ab 
-22: 
+22: Notes nochmal neu ausbauen, das ist jetzt so blöd wie das ist -> weil jetzt jeder User eine globale Notiz liste hat 
 
 
 inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht:

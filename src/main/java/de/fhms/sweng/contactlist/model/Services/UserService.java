@@ -9,12 +9,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
-
-import de.fhms.sweng.contactlist.Exception.*;
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.Notfications;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException;
+import de.fhms.sweng.contactlist.model.ExceptionModel.NotUpdatedExpetion;
 import de.fhms.sweng.contactlist.model.ExceptionModel.UserAlreadyExisits;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -49,7 +48,7 @@ public class UserService {
         //if given User is null
         if (user == null)  {
             LOGGER.error("The given User is null");
-            throw new NotFoundException("User not Found, the User is null"); }
+            throw new NotFoundException("User not found inside the db"); }
 
         //if User is already existing 
         //example.of(user) => erstellt ein Query by example ---> sucht das Objekt mit allen nicht null feldern als Filter 
@@ -75,26 +74,16 @@ public class UserService {
      * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ...
      */ 
     //TODO ADD JWT 
-    public void deleteUserById(int id) throws Exception, NotFoundException {
+    public void deleteUserById(int id) throws NotFoundException {
         LOGGER.trace("Started deleteUserById for user ID {}", id);
         //TODO delete User from Notfications asynchron communicate with the other classes and delete the user from there as well
+        
+        //check if user exists in the db 
+        if (!userRepository.existsById(id)) throw new NotFoundException("User was not found inside DB");
         LOGGER.info("Attempting to delete user with ID {}", id);
-        // if givben Id is null
-        //if (id == null) throw new NotFoundException("ID is null");
-
-        //if given User is not in db
-        try {
-        if (!userRepository.existsById(id)) throw new NotFoundException("User not Found in DB");
-
         //delete User
         userRepository.deleteById(id);
         LOGGER.info("Successfully deleted user with ID {}", id);
-        } catch (NotFoundException e) {
-            throw new NotFoundException(e.toString());
-        } catch (Exception e) {
-            throw new Exception(e.toString()); 
-        }
-
     }
 
 
@@ -114,19 +103,12 @@ public class UserService {
      * @throws NotFoundException when the user is not found in the db
      * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ...
      */
-    public User getOneUserById(int id) throws Exception {
-        try { //seachers the User from the db
+    public User getOneUserById(int id) throws NotFoundException {
+        LOGGER.trace("Started getOneUserById for user ID {}", id);
+        //seachers the User from the db
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);
             return userRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("User with id " + id + " not found after update.")); //if the user is not found in the DB
-
-        //Catch Teil
-        } catch (NotFoundException e) { //wirft sofort error wenn die db nichts finded
-            e.printStackTrace();
-            throw new NotFoundException(e.toString());
-        } catch (Exception e){ 
-            e.printStackTrace();
-            throw new Exception(e.toString());
-        }
+            .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found after update inside the db")); //if the user is not found in the DB
     }
     
     /**
@@ -137,7 +119,7 @@ public class UserService {
     public List<User> getAllUsers() {
         LOGGER.info("Fetching all users from the database");
         return userRepository.findAll();
-    }
+    } //TODO REFOCTORE THIS METHOD
     
     /**
      *  searches the firstname from the Id of the User 
@@ -146,30 +128,21 @@ public class UserService {
      * @throws NotFoundException when the User is not found in the db
      * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ...
      */
-    public String getFirstNameById(int id) throws NotFoundException, Exception {
+    public String getFirstNameById(int id) throws NotFoundException {
         LOGGER.trace("started getFristNameById");
-        //tryed erstma ob der User gibt und wenn nix gibt wirf error
-        try {
+        
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);
+        //check if the User is inside the db
         User user = userRepository.findById(id) //man holt sich den User zunächst von Rep, macht also n Db aufruf
-        .orElseThrow(() -> new NotFoundException("User not found with id: " + id)); //wirft sofort error wenn die db nichts finded
+        .orElseThrow(() -> new NotFoundException("User not found iside the DB with id: " + id)); //wirft sofort error wenn die db nichts finded
 
         //if the first name is null und checkt dann halt (duh?!)
         String fn = user.getFirstname(); 
-        if (fn == null) throw new NotFoundException("User firstname is null"); 
-        LOGGER.info("GET-Request of Firstname of the User succesful with ID {}", user.getId());
-        return user.getFirstname(); //retrun dann halt das gewünschte objekt
+        if (fn == null) throw new NotFoundException("User firstname was not found inside the DB"); 
 
-        //wenn error halt zum Catchen
-        } catch (NotFoundException e) { //Wird das überhaupt aufgerufen ??, weil das ja nie geworfen werden kann???
-            LOGGER.error("GET-Request of Firstname of the User failed with ID {} doenst exisit", id); //zum loggen
-            e.printStackTrace();
-            throw new NotFoundException(e.toString());
-        } catch (Exception e) {
-            LOGGER.error("GET-Request of Firstname of the User failed with ID {}" + id, e);
-            e.printStackTrace();
-            throw new Exception(e.toString());
-        }
-        
+        LOGGER.info("GET-Request of Firstname of the User succesful with ID {}", user.getId());
+        return user.getFirstname(); //retrun the firstname
+
     }
 
     /**
@@ -180,29 +153,19 @@ public class UserService {
      * @throws NotFoundException If the user or their last name is not found in the database.
      * @throws Exception For unexpected database errors.
      */
-    public String getLastNameById(int id) throws NotFoundException, Exception {
+    public String getLastNameById(int id) throws NotFoundException {
         LOGGER.trace("Started getLastNameById for user ID {}", id);
-        //tryed erstma ob der User gibt und wenn nix gibt wirf error
-        try {
+
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);
         User user = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("User not found with id: " + id)); //wirft sofort error wenn
+        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with id: " + id)); //throws error if the user was not found in db
 
         //if the first name is null und checkt dann halt (duh?!)
-        String fn = user.getLastname();
-        if (fn == null) throw new NotFoundException("User firstname is null");
+        String ln = user.getLastname();
+        if (ln == null) throw new NotFoundException("User lastname of the user was not found inside the DB");
+
         LOGGER.info("GET-Request of Lastname of the User successful with ID {}", id);
         return user.getLastname();
-
-        //wenn error halt zum Catchen
-        } catch (NotFoundException e) { //Wird das überhaupt aufgerufen ??, weil das ja nie geworfen werden kann???
-            LOGGER.error("GET-Request of Lastname of the User failed with ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new NotFoundException("User does not have a Lastname");
-        } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while fetching lastname for user ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new Exception("Unknown Error while fetching lastname of the User");
-        }
        
     }
     
@@ -214,23 +177,14 @@ public class UserService {
      * @throws NotFoundException If the user or their first/last name is not found in the database.
      * @throws Exception For unexpected database errors.
      */
-    public String getFullnameById(int id) throws NotFoundException, Exception {
-
-        //ruft halt intern die Methoden auf nh 
-       try {
+    public String getFullnameById(int id) throws NotFoundException {
+        LOGGER.trace("Started getLastNameById for user ID {}", id);
+        
+        //acts sort a helpmethods 
+        LOGGER.info("Attempting to search for the first and lastname of the user with ID {} inside the db", id);
         String fm = userService.getFirstNameById(id);
         String ln = userService.getLastNameById(id);
         return fm + " " + ln; 
-
-        // catch teil eig wie oben nh 
-       } catch (NotFoundException e) { 
-        e.printStackTrace();
-        throw new NotFoundException("User does not have a Fristname or lastname");
-    } catch (Exception e) {
-        e.printStackTrace();
-        throw new Exception("Unknown Error while fetching the fullname of the User");
-    }
-
     }
      
     /**
@@ -241,30 +195,17 @@ public class UserService {
      * @throws NotFoundException If the user or their age is not found in the database.
      * @throws Exception For unexpected database errors.
      */
-    public int getAgeById(int id) throws NotFoundException, Exception {
+    public int getAgeById(int id) throws NotFoundException {
         LOGGER.trace("Started getAgeById for user ID {}", id);
-        //find User via der Id und throwed halt ne Expcetion bei nem Fehler 
-        try {
-            User user = userRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("User not found with Id: "+ id));
 
-        //get FrindList and validdate
-            int age = user.getAge();
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("Users age was not found inside the DB with Id: "+ id));
 
-            LOGGER.info("GET-Request of Age of the User successful with ID {}", id);
-            return age;
-
-        //Catch teil 
-        } catch (NotFoundException e) { 
-            LOGGER.error("GET-Request of Age of the User failed with ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new NotFoundException("User does not have an age");
-        } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while fetching age for user ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new Exception("Unknown Error while fetching age of the User");
-        }
-
+        //get age and retruns it
+        int age = user.getAge();
+        LOGGER.info("GET-Request of Age of the User successful with ID {}", id);
+        return age;
     }   
 
     /**
@@ -275,30 +216,20 @@ public class UserService {
      * @throws NotFoundException If the user or their birthday is not found in the database.
      * @throws Exception For unexpected database errors.
      */
-    public String getBrithdayById(int id) throws NotFoundException, Exception {
+    public String getBrithdayById(int id) throws NotFoundException {
         LOGGER.trace("Started getBrithdayById for user ID {}", id);
-        //find User via der Id und throwed halt ne Expcetion bei nem Fehler 
-        try {
-            User user = userRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("User not found with Id: "+ id));
+        
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: "+ id));
 
-        //hotl sich den GebB
-            String bd = user.getBirthday();
-            if(bd == null) throw new NotFoundException("Birthday is null");
-            LOGGER.info("GET-Request of Birthday of the User successful with ID {}", id);
-            return bd;
+        //gets bd from user
+        String bd = user.getBirthday();
+        if(bd == null) throw new NotFoundException("The users birthday was not found inside the DB ");
 
-        //Catch teil 
-        } catch (NotFoundException e) { 
-            LOGGER.error("GET-Request of Birthday of the User failed with ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new NotFoundException("User does not have a birthday");
-        } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while fetching birthday for user ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new Exception("Unknown Error while fetching birthday of the User");
-        }
-
+        //retruns the Uses Birthday
+        LOGGER.info("GET-Request of Birthday of the User successful with ID {}", id);
+        return bd;
     }
 
     /**
@@ -309,22 +240,16 @@ public class UserService {
      * @throws NotFoundException If the user or their phone number is not found in the database.
      * @throws Exception For unexpected database errors.
      */
-    public String getNumberById(int id) throws NotFoundException, Exception {
-        try {
-            User user = userRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("User not found with Id: " + id));
+    public String getNumberById(int id) throws NotFoundException {
+
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: " + id));
     
-            String number = user.getNumber();
-            if (number == null) throw new NotFoundException("Number is null");
-            return number;
-    
-        } catch (NotFoundException e) { 
-            e.printStackTrace();
-            throw new NotFoundException("User does not have a number");
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new Exception("Unknown Error while fetching the number of the User");
-        }
+        String number = user.getNumber();
+        if (number == null) throw new NotFoundException("The users number was not found inside the DB");
+        LOGGER.info("GET-Request of Birthday of the User successful with ID {}", id);
+        return number;
     }
     
     /**
@@ -335,24 +260,20 @@ public class UserService {
      * @throws NotFoundException If the user or their Email is not found in the database.
      * @throws Exception For unexpected database errors.
      */
-    public String getEmailById(int id) throws NotFoundException, Exception {
-        try {
-            User user = userRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("User not found with Id: " + id));
+    public String getEmailById(int id) throws NotFoundException {
+    LOGGER.trace("Started getBrithdayById for user ID {}", id);
+
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);        
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: " + id));
     
-            String email = user.getEmail();
-            if (email == null) throw new NotFoundException("Email is null");
-            return email;
-    
-        } catch (NotFoundException e) { 
-            LOGGER.error("NotFoundException occurred while fetching email for user ID {}: {}", id, e.getMessage(), e);
-            throw new NotFoundException("User does not have an email");
-        } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while fetching email for user ID {}: {}", id, e.getMessage(), e);
-            throw new Exception(e.toString());
-        }
+        String email = user.getEmail();
+        if (email == null) throw new NotFoundException("Email was not found inside the DB");
+        LOGGER.info("GET-Request of email of the User successful with ID {}", id);
+        return email;
     }
    
+    //TODO add this function / refotore
     /* 
     public String getPasswordById(int id) throws NotFoundException, Exception {
         try {
@@ -383,21 +304,16 @@ public class UserService {
      * @throws Exception For unexpected database errors.
      */
     public String getNotesById(Integer id) throws Exception {
-        try {
-            User user = userRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("User not found with Id: " + id));
+    LOGGER.trace("Started getBrithdayById for user ID {}", id);
 
-            //notes are allowed to be null
-            String notes = user.getNotes();
-            return notes;
-    
-        } catch (NotFoundException e) { 
-            LOGGER.error("NotFoundException occurred while fetching notes for user ID {}: {}", id, e.getMessage(), e);
-            throw new NotFoundException("User does not have any Notes");
-        } catch (Exception e) {
-            LOGGER.error("Unexpected error occurred while fetching notes for user ID {}: {}", id, e.getMessage(), e);
-            throw new Exception(e.toString());
-        }
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);   
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("Users Notes was not found inside the DB with Id: " + id));
+
+        LOGGER.info("GET-Request of Birthd of the User successful with ID {}", id);
+        //notes are allowed to be null or empty
+        String notes = user.getNotes();
+        return notes;
     }
 
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
@@ -408,16 +324,6 @@ public class UserService {
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
 
-
-    /**
-     * updates a user 
-     * @param id
-     * @param updatedUser
-     * @throws Exception
-     */
- 
-       
-/*/
   
     /**
      * find a certain user and change the firstname by changeing the name via a update querry ////
@@ -427,10 +333,9 @@ public class UserService {
      * @return the User with the updated name by reqeusting the updated user from the db
      * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
      * @throws NotUpdatedExpetion when the db did not updatet the users firstname
-     *
      */
 
-    /* */    public User updateFirstNameById (int id, String newFristName) throws Exception, NotUpdatedExpetion {
+     public User updateFirstNameById (int id, String newFristName) throws Exception, NotUpdatedExpetion {
         LOGGER.info("Attempting to update firstname for user ID {} to {}", id, newFristName);
     //tryed halt wieder ob er auf db zuugreifen kann und fehler werden halt unten gecatched, überprüft dann ob der das geupdetet hat
         try {
@@ -447,9 +352,6 @@ public class UserService {
         throw new Exception(e.toString());
         }
  
-
-       */
-
   /**
      * find a certain user and change the firstname by changeing the name via a update querry ////
      * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt

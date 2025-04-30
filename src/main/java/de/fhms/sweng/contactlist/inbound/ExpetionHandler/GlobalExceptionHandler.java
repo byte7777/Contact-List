@@ -1,12 +1,21 @@
 package de.fhms.sweng.contactlist.inbound.ExpetionHandler;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
+import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.slf4j.Logger;
 
 import de.fhms.sweng.contactlist.model.ExceptionModel.*;
+import jakarta.persistence.OptimisticLockException;
+import jakarta.persistence.QueryTimeoutException;
 
 import java.time.LocalDateTime;
+
 
 /**
  * GlobalExceptionHandler is a centralized exception handler for the application.
@@ -14,6 +23,8 @@ import java.time.LocalDateTime;
  */
 @ControllerAdvice
 public class GlobalExceptionHandler {
+    
+   private final Logger LOGGER = LoggerFactory.getLogger(getClass());
 
     /**
      * Handles NotFoundException and returns a 404 Not Found response.
@@ -94,6 +105,22 @@ public class GlobalExceptionHandler {
         );
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
+
+    @ExceptionHandler({
+    DataIntegrityViolationException.class,
+    DataAccessResourceFailureException.class,
+    QueryTimeoutException.class,
+    JpaObjectRetrievalFailureException.class,
+    TransactionSystemException.class,
+    OptimisticLockException.class
+})
+public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
+    LOGGER.error("Repository layer error: ", ex);
+    return ResponseEntity
+            .status(HttpStatus.INTERNAL_SERVER_ERROR)
+            .body("Ein interner Datenbankfehler ist aufgetreten.");
+}
+
 
     /**
      * Handles all other exceptions and returns a 500 Internal Server Error response.

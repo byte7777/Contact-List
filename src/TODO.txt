@@ -37,3 +37,10 @@ inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht: inbound Schi
 19: Bitte noch die DTOS anpassen weil so ist komisch
 20: Ist das so okay bei den get-methods bei dem UserController, weil man hier String zurück gibt und nicht ganze DTO! NOCHMAL FRAGEN !!
 21: die restliche Rest-Schnittstelle bauen -> vorallem friendListController!!
+
+
+
+ÄNDERN: 
+Für jeden UseCase eine DTO, sowie Service und Controller Klasse
+Alle einzelnden getMethoden raus nur eine mit getUser -> einfach eine methode 
+

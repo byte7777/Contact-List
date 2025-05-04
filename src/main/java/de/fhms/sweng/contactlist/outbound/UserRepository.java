@@ -27,6 +27,7 @@ public interface UserRepository extends JpaRepository<User, Integer>, CustomUser
     User findBynumber(String number);
     User findByemail(String email);
     User findBynotes(String notes);
+    List<User> findUserByFirstNameOrLastNameOrBirthday(String email);
     
     //
     //Custom querrys

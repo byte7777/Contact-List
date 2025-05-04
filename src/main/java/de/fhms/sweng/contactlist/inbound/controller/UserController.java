@@ -57,8 +57,9 @@ try {         this.userService.deleteUserById(id);
         //GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS
          //GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS GET-METHODS
 
-    @GetMapping("/getOneUser/{id}")
-    public UserDTO getOneUser(@PathVariable Integer id) {
+    @GetMapping("/getUser/{id}/{firstname}/{lastname}")
+    public UserDTO getOneUser(@PathVariable Integer id, @PathVariable String firstname, String lastname) {
+        this.userService.
         User user = this.userService.getOneUserById(id);
         return userMapper.toDTO(user);
     }

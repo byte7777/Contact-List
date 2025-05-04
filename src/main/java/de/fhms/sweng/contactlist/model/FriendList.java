@@ -140,15 +140,7 @@ public class FriendList extends ArrayList<User> {
     public boolean isFriendInList(User user) {
         return friendList.contains(user);
     }
-    public FriendList getUser() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getUser'");
-    }
-    public void setUser(User user2) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'setUser'");
-    }
-
+   
     
 
 }

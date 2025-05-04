@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.inbound.controller;
+package de.fhms.sweng.contactlist.Inbound.controller.UserController;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -9,7 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.inbound.mapping.userMapper;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Services.UserService;
+import de.fhms.sweng.contactlist.model.Services.UserServices.UserService;
 
 //Post für neue ressorce
 //put um neue ressource updaten 

@@ -37,15 +37,16 @@ public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    protected int id; 
-    protected String firstname;
-    protected String lastname;
-    protected int age;  //vielleicht age usw. als -1 deklaieren damit dass für validierung machen kann? 
-    protected String birthday; 
-    protected String number;
-    protected String email;
-    protected String password; 
-    protected String notes; 
+    private int id; 
+    private String firstname;
+    private String lastname;
+    private int age;  //vielleicht age usw. als -1 deklaieren damit dass für validierung machen kann? 
+    private String birthday; 
+    private String number;
+    private String email;
+    private String password; 
+    private String notes; 
+    private boolean premiumUser = false; 
 
     //attributes with dep of other classes
     //
@@ -62,6 +63,9 @@ public class User {
         this.firstname = firstname;
         this.lastname = lastname;
         this.age = age;
+        if (!isValidEmail(email)) {
+            throw new IllegalArgumentException("Ungültige E-Mail-Adresse: " + email);
+        }
         this.email = email;
     }
 
@@ -76,32 +80,37 @@ public class User {
     public String getFirstname() {
         return firstname;
     }
-    public void setFirstname(String firstname) {
+    public User setFirstname(String firstname) {
         this.firstname = firstname;
+        return this;
     }
     public String getLastname() {
         return lastname;
     }
-    public void setLastname(String lastname) {
+    public User setLastname(String lastname) {
         this.lastname = lastname;
+        return this;
     }
     public int getAge() {
         return age;
     }
-    public void setAge(int age) {
+    public User setAge(int age) {
         this.age = age;
+        return this;
     }
     public String getBirthday() {
         return birthday;
     }
-    public void setBirthday(String birthday) {
+    public User setBirthday(String birthday) {
         this.birthday = birthday;
+        return this;
     }
     public String getNumber() {
         return number;
     }
-    public void setNumber(String number) {
+    public User setNumber(String number) {
         this.number = number;
+        return this;
     }
     public String getEmail() {
         return email;
@@ -110,24 +119,33 @@ public class User {
         this.email = email;
         return this;
         }
+
     public String getNotes() {
         return notes;
     }
-    public void setNotes(String notes) {
+    public User setNotes(String notes) {
         this.notes = notes;
+        return this;
     }
     public Address getAddress() {
         return address;
     }
-    public void setAddress(Address address) {
+    public User setAddress(Address address) {
         this.address = address;
+        return this;
     }
     public FriendList getFriendList() {
         return friendList;
     }
     public void setFriendList(FriendList friendList) {
         this.friendList = friendList;
-    } /* 
+    } 
+    
+    public User setPassword(String password){
+        this.password = password;
+        return this; 
+    }
+    /* 
     public Notfications getNotfiy() {
         return notfiy;
     }
@@ -230,11 +248,22 @@ public class User {
                 + "]";
     }
 
+    public String getPassword() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getPassword'");
+    }
+
 
     //TODO
     //Noch Validierungsmehtoden für email, age und brithday usw machen
     //auch hinzu dass umlaute ä,ö,ü usw nicht erlaubt sind !
     //TODO
+
+    private boolean isValidEmail(String email) {
+        // Regex erlaubt Umlaute im lokalen Teil
+        String emailRegex = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
+        return email != null && email.matches(emailRegex);
+    }
     
     
 

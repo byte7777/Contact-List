@@ -1,0 +1,307 @@
+package de.fhms.sweng.contactlist.model.Services.UserServices;
+
+import java.lang.reflect.Field;
+import java.util.Map;
+import java.util.Objects;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+
+import de.fhms.sweng.contactlist.Inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException;
+import de.fhms.sweng.contactlist.model.ExceptionModel.NotUpdatedExpetion;
+import de.fhms.sweng.contactlist.outbound.UserRepository;
+
+
+public class UserUpdateService {
+
+    private final Logger LOGGER = LoggerFactory.getLogger(getClass());
+
+    
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private UserUpdateService userUpdateService;
+
+
+
+      //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
+    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
+    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
+    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
+    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
+    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
+    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
+
+    /**
+     * find a certain user and change the givin attribute 
+     * @param id the user with the id that gets a new name
+     * @param attributeName the new attribute
+     * @return the User with the updated attribute 
+     * @throws NotUpdatedExpetion when the db did not updatet the users firstname
+     */
+    /* 
+    public User updateUserAttributeById(int id, String attributeName, Object newValue) throws NotUpdatedExpetion {
+     LOGGER.trace("Attempting to update '{}' for user ID {} to {}", attributeName, id, newValue);
+
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
+
+        Field field = User.class.getDeclaredField(attributeName);
+        field.setAccessible(true);
+        Object currentValue = field.get(user);
+
+        if (Objects.equals(currentValue, newValue)) {
+        throw new NotUpdatedExpetion("New value is not allowed to be the same as the old value for attribute: " + attributeName); }
+
+        //update the Field
+        field.set(user, newValue);
+        userRepository.save(user);
+        LOGGER.info("Successfully updated '{}' for user ID {}", attributeName, id);
+        return user;
+    }   
+
+    public User updateUserAttributesById(int id, Map<String, Object> updates) throws NotUpdatedExpetion {
+        LOGGER.trace("Attempting to update multiple attributes for user ID {}: {}", id, updates);
+    
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
+    
+        boolean updated = false;
+    
+        for (Map.Entry<String, Object> entry : updates.entrySet()) {
+            String fieldName = entry.getKey();
+            Object newValue = entry.getValue();
+    
+            try {
+                Field field = User.class.getDeclaredField(fieldName);
+                field.setAccessible(true);
+                Object currentValue = field.get(user);
+    
+                if (!Objects.equals(currentValue, newValue)) {
+                    field.set(user, newValue);
+                    updated = true;
+                    LOGGER.info("Updated field '{}' from '{}' to '{}'", fieldName, currentValue, newValue);
+                } else {
+                    LOGGER.info("Skipped field '{}' because the new value is equal to the old one", fieldName);
+                }
+            } catch (NoSuchFieldException e) {
+                LOGGER.warn("Field '{}' does not exist on User class", fieldName);
+            }
+        }
+    
+        if (!updated) {
+            throw new NotUpdatedExpetion("No values were updated – all new values matched the old ones.");
+        }
+    
+        userRepository.save(user);
+        LOGGER.info("Successfully updated multiple fields for user ID {}", id);
+        return user;
+    }
+
+  /**
+     * find a certain user and change the firstname by changeing the name via a update querry ////
+     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
+     * @param id the user with the id that gets a new name
+     * @param newFristName the new firstname
+     * @return the User with the updated name by reqeusting the updated user from the db
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
+     * @throws NotUpdatedExpetion when the db did not updatet the users firstname
+     *
+     */
+    public UserDTO updateFirstNameById (int id, String newFristName) throws NotUpdatedExpetion {
+        LOGGER.trace("Attempting to update firstname for user ID {} to {}", id, newFristName);
+        
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);   
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("Users Notes was not found inside the DB with Id: " + id));
+        
+        String userOldFirstname = user.getFirstname();
+        if(userOldFirstname == newFristName) throw new NotUpdatedExpetion("New User firstname is not allowed to be the same as the old firstname");
+
+        //change the User firstname and then save and return the new User: 
+        user.setFirstname(newFristName);
+        userRepository.save(user);
+        LOGGER.info("Successfully updated firstname for user ID {}", id);
+        return createUserDTO(user);  //returns the new User 
+        }
+
+    /**
+     * find a certain user and change the lastname by changeing the name via a update querry ////
+     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
+     * @param id the user with the id that gets a new name
+     * @param newFristName the new firstname
+     * @return the User with the updated name by reqeusting the updated user from the db
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
+     * @throws NotUpdatedExpetion when the db did not updatet the users lastname
+     */
+    public UserDTO updateLastNameById (int id, String newLastName) throws NotUpdatedExpetion {
+        LOGGER.trace("Attempting to update lastname for user ID {} to {}", id, newLastName);
+
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
+    
+        if (user.getLastname().equals(newLastName))
+            throw new NotUpdatedExpetion("New lastname is not allowed to be the same as the old lastname");
+    
+        user.setLastname(newLastName);
+        userRepository.save(user);
+        LOGGER.info("Successfully updated lastname for user ID {}", id);
+        return createUserDTO(user);
+    }
+
+    /**
+     * find a certain user and change the firstname and lastname by changeing the name via a update querry ////
+     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
+     * @param id the user with the id that gets a new name
+     * @param newFristName the new firstname
+     * @param newLastName the new Lastname
+     * @return the User with the updated name by reqeusting the updated user from the db
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
+     * @throws NotUpdatedExpetion when the db did not updatet the users fullname
+     */
+    public UserDTO updateFullNameById (int id, String newFirstName, String newLastName) throws NotFoundException, NotUpdatedExpetion {
+        LOGGER.trace("Attempting to update lastname for user ID {} to {} {}", id, newFirstName, newLastName);
+        userUpdateService.updateFirstNameById(id, newLastName);
+        UserDTO user =  userUpdateService.updateLastNameById(id, newLastName);
+        return user;
+    }
+
+    /**
+     * find a certain user and change the age by changeing the age via a update querry ////
+     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
+     * @param id the user with the id that gets a new name
+     * @param age the new age of the user
+     * @return the User with the updated age by reqeusting the updated user from the db
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
+     * @throws NotUpdatedExpetion when the db did not updatet the users age
+     */
+    public UserDTO updateAgeById (int id, int newAge) throws NotUpdatedExpetion {
+        LOGGER.trace("Attempting to update age for user ID {} to {}", id, newAge);
+
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
+    
+        if (user.getAge() == newAge)
+            throw new NotUpdatedExpetion("New age is not allowed to be the same as the old age");
+    
+        user.setAge(newAge);
+        userRepository.save(user);
+        LOGGER.info("Successfully updated age for user ID {}", id);
+        return createUserDTO(user);
+    }
+
+
+    /**
+     * find a certain user and change the birthday by changeing the birthday via a update querry ////
+     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
+     * @param id the user with the id that gets a new name
+     * @param newBrithday the new brithday of the user
+     * @return the User with the updated brithday by reqeusting the updated user from the db
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
+     * @throws NotUpdatedExpetion when the db did not updatet the users birthday
+     */
+    public UserDTO updateBirthdayById (int id, String newBirthday) throws NotUpdatedExpetion {
+        LOGGER.trace("Attempting to update birthday for user ID {} to {}", id, newBirthday);
+
+    User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
+
+    if (user.getBirthday().equals(newBirthday))
+        throw new NotUpdatedExpetion("New birthday is not allowed to be the same as the old birthday");
+
+        user.setBirthday(newBirthday);
+        userRepository.save(user);
+        LOGGER.info("Successfully updated birthday for user ID {}", id);
+        return createUserDTO(user);
+    }
+
+
+    /**
+     * find a certain user and change the number by changeing the number via a update querry ////
+     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
+     * @param id the user with the id that gets a new name
+     * @param newNumber the new Numbe of the user
+     * @return the User with the updated age by reqeusting the updated user
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
+     * @throws NotUpdatedExpetion when the db did not updatet the users number
+     */
+    public UserDTO updateNumberById (int id, String NewNumber) throws NotUpdatedExpetion {
+        LOGGER.trace("Attempting to update number for user ID {} to {}", id, NewNumber);
+
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
+    
+        if (user.getNumber().equals(NewNumber))
+            throw new NotUpdatedExpetion("New number is not allowed to be the same as the old number");
+    
+        user.setNumber(NewNumber);
+        userRepository.save(user);
+        LOGGER.info("Successfully updated number for user ID {}", id);
+        return createUserDTO(user);
+    }
+
+    /**
+     * find a certain user and change the Email by changeing the Email via a update querry ////
+     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
+     * @param id the user with the id that gets a new name
+     * @param newEmail the new brithday of the user
+     * @return the User with the updated age by reqeusting the updated user
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
+     * @throws NotUpdatedExpetion when the db did not updatet the users email
+     */
+    public UserDTO updateEmailById (int id, String newEmail) throws NotUpdatedExpetion {
+        LOGGER.trace("Attempting to update email for user ID {} to {}", id, newEmail);
+
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
+    
+        if (user.getEmail().equals(newEmail))
+            throw new NotUpdatedExpetion("New email is not allowed to be the same as the old email");
+    
+        user.setEmail(newEmail);
+        userRepository.save(user);
+        LOGGER.info("Successfully updated email for user ID {}", id);
+        return createUserDTO(user);
+    }
+
+    /**
+     * find a certain user and change the Notes by changeing the Notes via a update querry ////
+     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
+     * @param id the user with the id that gets a new name
+     * @param newEmail the new Notes of the user
+     * @return the User with the updated age by reqeusting the updated user
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
+     * @throws NotUpdatedExpetion when the db did not updatet the users notes
+     */
+    public UserDTO updateNotesById(Integer id, String newNotes) throws NotFoundException, NotUpdatedExpetion {
+        LOGGER.trace("Attempting to update notes for user ID {} to {}", id, newNotes);
+
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
+
+        if (user.getNotes().equals(newNotes))
+        throw new NotUpdatedExpetion("New notes are not allowed to be the same as the old notes");
+
+        user.setNotes(newNotes);
+        userRepository.save(user);
+        LOGGER.info("Successfully updated notes for user ID {}", id);
+        return createUserDTO(user);
+    }
+
+    //mapping from DTO TO USER for DB 
+    private UserDTO createUserDTO(User userEnitiy) {
+        return new UserDTO()
+        .setFirstname(userEnitiy.getFirstname())
+        .setLastname(userEnitiy.getLastname())
+        .setAge(userEnitiy.getAge())
+        .setBirthday(userEnitiy.getBirthday())
+        .setNumber(userEnitiy.getNumber())
+        .setPassword(userEnitiy.getPassword()) 
+        .setEmail(userEnitiy.getEmail())
+        .setNotes(userEnitiy.getNotes()); 
+    }
+}

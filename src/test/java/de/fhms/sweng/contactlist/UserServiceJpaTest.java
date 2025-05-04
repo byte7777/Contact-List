@@ -3,7 +3,7 @@ package de.fhms.sweng.contactlist;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException;
 import de.fhms.sweng.contactlist.model.ExceptionModel.UserAlreadyExisits;
-import de.fhms.sweng.contactlist.model.Services.UserService;
+import de.fhms.sweng.contactlist.model.Services.UserServices.UserService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.inbound.dto;
+package de.fhms.sweng.contactlist.Inbound.dto;
 
 import java.util.ArrayList;
 import java.util.List;

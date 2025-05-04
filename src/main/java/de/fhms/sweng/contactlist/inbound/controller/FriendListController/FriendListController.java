@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.inbound.controller;
+package de.fhms.sweng.contactlist.Inbound.controller.FriendListController;
 
 import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;

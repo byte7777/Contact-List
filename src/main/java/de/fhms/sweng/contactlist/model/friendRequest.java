@@ -1,9 +1,10 @@
 package de.fhms.sweng.contactlist.model;
 
-
-
-public class friendRequest extends Notfications {
+public class friendRequest  {
     
+    private String sender;
+    private String receiver;
+    private Integer timeStamp;
     FriendRequestStatus friendRequestStatus;
     
 

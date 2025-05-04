@@ -1,14 +1,19 @@
-package de.fhms.sweng.contactlist.inbound.dto;
+package de.fhms.sweng.contactlist.Inbound.dto;
 
+import org.hibernate.annotations.processing.Pattern;
 import de.fhms.sweng.contactlist.model.User;
 
 public class UserDTO {
     private int id;
     private String firstname;
     private String lastname;
-    private int age; // Default to -1 for validation purposes
+    private int age; 
     private String birthday;
     private String number;
+
+    @Pattern(
+        regexp = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$",
+        message = "Ungültige E-Mail-Adresse")
     private String email;
     private String password;
     private String notes;
@@ -59,64 +64,72 @@ public class UserDTO {
         return firstname;
     }
 
-    public void setFirstname(String firstname) {
+    public UserDTO setFirstname(String firstname) {
         this.firstname = firstname;
+        return this;
     }
 
     public String getLastname() {
         return lastname;
     }
 
-    public void setLastname(String lastname) {
+    public UserDTO setLastname(String lastname) {
         this.lastname = lastname;
+        return this;
     }
 
     public int getAge() {
         return age;
     }
 
-    public void setAge(int age) {
+    public UserDTO setAge(int age) {
         this.age = age;
+        return this;
     }
 
     public String getBirthday() {
         return birthday;
     }
 
-    public void setBirthday(String birthday) {
+    public UserDTO setBirthday(String birthday) {
         this.birthday = birthday;
+        return this;
     }
 
     public String getNumber() {
         return number;
     }
 
-    public void setNumber(String number) {
+    public UserDTO setNumber(String number) {
         this.number = number;
+        return this;
     }
 
     public String getEmail() {
         return email;
     }
 
-    public void setEmail(String email) {
+    public UserDTO setEmail(String email) {
         this.email = email;
+        return this;
     }
 
     public String getPassword() {
         return password;
     }
 
-    public void setPassword(String password) {
+    public UserDTO setPassword(String password) {
         this.password = password;
+        return this;
     }
 
     public String getNotes() {
         return notes;
     }
 
-    public void setNotes(String notes) {
+    public UserDTO setNotes(String notes) {
         this.notes = notes;
+        return this;
     }
 
     @Override

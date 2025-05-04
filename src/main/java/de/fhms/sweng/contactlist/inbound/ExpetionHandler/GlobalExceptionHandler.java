@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.inbound.ExpetionHandler;
+package de.fhms.sweng.contactlist.Inbound.ExpetionHandler;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -152,8 +152,8 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
     public ResponseEntity<ErrorResponse> handleAll(Exception ex) {
         ErrorResponse error = new ErrorResponse(
             LocalDateTime.now(),
-            HttpStatus.INTERNAL_SERVER_ERROR.value(),
-            "Ein unerwarteter Fehler ist aufgetreten."
+            HttpStatus.INTERNAL_SERVER_ERROR.value(), 
+            ex.toString()
         );
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }

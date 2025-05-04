@@ -1,11 +1,5 @@
 package de.fhms.sweng.contactlist.model;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
 
-import org.springframework.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Component;
 import jakarta.persistence.*;
 
 
@@ -46,7 +40,7 @@ public class User {
     private String email;
     private String password; 
     private String notes; 
-    private boolean premiumUser = false; 
+    private boolean premiumStatus = false; 
 
     //attributes with dep of other classes
     //
@@ -109,6 +103,8 @@ public class User {
         return number;
     }
     public User setNumber(String number) {
+         if (!isValidNumber(number)) {
+            throw new IllegalArgumentException("Ungültige Handynummer: " + number); }
         this.number = number;
         return this;
     }
@@ -145,14 +141,15 @@ public class User {
         this.password = password;
         return this; 
     }
-    /* 
-    public Notfications getNotfiy() {
-        return notfiy;
+    
+    public boolean isPremiumUser() {
+        return premiumStatus;
     }
-    public void setNotfiy(Notfications notfiy) {
-        this.notfiy = notfiy;
+
+    public void setPremiumUser(boolean premiumUser) {
+        this.premiumStatus = premiumUser;
     }
-    */
+    
 
     //other java stuff 
     @Override
@@ -263,6 +260,11 @@ public class User {
         // Regex erlaubt Umlaute im lokalen Teil
         String emailRegex = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
         return email != null && email.matches(emailRegex);
+    }
+
+    private boolean isValidNumber(String number) {
+        String phoneRegex = "^(\\+49|0)[1-9][0-9]{8,14}$";
+        return number != null && number.matches(phoneRegex);
     }
     
     

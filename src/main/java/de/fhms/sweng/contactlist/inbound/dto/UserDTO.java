@@ -1,7 +1,6 @@
 package de.fhms.sweng.contactlist.Inbound.dto;
 
-import org.hibernate.annotations.processing.Pattern;
-import de.fhms.sweng.contactlist.model.User;
+import jakarta.validation.constraints.Pattern;
 
 public class UserDTO {
     private int id;
@@ -9,6 +8,10 @@ public class UserDTO {
     private String lastname;
     private int age; 
     private String birthday;
+    @Pattern(
+        regexp = "^(\\+49|0)[1-9][0-9]{8,14}$",
+        message = "Ungültige Handynummer"
+    )
     private String number;
 
     @Pattern(

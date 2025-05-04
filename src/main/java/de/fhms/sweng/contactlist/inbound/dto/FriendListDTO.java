@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-//TODO MAybe noch ändern weil so komisch irgendwie
 public class FriendListDTO extends ArrayList<UserDTO> {
 
     private int id;
@@ -19,8 +18,9 @@ public class FriendListDTO extends ArrayList<UserDTO> {
         return friends;
     }
 
-    public void setFriends(List<UserDTO> friends) {
+    public FriendListDTO setFriends(List<UserDTO> friends) {
         this.friends = friends;
+        return this;
     }
 
     public void addFriend(UserDTO friend) {

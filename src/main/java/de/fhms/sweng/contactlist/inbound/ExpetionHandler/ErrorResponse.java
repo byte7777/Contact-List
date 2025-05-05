@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.Inbound.ExpetionHandler;
+package de.fhms.sweng.contactlist.inbound.ExpetionHandler;
 
 import java.time.LocalDateTime;
 

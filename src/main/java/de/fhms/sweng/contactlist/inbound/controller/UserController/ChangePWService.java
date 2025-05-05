@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.Inbound.controller.UserController;
+package de.fhms.sweng.contactlist.inbound.controller.UserController;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;

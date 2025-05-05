@@ -7,9 +7,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.fhms.sweng.contactlist.Inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 public class UserGetService {

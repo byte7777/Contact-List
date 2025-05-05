@@ -4,10 +4,11 @@ package de.fhms.sweng.contactlist.model.Services.UserServices;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import de.fhms.sweng.contactlist.Inbound.dto.UserDTO;
+
+import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException;
-import de.fhms.sweng.contactlist.model.ExceptionModel.UserAlreadyExisits;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.Exception.UserAlreadyExisits;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 public class UserRegisterService {
@@ -32,8 +33,7 @@ public class UserRegisterService {
             throw new NotFoundException("User not found inside the db"); 
         }
 
-        if (isEmailExisting(user.getEmail())) throw new UserAlreadyExisits("User already exists"); //problem maybe ? => was ist wenn alles gleich ist, woran macht man dann unterschied?
-        
+        if (isEmailExisting(user.getEmail())) throw new UserAlreadyExisits("User already exists"); 
         //save User
         User userEntity = createUser(user);
         userRepository.save(userEntity);

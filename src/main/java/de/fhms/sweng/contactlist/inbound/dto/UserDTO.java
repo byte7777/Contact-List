@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.Inbound.dto;
+package de.fhms.sweng.contactlist.inbound.dto;
 
 import jakarta.validation.constraints.Pattern;
 

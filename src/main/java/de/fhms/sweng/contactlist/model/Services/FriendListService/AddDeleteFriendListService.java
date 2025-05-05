@@ -7,11 +7,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import de.fhms.sweng.contactlist.Inbound.dto.FriendListDTO;
-import de.fhms.sweng.contactlist.Inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
+import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.ExceptionModel.*;
+import de.fhms.sweng.contactlist.model.Exception.*;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import de.fhms.sweng.contactlist.outbound.friendListRepository;
 

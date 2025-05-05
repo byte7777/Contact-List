@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.Inbound.ExpetionHandler;
+package de.fhms.sweng.contactlist.inbound.ExpetionHandler;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -8,9 +8,11 @@ import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+
+import de.fhms.sweng.contactlist.model.Exception.*;
+
 import org.slf4j.Logger;
 
-import de.fhms.sweng.contactlist.model.ExceptionModel.*;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.QueryTimeoutException;
 

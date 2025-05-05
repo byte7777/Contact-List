@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.model.ExceptionModel;
+package de.fhms.sweng.contactlist.model.Exception;
 
 public class FriendListNotFound extends RuntimeException {
     public FriendListNotFound(String exception) {

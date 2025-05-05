@@ -7,9 +7,9 @@ import org.slf4j.LoggerFactory;
 
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.ExceptionModel.AlreadyInFriendListException;
-import de.fhms.sweng.contactlist.model.ExceptionModel.FriendListNotFound;
-import de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
+import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import de.fhms.sweng.contactlist.outbound.friendListRepository;
 

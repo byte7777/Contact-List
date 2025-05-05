@@ -1,19 +1,18 @@
 
-package de.fhms.sweng.contactlist.Inbound.controller.UserController;
+package de.fhms.sweng.contactlist.inbound.controller.UserController;
 
-import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import de.fhms.sweng.contactlist.Inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
 
 @RestController
 @RequestMapping("/rest/user")
-public class FindUserController {
+public class SearchUserController {
 
     private UserGetService userGetService;
 

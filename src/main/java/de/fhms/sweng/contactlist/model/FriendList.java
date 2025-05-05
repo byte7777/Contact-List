@@ -115,17 +115,17 @@ public class FriendList extends ArrayList<User> {
 
 
     //adds a friend to the List and returns it
-    public void addFriend(User user) throws de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException {
+    public void addFriend(User user) throws de.fhms.sweng.contactlist.model.Exception.NotFoundException {
         if (user == null) {
-            throw new de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException("User is null");
+            throw new de.fhms.sweng.contactlist.model.Exception.NotFoundException("User is null");
         }
         friendList.add(user);
     }
 
      //removes a friend to the List and returns it
-    public void removeFriend(User user) throws de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException{
+    public void removeFriend(User user) throws de.fhms.sweng.contactlist.model.Exception.NotFoundException{
         if (user == null) {
-            throw new de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException("User is null");
+            throw new de.fhms.sweng.contactlist.model.Exception.NotFoundException("User is null");
         }
         friendList.remove(user);
         

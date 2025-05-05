@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.Inbound.controller.FriendListController;
+package de.fhms.sweng.contactlist.inbound.controller.FriendListController;
 
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;

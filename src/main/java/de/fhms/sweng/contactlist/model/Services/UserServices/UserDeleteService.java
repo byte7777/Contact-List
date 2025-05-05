@@ -4,7 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import de.fhms.sweng.contactlist.model.ExceptionModel.NotFoundException;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 public class UserDeleteService {
@@ -33,5 +33,11 @@ public class UserDeleteService {
         //delete User
         userRepository.deleteById(id);
         LOGGER.info("Successfully deleted user with ID {}", id);
+    }
+
+
+    public void deleteUserByEmail(String email) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'deleteUserByEmail'");
     }
 }

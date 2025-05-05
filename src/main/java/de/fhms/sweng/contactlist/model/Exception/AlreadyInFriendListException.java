@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.model.ExceptionModel;
+package de.fhms.sweng.contactlist.model.Exception;
 
 public class AlreadyInFriendListException extends RuntimeException {
 

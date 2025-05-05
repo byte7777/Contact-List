@@ -64,13 +64,15 @@ public class FriendList extends ArrayList<User> {
     public FriendList(){ 
     }
 
+    
 
     public List<User> getFriendList() {
         return friendList;
     }
 
-    public void setFriendList(List<User> friendList) {
+    public FriendList setFriendList(List<User> friendList) {
         this.friendList = friendList;
+        return this;
     }
 
     public int getId() {

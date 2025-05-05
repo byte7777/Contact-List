@@ -13,7 +13,7 @@ import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
 
 @RestController
-@RequestMapping("/rest/user")
+@RequestMapping("/rest/user/search")
 public class SearchUserController {
 
     private UserGetService userGetService;
@@ -32,32 +32,32 @@ public class SearchUserController {
 
     //attribute search
 
-    @GetMapping("/all/firstname/{firstname}")
+    @GetMapping("/all/{firstname}")
     public List<UserDTO> getAllUsersWithFirstName(@PathVariable String fristname) {
         return this.userGetService.getAllUsersWithFirstName(fristname);
     }
 
-    @GetMapping("/getUserLastName/{id}")
+    @GetMapping("/all/{lastname}")
     public List<UserDTO> getAllUsersWithLastName(@PathVariable String lastname) {
         return this.userGetService.getAllUsersWithLastName(lastname);
     }
 
-    @GetMapping("/getUserAge/{id}")
+    @GetMapping("/all/{age}")
     public List<UserDTO> getAllUsersWithAge(@PathVariable Integer age) {
         return this.userGetService.getAllUsersWithAge(age);
     }
 
-    @GetMapping("/getUserBirthday/{id}")
+    @GetMapping("/all/{birthday}")
     public List<UserDTO> getAllUsersWithBirthday(@PathVariable String birthday) {
         return this.userGetService.getAllUsersWithBrithday(birthday);
     }
 
-    @GetMapping("/getUserEmail/{id}")
+    @GetMapping("/all/{email}")
     public UserDTO getUsersWithEmail(@PathVariable Integer id) {
         return this.userGetService.getEmailById(id);
     }
 
-    @GetMapping("/getUserNumber/{id}")
+    @GetMapping("/all/{number}")
     public List<UserDTO> getAllUsersWithNumber(@PathVariable String number) {
         return this.userGetService.getAllUsersWithNumber(number);
     }

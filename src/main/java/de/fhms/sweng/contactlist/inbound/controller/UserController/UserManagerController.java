@@ -4,6 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserManageService;
@@ -12,6 +13,7 @@ import de.fhms.sweng.contactlist.model.Services.UserServices.UserManageService;
 import jakarta.validation.Valid;
 
 @Controller
+@RequestMapping("/rest/user")
 class UserManagerController {
 
     private UserManageService userService;

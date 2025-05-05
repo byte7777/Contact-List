@@ -34,7 +34,7 @@ public class User {
     private int id; 
     private String firstname;
     private String lastname;
-    private int age;  //vielleicht age usw. als -1 deklaieren damit dass für validierung machen kann? 
+    private int age;  
     private String birthday; 
     private String number;
     private String email;
@@ -96,15 +96,19 @@ public class User {
         return birthday;
     }
     public User setBirthday(String birthday) {
+        if (!isValidBirthday(birthday)) {
+            throw new IllegalArgumentException("Illegal birthday: " + birthday);
+        }
         this.birthday = birthday;
         return this;
     }
     public String getNumber() {
         return number;
     }
+    
     public User setNumber(String number) {
          if (!isValidNumber(number)) {
-            throw new IllegalArgumentException("Ungültige Handynummer: " + number); }
+            throw new IllegalArgumentException("Illegal Handynummer: " + number); }
         this.number = number;
         return this;
     }
@@ -112,6 +116,9 @@ public class User {
         return email;
     }
     public User setEmail(String email) {
+        if (!isValidEmail(email)) {
+            throw new IllegalArgumentException("Illegal E-Mail: " + email);
+        }
         this.email = email;
         return this;
         }
@@ -267,6 +274,10 @@ public class User {
         return number != null && number.matches(phoneRegex);
     }
     
+    private boolean isValidBirthday(String birthday) {
+        String birthdayRegex = "^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
+        return birthdayRegex != null && birthday.matches(birthdayRegex);
+    }
     
 
 }

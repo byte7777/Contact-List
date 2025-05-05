@@ -296,9 +296,4 @@ public class UserGetService {
         return usersFriendListDtos; 
     }
 
-     public UserDTO getLastNameById(Integer id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getLastNameById'");
-     }
-
 }

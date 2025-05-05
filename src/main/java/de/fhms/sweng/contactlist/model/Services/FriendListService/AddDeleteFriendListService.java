@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.model.Services.FriendListService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -182,8 +183,12 @@ public class AddDeleteFriendListService {
     }
 
     private FriendListDTO createFriendListDTO(FriendList friendList) {
+        List<User> usersFriendList = friendList.getFriendList();
+        List<UserDTO> usersFriendListDtos = usersFriendList.stream()
+            .map(user -> this.createUserDTO(user))
+            .collect(Collectors.toList());
         return new FriendListDTO()
-        .setFriends(friendList.getFriendList()); //TODO
+        .setFriends(usersFriendListDtos); //TODO
     }
 
 }

@@ -2,6 +2,8 @@
 package de.fhms.sweng.contactlist.inbound.controller.UserController;
 
 
+import java.util.List;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,58 +18,53 @@ public class SearchUserController {
 
     private UserGetService userGetService;
 
+    //single User 
+
     @GetMapping("/{id}")
     public UserDTO findUser(@PathVariable Integer id) {
         return userGetService.getOneUserById(id);
     }
 
     @GetMapping("/{email}")
-    public UserDTO findUserByEmail(@PathVariable String email) {
+    public UserDTO findUsersByEmail(@PathVariable String email) {
         return userGetService.getOneUserByEmail(email);
     }
 
-     @GetMapping("/getUser/{id}")
-    public UserDTO getOneUser(@PathVariable Integer id) {
-        return userGetService.getOneUserById(id);
-    }
+    //attribute search
 
-    @GetMapping("/getUserFirstName/{id}")
-    public UserDTO getUserFirstName(@PathVariable Integer id) {
-        return this.userGetService.getFirstNameById(id);
+    @GetMapping("/all/firstname/{firstname}")
+    public List<UserDTO> getAllUsersWithFirstName(@PathVariable String fristname) {
+        return this.userGetService.getAllUsersWithFirstName(fristname);
     }
 
     @GetMapping("/getUserLastName/{id}")
-    public UserDTO getUserLastName(@PathVariable Integer id) {
-        return this.userGetService.getLastNameById(id);
-    }
-
-    @GetMapping("/getUserFullName/{id}")
-    public UserDTO getUserFullName(@PathVariable Integer id) {
-        return this.userGetService.getFullnameById(id);
+    public List<UserDTO> getAllUsersWithLastName(@PathVariable String lastname) {
+        return this.userGetService.getAllUsersWithLastName(lastname);
     }
 
     @GetMapping("/getUserAge/{id}")
-    public UserDTO getUserAge(@PathVariable Integer id) {
-        return this.userGetService.getAgeById(id);
+    public List<UserDTO> getAllUsersWithAge(@PathVariable Integer age) {
+        return this.userGetService.getAllUsersWithAge(age);
     }
 
     @GetMapping("/getUserBirthday/{id}")
-    public UserDTO getUserBirthday(@PathVariable Integer id) {
-        return this.userGetService.getBrithdayById(id);
+    public List<UserDTO> getAllUsersWithBirthday(@PathVariable String birthday) {
+        return this.userGetService.getAllUsersWithBrithday(birthday);
     }
 
     @GetMapping("/getUserEmail/{id}")
-    public UserDTO getUserEmail(@PathVariable Integer id) {
+    public UserDTO getUsersWithEmail(@PathVariable Integer id) {
         return this.userGetService.getEmailById(id);
     }
 
     @GetMapping("/getUserNumber/{id}")
-    public UserDTO getUserNumber(@PathVariable Integer id) {
-        return this.userGetService.getNumberById(id);
+    public List<UserDTO> getAllUsersWithNumber(@PathVariable String number) {
+        return this.userGetService.getAllUsersWithNumber(number);
     }
 
+    //TODO anpassen das so machen das man nur die Notizen sieht die man auch sehen sollte 
     @GetMapping("/getUserNotes/{id}")
-    public UserDTO getUserNotes(@PathVariable Integer id) {
+    public UserDTO getUsersNotes(@PathVariable Integer id) {
         return this.userGetService.getNotesById(id);
     }
 }

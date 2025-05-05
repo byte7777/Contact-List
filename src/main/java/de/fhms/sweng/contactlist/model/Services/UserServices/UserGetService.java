@@ -2,12 +2,15 @@ package de.fhms.sweng.contactlist.model.Services.UserServices;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 
+import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
@@ -58,11 +61,10 @@ public class UserGetService {
         LOGGER.trace("Started getOneUserByEmail for user ID {}", email);
         //seachers the User from the db
         LOGGER.info("Attempting to search user with ID {} inside the db", email);
-        User user =  userRepository.findByemail(email);
+        User user =  userRepository.findByEmail(email);
         if (user.getEmail() == null || user.getEmail() == "" ) throw new NotFoundException("User with email " + email + " was not found inside the db"); //if the user is not found in the DB
         return createUserDTO(user);
     }
-
     
     /**
      * Retrieves all users from the database.
@@ -82,135 +84,122 @@ public class UserGetService {
         return userListDTO; 
     } 
     
+    //many User //many User //many User //many User //many User //many User //many User //many User 
+      //many User //many User //many User //many User //many User //many User //many User //many User 
+        //many User //many User //many User //many User //many User //many User //many User //many User 
+          //many User //many User //many User //many User //many User //many User //many User //many User 
+
+
+
     /**
-     *  searches the firstname from the Id of the User 
-     * @param id the id of the user
-     * @return the firstname
-     * @throws NotFoundException when the User is not found in the db
-     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ...
+     * Retrieves all users with the given first name from the database.
+     *
+     * @param firstname The first name of the users to search for.
+     * @return A list of UserDTOs for users with the given first name.
+     * @throws NotFoundException If no users with the given first name are found in the database.
      */
-    public UserDTO getFirstNameById(int id) throws NotFoundException {
-        LOGGER.trace("started getFristNameById");
-        
-        LOGGER.info("Attempting to search user with ID {} inside the db", id);
+    public List<UserDTO> getAllUsersWithFirstName(String firstname) throws NotFoundException {
+        LOGGER.trace("started getAllUsersWithFristName");
+
+        LOGGER.info("Attempting to search user with firstname {} inside the db", firstname);
         //check if the User is inside the db
-        User user = userRepository.findById(id) //man holt sich den User zunächst von Rep, macht also n Db aufruf
-        .orElseThrow(() -> new NotFoundException("User not found iside the DB with id: " + id)); //wirft sofort error wenn die db nichts finded
+        List<User> userList = userRepository.findAllByFirstName(firstname);
+        if (userList.isEmpty()) {
+            throw new NotFoundException("No users found with firstname: " + firstname);
+        }
 
-        //if the first name is null und checkt dann halt (duh?!)
-        String fn = user.getFirstname(); 
-        if (fn == null) throw new NotFoundException("User firstname was not found inside the DB"); 
-
-        LOGGER.info("GET-Request of Firstname of the User succesful with ID {}", user.getId());
-        return createUserDTO(user); //retrun the DTO 
-
+        LOGGER.info("GET-Request was succesful for every user with the firstname {}", firstname);
+        return createListUserDTO(userList); //retrun the DTO 
     }
 
     /**
-     * Retrieves the last name of a user by their ID.
+     * Retrieves all users with the given last name from the database.
      *
-     * @param id The ID of the user.
-     * @return The last name of the user.
-     * @throws NotFoundException If the user or their last name is not found in the database.
-     * @throws Exception For unexpected database errors.
+     * @param lastname The last name of the users to search for.
+     * @return A list of UserDTOs for users with the given last name.
+     * @throws NotFoundException If no users with the given last name are found in the database.
      */
-    public UserDTO getLastNameById(int id) throws NotFoundException {
-        LOGGER.trace("Started getLastNameById for user ID {}", id);
+    public List<UserDTO> getAllUsersWithLastName(String lastname) throws NotFoundException {
+        LOGGER.trace("started getAllUsersWithFristName");
 
-        LOGGER.info("Attempting to search user with ID {} inside the db", id);
-        User user = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with id: " + id)); //throws error if the user was not found in db
+        LOGGER.info("Attempting to search user with lastname {} inside the db", lastname);
+        //check if the User is inside the db
+        List<User> userList = userRepository.findAllByLastName(lastname);
+        if (userList.isEmpty()) {
+            throw new NotFoundException("No users found with lastname: " + lastname);
+        }
 
-        //if the first name is null und checkt dann halt (duh?!)
-        String ln = user.getLastname();
-        if (ln == null) throw new NotFoundException("User lastname of the user was not found inside the DB");
-
-        LOGGER.info("GET-Request of Lastname of the User successful with ID {}", id);
-        return createUserDTO(user);
-       
+        LOGGER.info("GET-Request was succesful for every user with the lastname {}", lastname);
+        return createListUserDTO(userList); //retrun the DTO  
     }
     
     /**
-     * Retrieves the full name of a user by their ID.
+     * Retrieves all users with the given age from the database.
      *
-     * @param id The ID of the user.
-     * @return The full name of the user.
-     * @throws NotFoundException If the user or their first/last name is not found in the database.
-     * @throws Exception For unexpected database errors.
+     * @param age The age of the users to search for.
+     * @return A list of UserDTOs for users with the given age.
+     * @throws NotFoundException If no users with the given age are found in the database.
      */
-    public UserDTO getFullnameById(int id) throws NotFoundException {
-        LOGGER.trace("Started getLastNameById for user ID {}", id);
-        
-        //acts sort a helpmethods 
-        LOGGER.info("Attempting to search for the first and lastname of the user with ID {} inside the db", id);
-        userService.getFirstNameById(id);
-        UserDTO user = userService.getLastNameById(id);
-        return user;
-    }
-     
-    /**
-     * Retrieves the age of a user by their ID.
-     *
-     * @param id The ID of the user.
-     * @return The age of the user.
-     * @throws NotFoundException If the user or their age is not found in the database.
-     * @throws Exception For unexpected database errors.
-     */
-    public UserDTO getAgeById(int id) throws NotFoundException {
-        LOGGER.trace("Started getAgeById for user ID {}", id);
+    public List<UserDTO> getAllUsersWithAge(int age) throws NotFoundException {
+        LOGGER.trace("started getAllUsersWithAge");
 
-        LOGGER.info("Attempting to search user with ID {} inside the db", id);
-        User user = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("Users age was not found inside the DB with Id: "+ id));
+        LOGGER.info("Attempting to search user with the age of {} inside the db", age);
+        //check if the User is inside the db
+        List<User> userList = userRepository.findAllByAge(age);
+        if (userList.isEmpty()) {
+            throw new NotFoundException("No users found with the age: " + age);
+        }
 
-        LOGGER.info("GET-Request of Age of the User successful with ID {}", id);
-        return createUserDTO(user);
+        LOGGER.info("GET-Request was succesful for every user with the age {}", age);
+        return createListUserDTO(userList); //retrun the DTO 
     }   
 
     /**
-     * Retrieves the birthday of a user by their ID.
+     * Retrieves all users with the given birthday from the database.
      *
-     * @param id The ID of the user.
-     * @return The birthday of the user.
-     * @throws NotFoundException If the user or their birthday is not found in the database.
-     * @throws Exception For unexpected database errors.
+     * @param birthday The birthday of the users to search for.
+     * @return A list of UserDTOs for users with the given birthday.
+     * @throws NotFoundException If no users with the given birthday are found in the database.
      */
-    public UserDTO getBrithdayById(int id) throws NotFoundException {
-        LOGGER.trace("Started getBrithdayById for user ID {}", id);
-        
-        LOGGER.info("Attempting to search user with ID {} inside the db", id);
-        User user = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: "+ id));
+    public List<UserDTO> getAllUsersWithBrithday(String birthday) throws NotFoundException {
+        LOGGER.trace("started getAllUsersWithFristName");
 
-        //gets bd from user
-        String bd = user.getBirthday();
-        if(bd == null) throw new NotFoundException("The users birthday was not found inside the DB ");
+        LOGGER.info("Attempting to search user with the birthday of {} inside the db", birthday);
+        //check if the User is inside the db
+        List<User> userList = userRepository.findAllByBirthday(birthday);
+        if (userList.isEmpty()) {
+            throw new NotFoundException("No users found with the age: " + birthday);
+        }
 
-        //retruns the Uses Birthday
-        LOGGER.info("GET-Request of Birthday of the User successful with ID {}", id);
-        return createUserDTO(user);
+        LOGGER.info("GET-Request was succesful for every user with the birthday {}", birthday);
+        return createListUserDTO(userList); //retrun the DTO 
     }
 
     /**
-     * Retrieves the phone number of a user by their ID.
+     * Retrieves all users with the given phone number from the database.
      *
-     * @param id The ID of the user.
-     * @return The phone number of the user.
-     * @throws NotFoundException If the user or their phone number is not found in the database.
-     * @throws Exception For unexpected database errors.
+     * @param number The phone number of the users to search for.
+     * @return A list of UserDTOs for users with the given phone number.
+     * @throws NotFoundException If no users with the given phone number are found in the database.
      */
-    public UserDTO getNumberById(int id) throws NotFoundException {
+    public List<UserDTO> getAllUsersWithNumber(String number) throws NotFoundException {
+        LOGGER.trace("started getAllUsersWithNumber");
 
-        LOGGER.info("Attempting to search user with ID {} inside the db", id);
-        User user = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: " + id));
-    
-        String number = user.getNumber();
-        if (number == null) throw new NotFoundException("The users number was not found inside the DB");
-        LOGGER.info("GET-Request of Birthday of the User successful with ID {}", id);
-        return createUserDTO(user);
+        LOGGER.info("Attempting to search user with the number of {} inside the db", number);
+        //check if the User is inside the db
+        List<User> userList = userRepository.findAllByNumber(number);
+        if (userList.isEmpty()) {
+            throw new NotFoundException("No users found with the number: " + number);
+        }
+
+        LOGGER.info("GET-Request was succesful for every user with the number {}", number);
+        return createListUserDTO(userList); //retrun the DTO 
     }
-    
+
+
+    //just one User
+
+
     /**
      * Retrieves the Email of a user by their ID.
      *
@@ -286,5 +275,30 @@ public class UserGetService {
         .setEmail(userEnitiy.getEmail())
         .setNotes(userEnitiy.getNotes()); 
     }
+
+      //mapping from dto to user 
+      private User createUser(UserDTO userDTO) {
+        return new User()
+        .setFirstname(userDTO.getFirstname())
+        .setLastname(userDTO.getLastname())
+        .setAge(userDTO.getAge())
+        .setBirthday(userDTO.getBirthday())
+        .setNumber(userDTO.getNumber())
+        .setPassword(userDTO.getPassword()) 
+        .setEmail(userDTO.getEmail())
+        .setNotes(userDTO.getNotes()); 
+    }
+
+     private List<UserDTO> createListUserDTO(List<User> userListEntity) {
+        List<UserDTO> usersFriendListDtos = userListEntity.stream()
+            .map(user -> this.createUserDTO(user))
+            .collect(Collectors.toList());
+        return usersFriendListDtos; 
+    }
+
+     public UserDTO getLastNameById(Integer id) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getLastNameById'");
+     }
 
 }

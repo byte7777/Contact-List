@@ -50,7 +50,7 @@ public class UserManageService {
     }
 
     private boolean isEmailExisting(String email) {
-        return userRepository.findByemail(email) != null;
+        return userRepository.findByEmail(email) != null;
      }
  
      //mapping from DTO TO USER for DB 

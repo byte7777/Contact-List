@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
@@ -15,6 +16,7 @@ import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@Service
 public class UserGetService {
 
      private final Logger LOGGER = LoggerFactory.getLogger(getClass());
@@ -266,6 +268,7 @@ public class UserGetService {
      //mapping from DTO TO USER for DB 
      private UserDTO createUserDTO(User userEnitiy) {
         return new UserDTO()
+        .setId(userEnitiy.getId())
         .setFirstname(userEnitiy.getFirstname())
         .setLastname(userEnitiy.getLastname())
         .setAge(userEnitiy.getAge())
@@ -279,6 +282,7 @@ public class UserGetService {
       //mapping from dto to user 
       private User createUser(UserDTO userDTO) {
         return new User()
+        .setId(userDTO.getId())
         .setFirstname(userDTO.getFirstname())
         .setLastname(userDTO.getLastname())
         .setAge(userDTO.getAge())

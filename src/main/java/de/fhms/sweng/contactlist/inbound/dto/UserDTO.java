@@ -22,6 +22,7 @@ public class UserDTO {
     private String notes;
 
     private FriendListDTO friendListDTO; //every user has one friend list
+    private AddressDTO addressDTO; //every user has one address
 
    
     /* 
@@ -51,7 +52,8 @@ public class UserDTO {
     } //TODO NOCH CON ANAPPSEN
 
     public UserDTO() {
-    this.friendListDTO = new FriendListDTO(); // Initialize with an empty FriendListDTO        
+    this.friendListDTO = new FriendListDTO();
+     // Initialize with an empty FriendListDTO        
     }
 
     // Getters and Setters
@@ -59,8 +61,9 @@ public class UserDTO {
         return id;
     }
 
-    public void setId(int id) {
+    public UserDTO setId(int id) {
         this.id = id;
+        return this;
     }
 
     public String getFirstname() {
@@ -135,6 +138,25 @@ public class UserDTO {
         return this;
     }
 
+
+    public FriendListDTO getFriendListDTO() {
+        return friendListDTO;
+    }
+
+    public UserDTO setFriendListDTO(FriendListDTO friendListDTO) {
+        this.friendListDTO = friendListDTO;
+        return this;
+    }
+
+    public AddressDTO getAddressDTO() {
+        return addressDTO;
+    }
+
+    public UserDTO setAddressDTO(AddressDTO addressDTO) {
+        this.addressDTO = addressDTO;
+        return this;
+    }
+
     @Override
     public String toString() {
         return "UserDTO{" +
@@ -149,8 +171,7 @@ public class UserDTO {
                 '}';
     }
 
-    public int getUserId() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getUserId'");
-    }
+
+  
+
 }

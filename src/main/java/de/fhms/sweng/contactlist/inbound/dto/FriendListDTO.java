@@ -31,8 +31,9 @@ public class FriendListDTO extends ArrayList<UserDTO> {
         this.friends.remove(friend);
     }
 
-    public void setId(int id) {
+    public FriendListDTO setId(int id) {
         this.id = id;
+        return this;
     }
 
     public int getUserId() {

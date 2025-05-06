@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
@@ -19,6 +20,7 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import de.fhms.sweng.contactlist.outbound.friendListRepository;
 
+@Service
 public class GetFriendListService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(GetFriendListService.class);
@@ -160,36 +162,36 @@ public class GetFriendListService {
      * @param userEnitiy The User entity to map.
      * @return The mapped UserDTO.
      */
+  
     private UserDTO createUserDTO(User userEnitiy) {
-        LOGGER.debug("Mapping User entity to UserDTO");
         return new UserDTO()
-            .setFirstname(userEnitiy.getFirstname())
-            .setLastname(userEnitiy.getLastname())
-            .setAge(userEnitiy.getAge())
-            .setBirthday(userEnitiy.getBirthday())
-            .setNumber(userEnitiy.getNumber())
-            .setPassword(userEnitiy.getPassword()) 
-            .setEmail(userEnitiy.getEmail())
-            .setNotes(userEnitiy.getNotes()); 
-    }
-
+        .setId(userEnitiy.getId())
+        .setFirstname(userEnitiy.getFirstname())
+        .setLastname(userEnitiy.getLastname())
+        .setAge(userEnitiy.getAge())
+        .setBirthday(userEnitiy.getBirthday())
+        .setNumber(userEnitiy.getNumber())
+        .setPassword(userEnitiy.getPassword()) 
+        .setEmail(userEnitiy.getEmail())
+        .setNotes(userEnitiy.getNotes()); 
+}
     /**
-     * Maps a UserDTO to a User entity.
+     * Maps a UserDTO to a User entity 
      *
-     * @param userDTO The UserDTO to map.
-     * @return The mapped User entity.
+     * @param userEnitiy The User entity to map.
+     * @return The mapped UserDTO.
      */
     private User createUser(UserDTO userDTO) {
-        LOGGER.debug("Mapping UserDTO to User entity");
         return new User()
-            .setFirstname(userDTO.getFirstname())
-            .setLastname(userDTO.getLastname())
-            .setAge(userDTO.getAge())
-            .setBirthday(userDTO.getBirthday())
-            .setNumber(userDTO.getNumber())
-            .setPassword(userDTO.getPassword()) 
-            .setEmail(userDTO.getEmail())
-            .setNotes(userDTO.getNotes()); 
+        .setId(userDTO.getId())
+        .setFirstname(userDTO.getFirstname())
+        .setLastname(userDTO.getLastname())
+        .setAge(userDTO.getAge())
+        .setBirthday(userDTO.getBirthday())
+        .setNumber(userDTO.getNumber())
+        .setPassword(userDTO.getPassword()) 
+        .setEmail(userDTO.getEmail())
+        .setNotes(userDTO.getNotes()); 
     }
 
     /**

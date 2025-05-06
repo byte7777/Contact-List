@@ -78,8 +78,9 @@ public class FriendList extends ArrayList<User> {
     public int getId() {
         return id;
     }
-    public void setId(int id) {
+    public FriendList setId(int id) {
         this.id = id;
+        return this;
     }
     @Override
     public int hashCode() {

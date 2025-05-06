@@ -3,10 +3,12 @@ package de.fhms.sweng.contactlist.model.Services.UserServices;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@Service
 public class UserDeleteService {
 
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());

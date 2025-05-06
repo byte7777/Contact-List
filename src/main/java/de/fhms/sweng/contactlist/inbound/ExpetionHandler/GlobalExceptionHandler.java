@@ -3,6 +3,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
 import org.springframework.transaction.TransactionSystemException;
@@ -98,8 +99,8 @@ public class GlobalExceptionHandler {
      * @param ex The UserAlreadyExisits instance.
      * @return A ResponseEntity containing the error details and HTTP status.
      */
-    @ExceptionHandler(UserAlreadyExisits.class)
-    public ResponseEntity<ErrorResponse> handleUserAlreadyExists(UserAlreadyExisits ex) {
+    @ExceptionHandler(AlreadyExisits.class)
+    public ResponseEntity<ErrorResponse> handleUserAlreadyExists(AlreadyExisits ex) {
         ErrorResponse error = new ErrorResponse(
             LocalDateTime.now(),
             HttpStatus.CONFLICT.value(),  // 409 Conflict
@@ -125,6 +126,12 @@ public class GlobalExceptionHandler {
             .body("Das angegebene Feld existiert nicht: " + ex.getMessage());
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
+        return ResponseEntity
+        .status(HttpStatus.BAD_REQUEST)
+        .body("The givin inpute was invalid: " + ex.getMessage());
+    }
 
 
     //FOR DB ERORRS

@@ -68,8 +68,9 @@ public class User {
     public int getId() {
         return id;
     }
-    public void setId(int id) {
+    public User setId(int id) {
         this.id = id;
+        return this;
     }
     public String getFirstname() {
         return firstname;
@@ -140,8 +141,9 @@ public class User {
     public FriendList getFriendList() {
         return friendList;
     }
-    public void setFriendList(FriendList friendList) {
+    public User setFriendList(FriendList friendList) {
         this.friendList = friendList;
+        return this;
     } 
     
     public User setPassword(String password){

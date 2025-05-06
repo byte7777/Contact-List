@@ -3,8 +3,13 @@ package de.fhms.sweng.contactlist.model.Services.UserServices;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.core.Authentication;
 
+import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.User;
@@ -17,74 +22,126 @@ public class UserManageService {
     
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());
 
-    
     @Autowired
     private UserRepository userRepository;
 
-      /**
-     * Creates a new User. If the user is already in the db it throws a new UserAleradyExitits expetion and does NOT UPDATE the User!!
-     * For Update please use the spefic Update method 
-     * @param user the new User
-     * @throws NotFoundException
-     * @throws AlreadyExisits
-     */ 
-    //TODO ADD JWT 
-    public void registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits{
-        if (userDTO == null)  {
-            LOGGER.error("The given User is null");
-            throw new IllegalArgumentException("User was null"); 
+    // Security components
+    private JwtProvider jwtProvider;
+    private AuthenticationManager authenticationManager; 
+    private PasswordEncoder passwordEncoder;
+
+    /**
+     * Registers a new user in the system.
+     * If the user already exists in the database, an exception is thrown.
+     * For updating an existing user, use the specific update method.
+     *
+     * @param userDTO The UserDTO object containing the user's details.
+     * @return A JWT token for the newly registered user.
+     * @throws NotFoundException If the user cannot be found after registration.
+     * @throws AlreadyExisits If a user with the same email already exists.
+     */
+    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits {
+        LOGGER.trace("Started registerUser method");
+        if (userDTO == null) {
+            LOGGER.error("The given UserDTO is null");
+            throw new IllegalArgumentException("User was null");
         }
 
-        if (isEmailExisting(userDTO.getEmail())) throw new AlreadyExisits("User already exists"); 
+        if (isEmailExisting(userDTO.getEmail())) {
+            LOGGER.warn("User with email {} already exists", userDTO.getEmail());
+            throw new AlreadyExisits("User already exists");
+        }
 
-        //save User
         User userEntity = createNewUser(userDTO);
-
-        //add FriendList and Address but thier are empty
+        LOGGER.debug("Mapped UserDTO to User entity: {}", userEntity);
 
         userRepository.save(userEntity);
         LOGGER.info("User with ID {} has been saved successfully", userEntity.getId());
+
+        User user = userRepository.findByEmail(userDTO.getEmail());
+        if (user == null) {
+            LOGGER.error("User with email {} was not found in the database after registration", userDTO.getEmail());
+            throw new NotFoundException("User was not found inside the DB after creating");
+        }
+
+        String jwt = jwtProvider.createJwt(user.getId(), user.getFirstname(), user.getLastname(), user.getEmail());
+        LOGGER.info("JWT token created for user with ID {}", user.getId());
+        return jwt;
     }
 
-      public User loginUser(User user) throws NotFoundException, AlreadyExisits{
-        //TODO
+    /**
+     * Authenticates a user and generates a JWT token.
+     *
+     * @param email The email of the user.
+     * @param password The password of the user.
+     * @return A JWT token for the authenticated user.
+     * @throws NotFoundException If the user is not found.
+     * @throws AlreadyExisits If the user is already logged in (optional logic).
+     */
+    public String loginUser(String email, String password) throws NotFoundException, AlreadyExisits {
+        LOGGER.trace("Started loginUser method for email {}", email);
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
+        LOGGER.info("User with email {} authenticated successfully", email);
+        String jwt = jwtProvider.createJwt(email);
+        LOGGER.info("JWT token created for user with email {}", email);
+        return jwt;
+    }
+
+    /**
+     * Changes the password of a user.
+     *
+     * @param user The User object containing the updated password.
+     * @return The updated User object.
+     */
+    public User changePw(User user) {
+        LOGGER.trace("Started changePw method for user ID {}", user.getId());
+        // TODO: Implement password change logic
+        LOGGER.warn("Password change logic is not yet implemented");
         return null;
     }
 
-    public User changePw(User user) {
-        //TODO
-        return null; 
+    /**
+     * Checks if an email already exists in the database.
+     *
+     * @param email The email to check.
+     * @return True if the email exists, false otherwise.
+     */
+    private boolean isEmailExisting(String email) {
+        LOGGER.debug("Checking if email {} exists in the database", email);
+        return userRepository.findByEmail(email) != null;
     }
 
-    private boolean isEmailExisting(String email) {
-        return userRepository.findByEmail(email) != null;
-     }
- 
-     //mapping from DTO TO USER for DB 
-     private User createNewUser(UserDTO userDTO) {
-
-        //THE IDEA: The User can have a address but it is not ness. for the regestration. 
-        //When the user has a address, then it can be automaticly be updated, but if not the address can be updated later
-       
-        //add Information: 
+    /**
+     * Maps a UserDTO to a new User entity.
+     * If the UserDTO contains an address, it is also mapped; otherwise, an empty address is created.
+     *
+     * @param userDTO The UserDTO to map.
+     * @return The mapped User entity.
+     */
+    private User createNewUser(UserDTO userDTO) {
+        LOGGER.debug("Mapping UserDTO to User entity");
         Address address;
         if (userDTO.getAddressDTO() != null) {
-             address = new Address()
+            LOGGER.debug("Mapping AddressDTO to Address entity");
+            address = new Address()
                 .setStreet(userDTO.getAddressDTO().getStreet())
                 .setCity(userDTO.getAddressDTO().getCity())
                 .setZipCode(userDTO.getAddressDTO().getZipCode())
                 .setState(userDTO.getAddressDTO().getState())
                 .setCountry(userDTO.getAddressDTO().getCountry());
         } else {
-            address = new Address(); 
+            LOGGER.debug("No AddressDTO provided, creating an empty Address entity");
+            address = new Address();
         }
-    
-        //Return a new User with only the need attribute. The Construcot of User already builds a FriendList
-         return new User()
-         .setFirstname(userDTO.getFirstname())
-         .setLastname(userDTO.getLastname())
-         .setPassword(userDTO.getPassword()) 
-         .setEmail(userDTO.getEmail())
-         .setAddress(address);
-     }
+
+        User user = new User()
+            .setFirstname(userDTO.getFirstname())
+            .setLastname(userDTO.getLastname())
+            .setEmail(userDTO.getEmail())
+            .setAddress(address)
+            .setPassword(passwordEncoder.encode(userDTO.getPassword()));
+
+        LOGGER.debug("Created new User entity: {}", user);
+        return user;
+    }
 }

@@ -80,6 +80,7 @@ public class UserManageService {
      */
     public String loginUser(String email, String password) throws NotFoundException, AlreadyExisits {
         LOGGER.trace("Started loginUser method for email {}", email);
+        
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
         LOGGER.info("User with email {} authenticated successfully", email);
         String jwt = jwtProvider.createJwt(email);

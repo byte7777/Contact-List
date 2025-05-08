@@ -1,5 +1,8 @@
 package de.fhms.sweng.contactlist.model;
 
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
 import jakarta.persistence.*;
 
 
@@ -40,7 +43,7 @@ public class User {
     private String email;
     private String password; 
     private String notes; 
-    private boolean premiumStatus = false; 
+    private Role role = Role.USER; 
 
     //attributes with dep of other classes
     //
@@ -150,14 +153,20 @@ public class User {
         this.password = password;
         return this; 
     }
-    
-    public boolean isPremiumUser() {
-        return premiumStatus;
+
+    public String getPassword() {
+        return password; 
     }
 
-    public void setPremiumUser(boolean premiumUser) {
-        this.premiumStatus = premiumUser;
+    public Role getRole() {
+        return role;
     }
+
+    public void setRole(Role role) {
+        this.role = role;
+    }
+    
+    
     
 
     //other java stuff 
@@ -254,11 +263,6 @@ public class User {
                 + "]";
     }
 
-    public String getPassword() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getPassword'");
-    }
-
 
     //TODO
     //Noch Validierungsmehtoden für email, age und brithday usw machen
@@ -280,6 +284,13 @@ public class User {
         String birthdayRegex = "^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
         return birthdayRegex != null && birthday.matches(birthdayRegex);
     }
+
+    public String getPasswordHash() {
+        PasswordEncoder encoder = new BCryptPasswordEncoder();
+        return encoder.encode(password);
+    }
+
+   
     
 
 }

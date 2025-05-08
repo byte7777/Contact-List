@@ -27,7 +27,7 @@ model Schicht model Schicht model Schicht model Schicht model Schicht model Schi
 
 inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht:
 1: Die Rest-pfarde nochmal anpassen
-
+2: EIngabe validierung noch hinzufügen
 
 
 ÄNDERN: 

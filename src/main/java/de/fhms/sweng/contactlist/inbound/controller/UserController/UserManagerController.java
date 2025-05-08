@@ -22,8 +22,9 @@ class UserManagerController {
     private JwtProvider jwtProvider;
      
     @PostMapping("/register")
-    public void registerUser(@RequestBody @Valid UserDTO newUser) {
+    public String registerUser(@RequestBody @Valid UserDTO newUser) {
         this.userService.registerUser(newUser);
+        return jwtProvider.createJwt(newUser.getEmail());
     }
 
     @PostMapping("/login")

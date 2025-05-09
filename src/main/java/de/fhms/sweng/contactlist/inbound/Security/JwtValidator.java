@@ -67,6 +67,9 @@ public class JwtValidator {
                     .build()
                     .parseSignedClaims(jwt);
             return true;
+
+            /* mainly this ex: ExpiredJwtException | UnsupportedJwtException| MalformedJwtException |
+                SignatureException | IllegalArgumentException */
         } catch (Exception e) {
             LOGGER.info("Token rejected because " + e.getMessage());
             throw new NotFoundException("JWT invalid");
@@ -97,6 +100,21 @@ public class JwtValidator {
         final Claims payload = token.getPayload();
         return payload.getSubject();
     }
-}
 
+    /**
+     * Extracts the user's id from a JWT.
+     * @param jwt
+     * @return
+     */
+    public int getUserId(String jwt) {
+        final Jws<Claims> token = Jwts.parser()
+                .verifyWith(publicKey)
+                .build()
+                .parseSignedClaims(jwt);
+        final Claims payload = token.getPayload();
+    
+        return payload.get("id", int.class); 
+    }   
+
+}
 

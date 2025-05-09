@@ -1,10 +1,13 @@
 package de.fhms.sweng.contactlist.inbound.controller.UserController;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserDeleteService;
 
@@ -13,10 +16,13 @@ import de.fhms.sweng.contactlist.model.Services.UserServices.UserDeleteService;
 public class DeleteUserController {
     
     private UserDeleteService userService;
-     
+    private JwtValidator jwtValidator;
+    
+    @PreAuthorize("hasAuthority('USER')")
     @DeleteMapping("/deleteUser/{id}")
-    public void deleteUserById(@RequestBody UserDTO oldUser) {
-        this.userService.deleteUserById(oldUser.getId());
+    public void deleteUserById(@RequestHeader String Authentication) {
+        int userID = jwtValidator.getUserId(Authentication.substring(7));
+        this.userService.deleteUserById(userID);
     }
 
     @DeleteMapping("/deleteUser/{email}")

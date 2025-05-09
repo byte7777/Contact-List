@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserManageService;
+import de.fhms.sweng.contactlist.model.Role;
+import de.fhms.sweng.contactlist.model.User;
 
 
 import jakarta.validation.Valid;
@@ -24,13 +26,13 @@ class UserManagerController {
     @PostMapping("/register")
     public String registerUser(@RequestBody @Valid UserDTO newUser) {
         this.userService.registerUser(newUser);
-        return jwtProvider.createJwt(newUser.getEmail());
+        return jwtProvider.createJwt(newUser.getEmail(), Role.USER);
     }
 
     @PostMapping("/login")
     public String loginUser(@RequestBody String userEmail, @RequestBody String password) {
-       userService.loginUser(userEmail, password);
-       return jwtProvider.createJwt(userEmail);
+      Role role = userService.loginUser(userEmail, password);
+      return jwtProvider.createJwt(userEmail, role);
     }
 
     @PutMapping("/change-pw/{pw}")

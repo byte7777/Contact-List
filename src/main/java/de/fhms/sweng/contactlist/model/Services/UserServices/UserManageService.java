@@ -12,6 +12,7 @@ import org.springframework.security.core.Authentication;
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Address;
+import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
@@ -64,9 +65,8 @@ public class UserManageService {
             throw new NotFoundException("User was not found inside the DB after creating");
         }
 
-        String jwt = jwtProvider.createJwt(user.getId(), user.getFirstname(), user.getLastname(), user.getEmail());
         LOGGER.info("JWT token created for user with ID {}", user.getId());
-        return jwt;
+        return jwtProvider.createJwt(user.getEmail(),  Role.USER );
     }
 
     /**
@@ -78,14 +78,12 @@ public class UserManageService {
      * @throws NotFoundException If the user is not found.
      * @throws AlreadyExisits If the user is already logged in (optional logic).
      */
-    public String loginUser(String email, String password) throws NotFoundException, AlreadyExisits {
+    public Role loginUser(String email, String password) throws NotFoundException, AlreadyExisits {
         LOGGER.trace("Started loginUser method for email {}", email);
-        
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
+
         LOGGER.info("User with email {} authenticated successfully", email);
-        String jwt = jwtProvider.createJwt(email);
-        LOGGER.info("JWT token created for user with email {}", email);
-        return jwt;
+        return userRepository.findByEmail(email).getRole();
     }
 
     /**
@@ -140,7 +138,8 @@ public class UserManageService {
             .setLastname(userDTO.getLastname())
             .setEmail(userDTO.getEmail())
             .setAddress(address)
-            .setPassword(passwordEncoder.encode(userDTO.getPassword()));
+            .setPassword(passwordEncoder.encode(userDTO.getPassword()))
+            .setRole(Role.USER);
 
         LOGGER.debug("Created new User entity: {}", user);
         return user;

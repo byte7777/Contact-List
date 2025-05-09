@@ -5,8 +5,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
+import de.fhms.sweng.contactlist.model.Role;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+
 import org.apache.commons.io.IOUtils;
 
 
@@ -17,7 +20,10 @@ import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
+import java.util.Base64;
 import java.util.Date;
+
+import javax.crypto.SecretKey;
 
 /**
  * Component responsible for creating JWT tokens and loading the RSA private key used for signing.
@@ -29,6 +35,7 @@ public class JwtProvider {
     private long validityTime;
 
     private PrivateKey privateKey;
+    
 
     /**
      * Loads the RSA private key from the classpath resource 'privateKey'.
@@ -58,12 +65,15 @@ public class JwtProvider {
      * @param email     the user's email address
      * @return the signed JWT as a string
      */
-    public String createJwt(int id, String firstname, String lastname, String email) {
-        final Claims claims = (Claims) Jwts.claims();  //new claim obj has to be cast see docu from jjwt (!)
+    public String createJwt(int id, String email, Role role) {
+        //Claims 
+        final Claims claims = (Claims) Jwts.claims()  //new claim obj has to be cast see docu from jjwt (!)
+        .subject(email)
+        .build();
+        //add claims
         claims.put("id", id);
-        claims.put("firstname", firstname);
-        claims.put("lastname", lastname);
-        claims.put("email", email);
+        claims.put("role", role);
+       
 
         Date now = new Date();
         Date validity = new Date(now.getTime() + validityTime);
@@ -82,7 +92,7 @@ public class JwtProvider {
      * @param email the user's email address
      * @return the signed JWT as a string
      */
-    public String createJwt(String email) {
+    public String createJwt(String email, Role role) {
         final Claims claims = (Claims) Jwts.claims();  //new claim obj has to be cast see docu from jjwt (!)
         claims.put("email", email);
 

@@ -34,3 +34,6 @@ inbound Schicht: inbound Schicht: inbound Schicht: inbound Schicht: inbound Schi
 Für jeden UseCase eine DTO, sowie Service und Controller Klasse
 Alle einzelnden getMethoden raus nur eine mit getUser -> einfach eine methode 
 
+ALLGEMEINE FKT:
+1. Nutzerverwaltung
+2. FriendRequest 

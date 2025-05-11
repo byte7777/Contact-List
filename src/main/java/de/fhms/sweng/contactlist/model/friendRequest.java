@@ -1,45 +1,71 @@
 package de.fhms.sweng.contactlist.model;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 
 @Entity
-public class friendRequest  {
+public class FriendRequest  {
     
-    private String sender;
-    private String receiver;
-    private Integer timeStamp;
+    @Id
+    @GeneratedValue
+    private int id;
+
+    @ManyToOne
+    private User sender;
+
+    @ManyToOne
+    private User receiver;
+
+    private LocalDateTime timeStamp;
     FriendRequestStatus friendRequestStatus;
 
-    public friendRequest(String sender, String receiver, Integer timeStamp, FriendRequestStatus friendRequestStatus) {
+    public FriendRequest() {}
+
+    public FriendRequest(User sender, User receiver, FriendRequestStatus friendRequestStatus) {
         this.sender = sender;
         this.receiver = receiver;
-        this.timeStamp = timeStamp;
+        this.timeStamp = LocalDateTime.now();
         this.friendRequestStatus = friendRequestStatus;
     }
     
-    public String getSender() {
+    public User getSender() {
         return sender;
     }
-    public void setSender(String sender) {
+    public FriendRequest setSender(User sender) {
         this.sender = sender;
+        return this;
     }
-    public String getReceiver() {
+    public User getReceiver() {
         return receiver;
     }
-    public void setReceiver(String receiver) {
+    public FriendRequest setReceiver(User receiver) {
         this.receiver = receiver;
+        return this;
     }
-    public Integer getTimeStamp() {
+    public LocalDateTime getTimeStamp() {
         return timeStamp;
     }
-    public void setTimeStamp(Integer timeStamp) {
+    public void setTimeStamp(LocalDateTime timeStamp) {
         this.timeStamp = timeStamp;
     }
     public FriendRequestStatus getFriendRequestStatus() {
         return friendRequestStatus;
     }
-    public void setFriendRequestStatus(FriendRequestStatus friendRequestStatus) {
+    public FriendRequest setFriendRequestStatus(FriendRequestStatus friendRequestStatus) {
         this.friendRequestStatus = friendRequestStatus;
+        return this;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
     
         

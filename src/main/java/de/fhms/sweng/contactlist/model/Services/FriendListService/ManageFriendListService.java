@@ -39,7 +39,7 @@ public class ManageFriendListService {
             //mapping
             User newFriendEntity = createUser(newFriendDTO);
 
-            //Check if user or friend is null and if user is already in the Friendlist
+            //Check if user or friend is null 
             if (newFriendEntity == null) throw new IllegalArgumentException("newFriend is null");
 
             User user = userRepository.findById(id) //returns the new FriendList from db 
@@ -50,8 +50,16 @@ public class ManageFriendListService {
             if (userFriendList.contains(newFriendEntity)) {
             throw new AlreadyInFriendListException("User is already in the friend list."); } //if the user is already in the friendList
             
+            //add friends from boths sides to the FriendList
+            FriendList userFriendListFromFriend = newFriendEntity.getFriendList();
+            if (userFriendListFromFriend.contains(user)) {
+                throw new AlreadyInFriendListException("User is already in the friend list."); } //if the user is already in the friendList
+
             userFriendList.addFriend(newFriendEntity); //added the friend to the friendlist
+            userFriendListFromFriend.add(user);
+
             friendListRepository.save(userFriendList); //update inside the db
+            friendListRepository.save(userFriendListFromFriend);
             
             LOGGER.info("Successfully added a new friend to the friend list of user with ID {}", id);
             return createFriendListDTO(userFriendList);

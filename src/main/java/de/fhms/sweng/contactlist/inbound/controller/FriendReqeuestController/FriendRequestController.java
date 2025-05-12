@@ -24,8 +24,8 @@ public class FriendRequestController {
     }
 
     @PutMapping("/cancel")
-    public void cancelFriendRequest() {
-        //TODO
+    public void cancelFriendRequest(FriendRequestDTO friendRequestDTO) {
+        this.friendRequestService.cancelFriendRequest(friendRequestDTO);
     }
 
     

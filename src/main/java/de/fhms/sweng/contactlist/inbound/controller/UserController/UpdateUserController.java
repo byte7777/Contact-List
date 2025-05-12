@@ -9,7 +9,7 @@ import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserUpdateService;
 
 @RestController
-@RequestMapping("/rest/user")
+@RequestMapping("/rest/users")
 public class UpdateUserController {
 
     private UserUpdateService userService;

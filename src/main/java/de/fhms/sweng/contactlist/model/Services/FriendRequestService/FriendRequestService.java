@@ -15,6 +15,7 @@ import de.fhms.sweng.contactlist.model.FriendRequestStatus;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendListService;
 import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import de.fhms.sweng.contactlist.outbound.friendListRepository;
@@ -28,6 +29,8 @@ public class FriendRequestService {
     private FriendRequestRepository friendRequestRepository;
     @Autowired
     private friendListRepository friendListRepository;
+    @Autowired
+    private ManageFriendListService friendListService;
 
     public FriendRequestDTO sendFriendRequest(UserDTO senderDTO, UserDTO revciverDTO) {
        
@@ -64,11 +67,32 @@ public class FriendRequestService {
 
     
 
-    public void acceptFriendRequest(FriendRequest friendRequest) {
-        //TO DO?
+    public FriendRequestDTO acceptFriendRequest(FriendRequestDTO friendRequestDTO) {
+        User sender = userRepository.findById(friendRequestDTO.getSenderId())
+                     .orElseThrow(() -> new NotFoundException("Sender was not found"));
+
+        User receiver = userRepository.findById(friendRequestDTO.getReceiverId())
+                    .orElseThrow(() -> new NotFoundException("Receiver was not found"));
+
+        FriendRequest friendRequestEntity = createEntity(friendRequestDTO, sender, receiver);
+        
+
+        User newFriend = userRepository.findById(friendRequestDTO.getReceiverId())
+        .orElseThrow(() -> new NotFoundException("User was not Found"));
+
+        UserDTO tmp = createUserDTO(newFriend);
+
+        //add friend to FriendList via FriendListService
+        friendListService.addUserToFriendListFromId(friendRequestDTO.getSenderId(), tmp );
+
+        friendRequestEntity.setFriendRequestStatus(FriendRequestStatus.ACCEPTED);
+        friendRequestRepository.save(friendRequestEntity);
+        return createDTO(friendRequestEntity); 
     }
 
    
+
+    
 
     private void checkIfFriendshipExists(User sender, User receiver) {
         // 1. Prüfung: Besteht bereits eine Freundschaftsanfrage in irgendeiner Richtung?
@@ -106,5 +130,18 @@ public class FriendRequestService {
         return entity;
     }
 
+    //Hilfsmethode ?
+    private UserDTO createUserDTO(User userEnitiy) {
+    return new UserDTO()
+    .setId(userEnitiy.getId())
+    .setFirstname(userEnitiy.getFirstname())
+    .setLastname(userEnitiy.getLastname())
+    .setAge(userEnitiy.getAge())
+    .setBirthday(userEnitiy.getBirthday())
+    .setNumber(userEnitiy.getNumber())
+    .setPassword(userEnitiy.getPassword()) 
+    .setEmail(userEnitiy.getEmail())
+    .setNotes(userEnitiy.getNotes()); 
+    }
 
 }

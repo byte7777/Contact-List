@@ -101,6 +101,7 @@ public class JwtValidator {
         return payload.getSubject();
     }
 
+    //TODO anpassen dass man die noch richtig bekommt die id
     /**
      * Extracts the user's id from a JWT.
      * @param jwt

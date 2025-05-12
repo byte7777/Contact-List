@@ -39,7 +39,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleNotFound(NotFoundException e) {
         ErrorResponse error = new ErrorResponse(
             LocalDateTime.now(),
-            HttpStatus.NOT_FOUND.value(),
+            HttpStatus.NOT_FOUND.value(), //404 Error 
             e.getMessage()
         );
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);

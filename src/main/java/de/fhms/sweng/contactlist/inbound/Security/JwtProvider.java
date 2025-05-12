@@ -6,6 +6,9 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.model.Role;
+import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.outbound.UserRepository;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
@@ -35,6 +38,8 @@ public class JwtProvider {
     private long validityTime;
 
     private PrivateKey privateKey;
+
+    private UserRepository userRepository;
     
 
     /**
@@ -94,12 +99,15 @@ public class JwtProvider {
      */
     public String createJwt(String email, Role role) {
         final Claims claims = (Claims) Jwts.claims();  //new claim obj has to be cast see docu from jjwt (!)
-        claims.put("email", email);
+        User user = userRepository.findByEmail(email);
+        int id = user.getId();
+        claims.put("id", id);
 
         Date now = new Date();
         Date validity = new Date(now.getTime() + validityTime);
 
         return Jwts.builder()
+                .subject(email)
                 .claims(claims)
                 .issuedAt(now)
                 .expiration(validity)

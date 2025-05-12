@@ -66,7 +66,7 @@ public class UserManageService {
         }
 
         LOGGER.info("JWT token created for user with ID {}", user.getId());
-        return jwtProvider.createJwt(user.getEmail(),  Role.USER );
+        return jwtProvider.createJwt(user.getEmail(),  Role.USER);
     }
 
     /**

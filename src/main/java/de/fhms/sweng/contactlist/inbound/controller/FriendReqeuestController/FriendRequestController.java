@@ -30,15 +30,8 @@ public class FriendRequestController {
 
     
     @PutMapping("/accept")
-    public void acceptFriendRequest() {
-//TODO
+    public void acceptFriendRequest(FriendRequestDTO friendRequestDTO) {
+        this.friendRequestService.acceptFriendRequest(friendRequestDTO);
     }
-
-    @PutMapping("/deny")
-    public void denyFriendRequest() {
-        //TODO
-    }
-
-
 
 }

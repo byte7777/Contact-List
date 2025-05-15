@@ -6,17 +6,22 @@ import java.util.List;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
+import de.fhms.sweng.contactlist.outbound.AddressRepository;
+import de.fhms.sweng.contactlist.model.Services.AddressService.GetAddressService;
 
 @RestController
 @RequestMapping("/rest/user/search")
 public class SearchUserController {
 
     private UserGetService userGetService;
+    private GetAddressService GetaddressService;
 
     //single User 
 
@@ -29,6 +34,12 @@ public class SearchUserController {
     public UserDTO findUsersByEmail(@PathVariable String email) {
         return userGetService.getOneUserByEmail(email);
     }
+
+    @GetMapping("/adress")
+    public AddressDTO getUserAdressById(@PathVariable int id) {
+        return GetaddressService.getAddressById(id);
+    }
+
 
     //attribute search
 

@@ -18,7 +18,7 @@ public interface FriendRequestRepository extends JpaRepository<FriendRequest, In
     SELECT fr FROM FriendRequest fr 
     WHERE (fr.sender = :user1 AND fr.receiver = :user2)
        OR (fr.sender = :user2 AND fr.receiver = :user1) """)
-    Optional<FriendRequest> findBetweenUsers(@Param("user1") User user1, @Param("user2") User user2);
+    FriendRequest findBetweenUsers(@Param("user1") User user1, @Param("user2") User user2);
 
     
 }

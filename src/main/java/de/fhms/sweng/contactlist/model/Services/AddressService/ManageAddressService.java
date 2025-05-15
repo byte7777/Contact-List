@@ -87,6 +87,7 @@ public class ManageAddressService {
         LOGGER.debug("Mapping Address entity to AddressDTO");
         return new AddressDTO()
             .setId(address.getId())
+            .setStreet(address.getStreet())
             .setCity(address.getCity())
             .setState(address.getState())
             .setZipCode(address.getZipCode())
@@ -103,6 +104,7 @@ public class ManageAddressService {
         LOGGER.debug("Mapping AddressDTO to Address entity");
         return new Address()
             .setId(addressDTO.getId())
+            .setStreet(addressDTO.getStreet())
             .setCity(addressDTO.getCity())
             .setState(addressDTO.getState())
             .setZipCode(addressDTO.getZipCode())

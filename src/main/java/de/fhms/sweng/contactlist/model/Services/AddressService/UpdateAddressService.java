@@ -4,7 +4,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Address;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
 
@@ -15,115 +17,185 @@ public class UpdateAddressService {
 
      private AddressRepository addressRepository;
     
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
+   /**
+ * Updates an existing address with the data from the given AddressDTO.
+ *
+ * @param id             the ID of the address to update
+ * @param newAddressDTO  the new address data
+ * @return the updated address as an AddressDTO
+ * @throws NotUpdatedExpetion if the update fails
+ * @throws NotFoundException if the address with the given ID is not found
+ */
+public AddressDTO updateAddressById(int id, AddressDTO newAddressDTO) throws NotUpdatedExpetion, NotFoundException {
+    LOGGER.trace("Attempting to update address for ID {} to {}", id, newAddressDTO);
+    LOGGER.debug("Creating new Address entity from DTO: {}", newAddressDTO);
+    Address newAddressEntity = creatAddressEntity(newAddressDTO);
+    
+    LOGGER.info("Attempting to search Address with ID {} inside the db", id);   
+    Address oldadress = addressRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("Address was not found"));
+    
+    LOGGER.debug("Found Address: {}", oldadress);
+    oldadress
+        .setId(id)
+        .setCity(newAddressEntity.getCity())
+        .setCountry(newAddressEntity.getCountry())
+        .setState(newAddressEntity.getState())
+        .setStreet(newAddressEntity.getStreet())
+        .setZipCode(newAddressEntity.getZipCode());
+
+    LOGGER.debug("Saving updated address: {}", oldadress);
+    addressRepository.save(oldadress);
+    return createAddressDTO(oldadress);
+}
+
+/**
+ * Updates the street of an address by ID.
+ *
+ * @param id         the ID of the address
+ * @param newStreet  the new street name
+ * @return the updated address as an AddressDTO
+ * @throws NotUpdatedExpetion if the update fails
+ */
+public AddressDTO updateStreetById(int id, String newStreet) throws NotUpdatedExpetion {
+    LOGGER.trace("Attempting to update street for address ID {} to {}", id, newStreet);
+
+    LOGGER.info("Attempting to search Address with ID {} inside the db", id);   
+    Address UpdatedAdress = addressRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("Address was not found"));
+    
+    LOGGER.debug("Found Address: {}", UpdatedAdress);
+    UpdatedAdress.setStreet(newStreet);
+
+    LOGGER.debug("Saving updated street: {}", UpdatedAdress);
+    addressRepository.save(UpdatedAdress);
+    return createAddressDTO(UpdatedAdress);
+}
+
+/**
+ * Updates the city of an address by ID.
+ *
+ * @param id       the ID of the address
+ * @param newCity  the new city name
+ * @return the updated address as an AddressDTO
+ * @throws NotUpdatedExpetion if the update fails
+ */
+public AddressDTO updateCityById(int id, String newCity) throws NotUpdatedExpetion {
+    LOGGER.trace("Attempting to update city for address ID {} to {}", id, newCity);
+    
+    LOGGER.info("Attempting to search Address with ID {} inside the db", id);   
+    Address UpdatedAdress = addressRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("Address was not found"));
+
+    LOGGER.debug("Found Address: {}", UpdatedAdress);
+    UpdatedAdress.setCity(newCity);
+
+    LOGGER.debug("Saving updated city: {}", UpdatedAdress);
+    addressRepository.save(UpdatedAdress);
+    return createAddressDTO(UpdatedAdress);
+}
+
+/**
+ * Updates the state of an address by ID.
+ *
+ * @param id        the ID of the address
+ * @param newState  the new state
+ * @return the updated address as an AddressDTO
+ * @throws NotUpdatedExpetion if the update fails
+ */
+public AddressDTO updateStateById(int id, String newState) throws NotUpdatedExpetion {
+    LOGGER.trace("Attempting to update state for address ID {} to {}", id, newState);
+    
+    LOGGER.info("Attempting to search Address with ID {} inside the db", id);   
+    Address UpdatedAdress = addressRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("Address was not found"));
+
+    LOGGER.debug("Found Address: {}", UpdatedAdress);
+    UpdatedAdress.setState(newState);
+
+    LOGGER.debug("Saving updated state: {}", UpdatedAdress);
+    addressRepository.save(UpdatedAdress);
+    return createAddressDTO(UpdatedAdress);
+}
+
+/**
+ * Updates the zip code of an address by ID.
+ *
+ * @param id          the ID of the address
+ * @param newZipCode  the new zip code
+ * @return the updated address as an AddressDTO
+ * @throws NotUpdatedExpetion if the update fails
+ */
+public AddressDTO updateZipCodeById(int id, String newZipCode) throws NotUpdatedExpetion {
+    LOGGER.trace("Attempting to update zipCode for address ID {} to {}", id, newZipCode);
+    
+    LOGGER.info("Attempting to search Address with ID {} inside the db", id);   
+    Address UpdatedAdress = addressRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("Address was not found"));
+
+    LOGGER.debug("Found Address: {}", UpdatedAdress);
+    UpdatedAdress.setZipCode(newZipCode);
+
+    LOGGER.debug("Saving updated zip code: {}", UpdatedAdress);
+    addressRepository.save(UpdatedAdress);
+    return createAddressDTO(UpdatedAdress);
+}
+
+/**
+ * Updates the country of an address by ID.
+ *
+ * @param id          the ID of the address
+ * @param newCountry  the new country
+ * @return the updated address as an AddressDTO
+ * @throws NotUpdatedExpetion if the update fails
+ */
+public AddressDTO updateCountryById(int id, String newCountry) throws NotUpdatedExpetion {
+    LOGGER.trace("Attempting to update country for address ID {} to {}", id, newCountry);
+    
+    LOGGER.info("Attempting to search Address with ID {} inside the db", id);   
+    Address UpdatedAdress = addressRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("Address was not found"));
+
+    LOGGER.debug("Found Address: {}", UpdatedAdress);
+    UpdatedAdress.setCountry(newCountry);
+
+    LOGGER.debug("Saving updated country: {}", UpdatedAdress);
+    addressRepository.save(UpdatedAdress);
+    return createAddressDTO(UpdatedAdress);
+}
 
 
-    public Address updateAddressById(int id, Address newAddress) throws Exception, NotUpdatedExpetion {
-        LOGGER.info("Attempting to update address for ID {} to {}", id, newAddress);
-        try {
-            int changedStatus = addressRepository.updateAddressById(id, newAddress);
-            if (changedStatus == 0) {
-                throw new NotUpdatedExpetion("Address was not updated for Address with id: " + id);
-            }
-            LOGGER.info("Successfully updated address for ID {}", id);
-            return addressRepository.findById(id)
-                    .orElseThrow(() -> new Exception("Address with id " + id + " not found after update."));
-        } catch (Exception e) {
-            LOGGER.error("Failed to update address for ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new Exception(e.toString());
-        }
+      /**
+     * Maps an Address entity to an AddressDTO.
+     *
+     * @param address The Address entity to be mapped.
+     * @return The mapped AddressDTO object.
+     */
+    private AddressDTO createAddressDTO(Address address) {
+        LOGGER.debug("Mapping Address entity to AddressDTO");
+        return new AddressDTO()
+            .setId(address.getId())
+            .setStreet(address.getStreet())
+            .setCity(address.getCity())
+            .setState(address.getState())
+            .setZipCode(address.getZipCode())
+            .setCountry(address.getCountry());
     }
 
-
-    public Address updateStreetById(int id, String newStreet) throws Exception, NotUpdatedExpetion {
-        LOGGER.info("Attempting to update street for address ID {} to {}", id, newStreet);
-        try {
-            int changedStatus = addressRepository.updateStreetById(id, newStreet);
-            if (changedStatus == 0) {
-                throw new NotUpdatedExpetion("Street was not updated for Address with id: " + id);
-            }
-            LOGGER.info("Successfully updated street for address ID {}", id);
-            return addressRepository.findById(id)
-                    .orElseThrow(() -> new Exception("Address with id " + id + " not found after update."));
-        } catch (Exception e) {
-            LOGGER.error("Failed to update street for address ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new Exception(e.toString());
-        }
-    }
-    
-    public Address updateCityById(int id, String newCity) throws Exception, NotUpdatedExpetion {
-        LOGGER.info("Attempting to update city for address ID {} to {}", id, newCity);
-        try {
-            int changedStatus = addressRepository.updateCityById(id, newCity);
-            if (changedStatus == 0) {
-                throw new NotUpdatedExpetion("City was not updated for Address with id: " + id);
-            }
-            LOGGER.info("Successfully updated city for address ID {}", id);
-            return addressRepository.findById(id)
-                    .orElseThrow(() -> new Exception("Address with id " + id + " not found after update."));
-        } catch (Exception e) {
-            LOGGER.error("Failed to update city for address ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new Exception(e.toString());
-        }
-    }
-    
-    public Address updateStateById(int id, String newState) throws Exception, NotUpdatedExpetion {
-        LOGGER.info("Attempting to update state for address ID {} to {}", id, newState);
-        try {
-            int changedStatus = addressRepository.updateStateById(id, newState);
-            if (changedStatus == 0) {
-                throw new NotUpdatedExpetion("State was not updated for Address with id: " + id);
-            }
-            LOGGER.info("Successfully updated state for address ID {}", id);
-            return addressRepository.findById(id)
-                    .orElseThrow(() -> new Exception("Address with id " + id + " not found after update."));
-        } catch (Exception e) {
-            LOGGER.error("Failed to update state for address ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new Exception(e.toString());
-        }
-    }
-    
-    public Address updateZipCodeById(int id, String newZipCode) throws Exception, NotUpdatedExpetion {
-        LOGGER.info("Attempting to update zipCode for address ID {} to {}", id, newZipCode);
-        try {
-            int changedStatus = addressRepository.updateZipCodeById(id, newZipCode);
-            if (changedStatus == 0) {
-                throw new NotUpdatedExpetion("ZipCode was not updated for Address with id: " + id);
-            }
-            LOGGER.info("Successfully updated zipCode for address ID {}", id);
-            return addressRepository.findById(id)
-                    .orElseThrow(() -> new Exception("Address with id " + id + " not found after update."));
-        } catch (Exception e) {
-            LOGGER.error("Failed to update zipCode for address ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new Exception(e.toString());
-        }
-    }
-    
-    public Address updateCountryById(int id, String newCountry) throws Exception, NotUpdatedExpetion {
-        LOGGER.info("Attempting to update country for address ID {} to {}", id, newCountry);
-        try {
-            int changedStatus = addressRepository.updateCountryById(id, newCountry);
-            if (changedStatus == 0) {
-                throw new NotUpdatedExpetion("Country was not updated for Address with id: " + id);
-            }
-            LOGGER.info("Successfully updated country for address ID {}", id);
-            return addressRepository.findById(id)
-                    .orElseThrow(() -> new Exception("Address with id " + id + " not found after update."));
-        } catch (Exception e) {
-            LOGGER.error("Failed to update country for address ID {}: {}", id, e.getMessage(), e);
-            e.printStackTrace();
-            throw new Exception(e.toString());
-        }
+    /**
+     * Maps an AddressDTO to an Address entity.
+     *
+     * @param addressDTO The AddressDTO to be mapped.
+     * @return The mapped Address entity.
+     */
+    private Address creatAddressEntity(AddressDTO addressDTO) {
+        LOGGER.debug("Mapping AddressDTO to Address entity");
+        return new Address()
+            .setId(addressDTO.getId())
+            .setStreet(addressDTO.getStreet())
+            .setCity(addressDTO.getCity())
+            .setState(addressDTO.getState())
+            .setZipCode(addressDTO.getZipCode())
+            .setCountry(addressDTO.getCountry());
     }
 }

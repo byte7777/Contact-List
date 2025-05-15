@@ -17,6 +17,7 @@ public class GetAddressService {
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());
     private AddressRepository addressRepository;
 
+     
     public AddressDTO getAddressById(int id) throws NotFoundException {
         LOGGER.trace("Started getAdressById for address ID {}", id);
         

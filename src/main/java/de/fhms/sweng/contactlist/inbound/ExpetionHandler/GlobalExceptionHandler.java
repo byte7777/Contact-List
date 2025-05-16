@@ -109,7 +109,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
 
-
+    //TODO FIX THESE EXP TO THE RIGHT STATUS
     //FOR REFLECTOION ERRORS FOR UPDATING FOR THE GENERIC METHOD updateAttributeById in userService
     @ExceptionHandler(IllegalAccessException.class)
     public ResponseEntity<String> handleIllegalAccessException(IllegalAccessException ex) {
@@ -150,6 +150,21 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
             .body("Ein interner Datenbankfehler ist aufgetreten.");
 }
 
+    /**
+     * Handles Feign Cleint Errors that could not be fixed with a standart response
+     * @param ex
+     * @return
+     */
+    @ExceptionHandler(ExternalApiRuntimeException.class)
+    public ResponseEntity<ErrorResponse> handleExternalApiException(ExternalApiRuntimeException ex) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.SERVICE_UNAVAILABLE.value(), 
+            ex.toString()
+        );
+        return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
 
     /**
      * Handles all other exceptions and returns a 500 Internal Server Error response.
@@ -166,6 +181,10 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
         );
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
+
+   
+
+  
 
 }
 

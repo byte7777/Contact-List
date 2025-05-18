@@ -36,8 +36,8 @@ class UserManagerController {
     }
 
     @PutMapping("/change-pw/{pw}")
-    public UserDTO changePW(@RequestBody String pw) {
-        return null; //TODO
+    public String changePW(@RequestBody String pw) {
+        userService.changePw(pw);
     }
 
 

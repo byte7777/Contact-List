@@ -37,7 +37,8 @@ class UserManagerController {
 
     @PutMapping("/change-pw/{pw}")
     public String changePW(@RequestBody String pw) {
-        userService.changePw(pw);
+       // userService.changePw(pw);
+       return null;
     }
 
 

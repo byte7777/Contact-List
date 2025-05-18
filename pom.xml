@@ -179,6 +179,27 @@
 		<artifactId>spring-cloud-starter-circuitbreaker-resilience4j</artifactId>
 	</dependency>
 
+	<!-- RabitMQ Config-->
+	<dependency>
+		<groupId>org.springframework.cloud</groupId>
+		<artifactId>spring-cloud-starter-stream-rabbit</artifactId>
+	</dependency>
+
+<!-- RabitMQ Config 4 testing -->
+	<dependency>
+		<groupId>org.springframework.cloud</groupId>
+		<artifactId>spring-cloud-stream-test-binder</artifactId>
+		<scope>test</scope>
+	</dependency>
+
+	<!-- RabitMQ -> Outbox config -->
+	<dependency>
+		<groupId>org.projectlombok</groupId>
+		<artifactId>lombok</artifactId>
+		<version>1.18.38</version> 
+		<scope>provided</scope>
+	</dependency>
+
 </dependencies>
 
 

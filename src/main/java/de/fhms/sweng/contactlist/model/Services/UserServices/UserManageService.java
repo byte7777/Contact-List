@@ -1,11 +1,18 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
+import java.time.Instant;
+import java.util.UUID;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.Authentication;
 
@@ -14,9 +21,13 @@ import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.EventPublisher.EventPublisher;
+import de.fhms.sweng.contactlist.model.EventPublisher.OutboxEvent;
+import de.fhms.sweng.contactlist.model.EventPublisher.UserRegisterEvent;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
+import de.fhms.sweng.contactlist.outbound.Event.OutboxRepository;
 
 @Service
 public class UserManageService {
@@ -31,6 +42,11 @@ public class UserManageService {
     private AuthenticationManager authenticationManager; 
     private PasswordEncoder passwordEncoder;
 
+    //Event Stuff ?
+    private OutboxRepository outboxRepository;
+    private ObjectMapper objectMapper;
+    
+
     /**
      * Registers a new user in the system.
      * If the user already exists in the database, an exception is thrown.
@@ -40,8 +56,9 @@ public class UserManageService {
      * @return A JWT token for the newly registered user.
      * @throws NotFoundException If the user cannot be found after registration.
      * @throws AlreadyExisits If a user with the same email already exists.
+     * @throws JsonProcessingException 
      */
-    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits {
+    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits, JsonProcessingException {
         LOGGER.trace("Started registerUser method");
         if (userDTO == null) {
             LOGGER.error("The given UserDTO is null");
@@ -64,6 +81,20 @@ public class UserManageService {
             LOGGER.error("User with email {} was not found in the database after registration", userDTO.getEmail());
             throw new NotFoundException("User was not found inside the DB after creating");
         }
+
+        //event-update new User !
+        //TODO DAS AUSLAGERN AUF EINEN EIGENEN SERVICE DAMIT MAN NUR EINEN AUFRUF MACHEN MUSS
+        var payload = objectMapper.writeValueAsString(user);
+        var event = new OutboxEvent(
+            UUID.randomUUID(),
+            "User",
+            String.valueOf(user.getId()),
+            "UserCreated",
+            payload,
+            Instant.now()
+        );
+
+        outboxRepository.save(event);
 
         LOGGER.info("JWT token created for user with ID {}", user.getId());
         return jwtProvider.createJwt(user.getEmail(),  Role.USER);
@@ -128,7 +159,8 @@ public class UserManageService {
                 .setZipCode(userDTO.getAddressDTO().getZipCode())
                 .setState(userDTO.getAddressDTO().getState())
                 .setCountry(userDTO.getAddressDTO().getCountry());
-        } else {
+        } 
+        else {
             LOGGER.debug("No AddressDTO provided, creating an empty Address entity");
             address = new Address();
         }

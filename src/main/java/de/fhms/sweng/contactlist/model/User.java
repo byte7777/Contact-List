@@ -42,8 +42,9 @@ public class User {
     private String number;
     private String email;
     private String password; 
-    private String notes; 
+    private String notes; //TODO IMPLEMENT
     private Role role = Role.USER; 
+    private String premiumUntil; //TODO IMPLEMENT
 
     //attributes with dep of other classes
     //
@@ -61,7 +62,7 @@ public class User {
         this.lastname = lastname;
         this.age = age;
         if (!isValidEmail(email)) {
-            throw new IllegalArgumentException("Ungültige E-Mail-Adresse: " + email);
+            throw new IllegalArgumentException("Invalid E-Mail-Adresse: " + email);
         }
         this.email = email;
     }

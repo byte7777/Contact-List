@@ -151,9 +151,24 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
 }
 
     /**
-     * Handles Feign Cleint Errors that could not be fixed with a standart response
-     * @param ex
-     * @return
+     * Handles Feign Client Errors that could not be fixed with a standart response
+     * @param ex The Exception instance.
+     * @return A ResponseEntity containing the error details and HTTP status.
+     */
+    @ExceptionHandler(ExternalApiRuntimeException.class)
+    public ResponseEntity<ErrorResponse> OutboxDeliveryException(ExternalApiRuntimeException ex) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.SERVICE_UNAVAILABLE.value(), 
+            ex.toString()
+        );
+        return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
+     /**
+     * Handles RabittMQ retry Errors that tryed to send a Evenet mulipte times, but the event could not be sended to RabbitMQ 
+     *@param ex The Exception instance.
+     * @return A ResponseEntity containing the error details and HTTP status.
      */
     @ExceptionHandler(ExternalApiRuntimeException.class)
     public ResponseEntity<ErrorResponse> handleExternalApiException(ExternalApiRuntimeException ex) {
@@ -164,7 +179,6 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
         );
         return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
     }
-
 
     /**
      * Handles all other exceptions and returns a 500 Internal Server Error response.

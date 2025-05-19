@@ -18,7 +18,7 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendListService;
 import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-import de.fhms.sweng.contactlist.outbound.friendListRepository;
+import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,7 +33,7 @@ public class FriendRequestService {
     @Autowired
     private FriendRequestRepository friendRequestRepository;
     @Autowired
-    private friendListRepository friendListRepository;
+    private FriendListRepository friendListRepository;
     @Autowired
     private ManageFriendListService friendListService;
 

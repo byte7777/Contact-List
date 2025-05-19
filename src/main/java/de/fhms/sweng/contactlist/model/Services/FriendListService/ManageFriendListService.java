@@ -14,13 +14,13 @@ import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.*;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-import de.fhms.sweng.contactlist.outbound.friendListRepository;
+import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 
 @Service
 public class ManageFriendListService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ManageFriendListService.class);
-    private friendListRepository friendListRepository;
+    private FriendListRepository friendListRepository;
     private UserRepository userRepository;
     
 

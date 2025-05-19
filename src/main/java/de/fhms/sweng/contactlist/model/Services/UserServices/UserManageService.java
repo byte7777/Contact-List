@@ -1,6 +1,7 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
 import java.time.Instant;
+import java.util.Map;
 import java.util.UUID;
 
 import org.slf4j.Logger;
@@ -22,12 +23,15 @@ import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.EventPublisher.EventPublisher;
-import de.fhms.sweng.contactlist.model.EventPublisher.OutboxEvent;
-import de.fhms.sweng.contactlist.model.EventPublisher.UserRegisterEvent;
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
+import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEvent;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.Exception.OutboxDeliveryException;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-import de.fhms.sweng.contactlist.outbound.Event.OutboxRepository;
+import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxRepository;
 
 @Service
 public class UserManageService {
@@ -45,6 +49,8 @@ public class UserManageService {
     //Event Stuff ?
     private OutboxRepository outboxRepository;
     private ObjectMapper objectMapper;
+
+    private OutboxEventService eventPublisher;
     
 
     /**
@@ -58,7 +64,7 @@ public class UserManageService {
      * @throws AlreadyExisits If a user with the same email already exists.
      * @throws JsonProcessingException 
      */
-    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits, JsonProcessingException {
+    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits {
         LOGGER.trace("Started registerUser method");
         if (userDTO == null) {
             LOGGER.error("The given UserDTO is null");
@@ -83,21 +89,21 @@ public class UserManageService {
         }
 
         //event-update new User !
-        //TODO DAS AUSLAGERN AUF EINEN EIGENEN SERVICE DAMIT MAN NUR EINEN AUFRUF MACHEN MUSS
-        var payload = objectMapper.writeValueAsString(user);
-        var event = new OutboxEvent(
-            UUID.randomUUID(),
-            "User",
-            String.valueOf(user.getId()),
-            "UserCreated",
-            payload,
-            Instant.now()
-        );
+    
+        PayloadInformationEvent payload = new PayloadInformationEvent(user.getId(), Map.of("firstname", "Max"));
+        payload.setId(user.getId());
+        payload.setNewFields(Map.of("firstname", user.getFirstname()));
+        payload.setNewFields(Map.of("lastname", user.getLastname()));
+        payload.setNewFields(Map.of("email", user.getEmail()));
+        payload.setNewFields(Map.of("password", user.getPassword()));
+        payload.setNewFields(Map.of("role", user.getRole()));
+        
+        eventPublisher.publish("User", user.getId(), EventType.USER_CREATED, payload);
 
-        outboxRepository.save(event);
 
         LOGGER.info("JWT token created for user with ID {}", user.getId());
-        return jwtProvider.createJwt(user.getEmail(),  Role.USER);
+        return jwtProvider.createJwt(user.getEmail(), Role.USER);
+
     }
 
     /**

@@ -18,13 +18,13 @@ import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
 import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-import de.fhms.sweng.contactlist.outbound.friendListRepository;
+import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 
 @Service
 public class GetFriendListService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(GetFriendListService.class);
-    private friendListRepository friendListRepository;
+    private FriendListRepository friendListRepository;
     private UserRepository userRepository;
 
     /**

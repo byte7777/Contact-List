@@ -1,8 +1,8 @@
-package de.fhms.sweng.contactlist.outbound.Event;
+package de.fhms.sweng.contactlist.outbound.Event.Outbox;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import de.fhms.sweng.contactlist.model.EventPublisher.OutboxEvent;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEvent;
 import de.fhms.sweng.contactlist.model.Exception.OutboxDeliveryException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
@@ -43,9 +43,10 @@ public class OutboxEventPublisher {
         for (OutboxEvent event : events) {
             try {
                 logger.debug("Publishing event with ID {} and type {}", event.getId(), event.getEventType());
-                rabbitTemplate.convertAndSend("usermanger.events.exchange", event.getEventType(), event.getPayload());
+                rabbitTemplate.convertAndSend("usermanger.events.exchange", event.getEventType().toString(), event.getPayload());
                 outboxRepository.markAsPublished(event.getId());
                 logger.info("Successfully published event with ID {}", event.getId());
+           
             } catch (Exception e) {
                 int retries = event.getRetryCount() + 1;
                 event.setRetryCount(retries);

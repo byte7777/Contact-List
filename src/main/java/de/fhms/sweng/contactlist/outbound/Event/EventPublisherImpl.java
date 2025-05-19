@@ -7,7 +7,7 @@ import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.model.EventPublisher.EventPublisher;
-import de.fhms.sweng.contactlist.model.EventPublisher.UserRegisterEvent;
+import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
 
 /**
  * Implementation of {@link EventPublisher} that publishes events using Spring Cloud Stream.
@@ -35,7 +35,7 @@ public class EventPublisherImpl implements EventPublisher {
      * @return true if the event was published successfully, false otherwise
      */
     @Override
-    public boolean publishEvent(UserRegisterEvent event) {
+    public boolean publishEvent(PayloadInformationEvent event) {
         LOGGER.trace("Attempting to publish event: {}", event);
         var successfullyPublished = streamBridge.send("eventPublisher-out-0", event);
         if (successfullyPublished)

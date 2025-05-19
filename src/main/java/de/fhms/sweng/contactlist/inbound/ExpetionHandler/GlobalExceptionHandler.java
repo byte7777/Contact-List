@@ -147,7 +147,7 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
     LOGGER.error("Repository layer error: ", ex);
     return ResponseEntity
             .status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body("Ein interner Datenbankfehler ist aufgetreten.");
+            .body("Intern DB Erorr");
 }
 
     /**
@@ -175,6 +175,21 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
         ErrorResponse error = new ErrorResponse(
             LocalDateTime.now(),
             HttpStatus.SERVICE_UNAVAILABLE.value(), 
+            ex.toString()
+        );
+        return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
+    /**
+     * To handle all other RuntimeExceptions as a 500 Intital Server Erorr
+     *@param ex The Exception instance.
+     * @return A ResponseEntity containing the error details and HTTP status.
+     */
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ErrorResponse> RuntimeException(RuntimeException ex) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.INTERNAL_SERVER_ERROR.value(), 
             ex.toString()
         );
         return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);

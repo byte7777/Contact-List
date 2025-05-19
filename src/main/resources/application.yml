@@ -1,0 +1,27 @@
+.#RabbitMQ Configuration
+spring:
+  cloud:
+    stream:
+      bindings:
+        eventPublisher-out-0:
+          destination: sweng.events
+          binder: cloud_rabbit
+      binders:
+        cloud_rabbit:
+          type: rabbit
+          environment:
+            spring:
+              rabbitmq:
+                host: seal.lmq.cloudamqp.com
+                port: 5672
+                username: feoclhso
+                password: kWheXDN1g6v5HyQNvEkZC3o3i_psPjwE
+                virtual-host: feoclhso
+ 
+  #repeat the rabbitmq credentials as follows when actuator health checks are active:
+ rabbitmq:
+   host: seal.lmq.cloudamqp.com
+   port: 5672
+   username: feoclhso
+   password: kWheXDN1g6v5HyQNvEkZC3o3i_psPjwE
+   virtual-host: feoclhso

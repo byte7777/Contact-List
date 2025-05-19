@@ -5,6 +5,6 @@ package de.fhms.sweng.contactlist.model.EventPublisher;
  */
 public interface EventPublisher {
 
-    public boolean publishEvent(UserRegisterEvent event);
+    public boolean publishEvent(PayloadInformationEvent event);
 
 }

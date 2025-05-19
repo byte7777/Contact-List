@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.outbound.Event;
+package de.fhms.sweng.contactlist.outbound.Event.Outbox;
 
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
-import de.fhms.sweng.contactlist.model.EventPublisher.OutboxEvent;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEvent;
 
 import java.util.List;
 import java.util.UUID;

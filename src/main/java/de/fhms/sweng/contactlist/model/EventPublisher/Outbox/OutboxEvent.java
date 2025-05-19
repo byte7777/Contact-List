@@ -1,8 +1,9 @@
-package de.fhms.sweng.contactlist.model.EventPublisher;
+package de.fhms.sweng.contactlist.model.EventPublisher.Outbox;
 
 import java.time.Instant;
 import java.util.UUID;
 
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
@@ -19,8 +20,8 @@ public class OutboxEvent {
     private UUID id;
 
     private String aggregateType; // z. B. "User"
-    private String aggregateId;   // z. B. User-ID
-    private String eventType;     // z. B. "UserCreated"
+    private int aggregateId;   // z. B. User-ID
+    private EventType eventType;     // z. B. "UserCreated"
    
     @Lob
     private String payload;       // JSON als String
@@ -46,19 +47,19 @@ public class OutboxEvent {
         this.aggregateType = aggregateType;
     }
 
-    public String getAggregateId() {
+    public int getAggregateId() {
         return aggregateId;
     }
 
-    public void setAggregateId(String aggregateId) {
+    public void setAggregateId(int aggregateId) {
         this.aggregateId = aggregateId;
     }
 
-    public String getEventType() {
+    public EventType getEventType() {
         return eventType;
     }
 
-    public void setEventType(String eventType) {
+    public void setEventType(EventType eventType) {
         this.eventType = eventType;
     }
 
@@ -103,17 +104,11 @@ public class OutboxEvent {
     }
 
     // Constructors
-    public OutboxEvent() {}
-
-    public OutboxEvent(UUID id, String aggregateType, String aggregateId, String eventType, String payload, Instant createdAt) {
-        this.id = id;
-        this.aggregateType = aggregateType;
-        this.aggregateId = aggregateId;
-        this.eventType = eventType;
-        this.payload = payload;
-        this.createdAt = createdAt;
+    public OutboxEvent() {
         this.published = false;
         this.retryCount = 0;
         this.lastTriedAt = null;
     }
+
+
 }

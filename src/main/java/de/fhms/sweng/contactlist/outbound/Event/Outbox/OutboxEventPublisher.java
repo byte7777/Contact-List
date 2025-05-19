@@ -2,10 +2,13 @@ package de.fhms.sweng.contactlist.outbound.Event.Outbox;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue.DeadLetterEvent;
 import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEvent;
 import de.fhms.sweng.contactlist.model.Exception.OutboxDeliveryException;
+import de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue.DeadLetterRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.data.repository.CrudRepository;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,6 +17,7 @@ import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.UUID;
 
 /**
  * Publishes outbox events to RabbitMQ and manages their delivery status.
@@ -28,6 +32,8 @@ public class OutboxEventPublisher {
 
     private final OutboxRepository outboxRepository;
     private final RabbitTemplate rabbitTemplate;
+
+    private DeadLetterRepository deadLetterRepository;
 
     /**
      * Processes pending outbox events and publishes them to RabbitMQ.
@@ -53,11 +59,24 @@ public class OutboxEventPublisher {
                 event.setLastTriedAt(Instant.now());
                 logger.warn("Failed to publish event with ID {} (attempt {}): {}", event.getId(), retries, e.getMessage());
 
-                if (retries >= 5) {
+                if (retries >= 5) { 
+                    //after 5 retries the event will be put into the dead letter queue
+
                     logger.error("Event {} failed after 5 retries.", event.getId());
-                    throw new OutboxDeliveryException(
-                        "Event " + event.getId() + " failed after 5 retries.", e
-                    );
+                    DeadLetterEvent deadLetter = new DeadLetterEvent();
+                    deadLetter.setAggregateId(event.getAggregateId());
+                    deadLetter.setAggregateType(event.getAggregateType());
+                    deadLetter.setEventType(event.getEventType().toString());
+                    deadLetter.setPayload(event.getPayload());
+                    deadLetter.setFailedAt(Instant.now());
+                    deadLetter.setErrorMessage(e.getMessage());
+                    deadLetter.setResolved(false);
+
+                deadLetterRepository.save(deadLetter);
+                outboxRepository.deleteById(event.getId());
+
+                throw new OutboxDeliveryException("Event " + event.getId() + " failed after 5 retries.", e);
+                
                 }
             }
         }

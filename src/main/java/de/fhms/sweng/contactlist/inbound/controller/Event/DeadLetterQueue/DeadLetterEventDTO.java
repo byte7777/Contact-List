@@ -16,7 +16,7 @@ public class DeadLetterEventDTO {
     private int id;
 
     private String aggregateType;
-    private String aggregateId;
+    private int aggregateId;
     private String eventType;
 
  
@@ -43,11 +43,11 @@ public class DeadLetterEventDTO {
         this.aggregateType = aggregateType;
     }
 
-    public String getAggregateId() {
+    public int getAggregateId() {
         return aggregateId;
     }
 
-    public void setAggregateId(String aggregateId) {
+    public void setAggregateId(int aggregateId) {
         this.aggregateId = aggregateId;
     }
 
@@ -91,6 +91,6 @@ public class DeadLetterEventDTO {
         this.resolved = resolved;
     }
 
-    
+
     
 }

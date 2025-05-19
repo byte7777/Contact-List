@@ -14,30 +14,47 @@ import org.springframework.web.bind.annotation.RestController;
 import de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue.DeadLetterService;
 import de.fhms.sweng.contactlist.outbound.Event.RequiredArgsConstructor;
 
-
+/**
+ * Controller for managing the Dead Letter Queue (DLQ) events.
+ * Provides endpoints for listing, resending, and deleting dead letter events.
+ * Intended for administrative use.
+ */
+//TODO ADD THESE API TO AN ADMIN CONTROLLER 
 @RestController
 @RequestMapping("/api/dead-events")
 @RequiredArgsConstructor
-/**
- * The Dead Letter Queue Controller for the Admin of the aplication 
- */
-//TODO ADD THESE API TO AN ADMIN CONTROLLER 
 public class DeadLetterController {
 
     private DeadLetterService deadLetterService;
 
+    /**
+     * Lists all unresolved dead letter events.
+     *
+     * @return List of unresolved DeadLetterEventDTOs.
+     */
     @GetMapping
     public List<DeadLetterEventDTO> listDeadEvents() {
         return deadLetterService.getUnresolvedEvents();
-        
     }
 
+    /**
+     * Resends a dead letter event by its UUID.
+     *
+     * @param id The UUID of the dead letter event to resend.
+     * @return Success message.
+     */
     @PostMapping("/{id}/resend")
     public String resend(@PathVariable UUID id) {
         deadLetterService.resendEvent(id);
         return "Resend was successfully";
     }
 
+    /**
+     * Deletes a dead letter event by its UUID.
+     *
+     * @param id The UUID of the dead letter event to delete.
+     * @return Success message.
+     */
     @DeleteMapping("/{id}")
     public String delete(@PathVariable UUID id) {
         deadLetterService.deleteEvent(id);

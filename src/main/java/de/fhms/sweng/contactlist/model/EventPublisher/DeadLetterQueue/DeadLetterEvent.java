@@ -19,7 +19,7 @@ public class DeadLetterEvent {
     private int id;
 
     private String aggregateType;
-    private String aggregateId;
+    private int aggregateId;
     private String eventType;
 
     @Lob
@@ -46,11 +46,11 @@ public class DeadLetterEvent {
         this.aggregateType = aggregateType;
     }
 
-    public String getAggregateId() {
+    public int getAggregateId() {
         return aggregateId;
     }
 
-    public void setAggregateId(String aggregateId) {
+    public void setAggregateId(int aggregateId) {
         this.aggregateId = aggregateId;
     }
 

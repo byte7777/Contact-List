@@ -1,23 +1,21 @@
 package de.fhms.sweng.contactlist.outbound.Event.Outbox;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import java.time.Instant;
+import java.util.List;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.amqp.AmqpException;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue.DeadLetterEvent;
 import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEvent;
 import de.fhms.sweng.contactlist.model.Exception.OutboxDeliveryException;
 import de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue.DeadLetterRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.amqp.rabbit.core.RabbitTemplate;
-import org.springframework.data.repository.CrudRepository;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
-import java.time.Instant;
-import java.util.List;
-import java.util.UUID;
 
 /**
  * Publishes outbox events to RabbitMQ and manages their delivery status.
@@ -53,7 +51,7 @@ public class OutboxEventPublisher {
                 outboxRepository.markAsPublished(event.getId());
                 logger.info("Successfully published event with ID {}", event.getId());
            
-            } catch (Exception e) {
+            } catch (AmqpException e) {
                 int retries = event.getRetryCount() + 1;
                 event.setRetryCount(retries);
                 event.setLastTriedAt(Instant.now());

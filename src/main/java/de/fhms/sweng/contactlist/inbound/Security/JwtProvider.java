@@ -1,32 +1,15 @@
 package de.fhms.sweng.contactlist.inbound.Security;
 
-import jakarta.annotation.PostConstruct;
+import java.util.Date;
+
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.security.Keys;
-
-import org.apache.commons.io.IOUtils;
-
-
-import java.io.IOException;
-import java.io.InputStream;
-import java.security.KeyFactory;
-import java.security.NoSuchAlgorithmException;
-import java.security.PrivateKey;
-import java.security.spec.InvalidKeySpecException;
-import java.security.spec.PKCS8EncodedKeySpec;
-import java.util.Base64;
-import java.util.Date;
-
-import javax.crypto.SecretKey;
 
 /**
  * Component responsible for creating JWT tokens and loading the RSA private key used for signing.
@@ -37,8 +20,8 @@ public class JwtProvider {
     @Value("${security.jwt.token.expire-length:3600000}")
     private long validityTime;
 
-    private PrivateKey privateKey;
-
+  //  private PrivateKey privateKey;
+//TODO ANPASSEN
     private UserRepository userRepository;
     
 
@@ -87,7 +70,7 @@ public class JwtProvider {
                 .claims(claims)
                 .issuedAt(now)
                 .expiration(validity)
-                .signWith(privateKey)
+             //   .signWith(privateKey)
                 .compact();
     }
 
@@ -111,7 +94,7 @@ public class JwtProvider {
                 .claims(claims)
                 .issuedAt(now)
                 .expiration(validity)
-                .signWith(privateKey)
+             //   .signWith(privateKey)
                 .compact();
     }
 }

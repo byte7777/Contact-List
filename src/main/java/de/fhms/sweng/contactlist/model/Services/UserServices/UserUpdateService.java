@@ -1,8 +1,6 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
-import java.lang.reflect.Field;
 import java.util.Map;
-import java.util.Objects;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -10,9 +8,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
+import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
@@ -27,7 +28,8 @@ public class UserUpdateService {
     @Autowired
     private UserUpdateService userUpdateService;
 
-
+    @Autowired
+    private OutboxEventService eventPublisher ;
 
       //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
     //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
@@ -121,11 +123,19 @@ public class UserUpdateService {
         .orElseThrow(() -> new NotFoundException("Users Notes was not found inside the DB with Id: " + id));
         
         String userOldFirstname = user.getFirstname();
-        if(userOldFirstname == newFristName) throw new NotUpdatedExpetion("New User firstname is not allowed to be the same as the old firstname");
+        if(userOldFirstname == null ? newFristName == null : userOldFirstname.equals(newFristName)) throw new NotUpdatedExpetion("New User firstname is not allowed to be the same as the old firstname");
 
         //change the User firstname and then save and return the new User: 
         user.setFirstname(newFristName);
         userRepository.save(user);
+
+        //message 4 asy communication
+        PayloadInformationEvent payload = new PayloadInformationEvent();
+        payload.setId(user.getId());
+        payload.setNewFields(Map.of("firstname", user.getFirstname()));  
+        eventPublisher.publish("User", user.getId(), EventType.USER_UPDATE_FIRSTNAME, payload);
+
+
         LOGGER.info("Successfully updated firstname for user ID {}", id);
         return createUserDTO(user);  //returns the new User 
         }
@@ -150,6 +160,13 @@ public class UserUpdateService {
     
         user.setLastname(newLastName);
         userRepository.save(user);
+
+        //message 4 asy communication
+        PayloadInformationEvent payload = new PayloadInformationEvent();
+        payload.setId(user.getId());
+        payload.setNewFields(Map.of("lastname", user.getLastname()));  
+        eventPublisher.publish("User", user.getId(), EventType.USER_UPDATE_LASTNAME, payload);
+
         LOGGER.info("Successfully updated lastname for user ID {}", id);
         return createUserDTO(user);
     }
@@ -191,6 +208,13 @@ public class UserUpdateService {
     
         user.setAge(newAge);
         userRepository.save(user);
+
+        //message 4 asy communication
+        PayloadInformationEvent payload = new PayloadInformationEvent();
+        payload.setId(user.getId());
+        payload.setNewFields(Map.of("age", user.getAge()));  
+        eventPublisher.publish("User", user.getId(), EventType.USER_UPDATE_AGE, payload);
+
         LOGGER.info("Successfully updated age for user ID {}", id);
         return createUserDTO(user);
     }
@@ -211,11 +235,17 @@ public class UserUpdateService {
     User user = userRepository.findById(id)
         .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
 
-    if (user.getBirthday().equals(newBirthday))
-        throw new NotUpdatedExpetion("New birthday is not allowed to be the same as the old birthday");
+    if (user.getBirthday().equals(newBirthday)) throw new NotUpdatedExpetion("New birthday is not allowed to be the same as the old birthday");
 
         user.setBirthday(newBirthday);
         userRepository.save(user);
+
+         //message 4 asy communication
+        PayloadInformationEvent payload = new PayloadInformationEvent();
+        payload.setId(user.getId());
+        payload.setNewFields(Map.of("birthday", user.getBirthday()));  
+        eventPublisher.publish("User", user.getId(), EventType.USER_UPDATE_BIRTHDAY, payload);
+
         LOGGER.info("Successfully updated birthday for user ID {}", id);
         return createUserDTO(user);
     }
@@ -284,8 +314,7 @@ public class UserUpdateService {
         User user = userRepository.findById(id)
         .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
 
-        if (user.getNotes().equals(newNotes))
-        throw new NotUpdatedExpetion("New notes are not allowed to be the same as the old notes");
+        if (user.getNotes().equals(newNotes)) throw new NotUpdatedExpetion("New notes are not allowed to be the same as the old notes");
 
         user.setNotes(newNotes);
         userRepository.save(user);

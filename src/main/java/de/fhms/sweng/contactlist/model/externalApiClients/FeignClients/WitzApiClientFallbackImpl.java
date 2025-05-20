@@ -2,7 +2,6 @@ package de.fhms.sweng.contactlist.model.externalApiClients.FeignClients;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
 
@@ -10,11 +9,12 @@ import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
  * Fallback implementation for the {@link WitzApiClient}.
  * This class provides a default response when the Witz API is unavailable.
  */
-@Component
+//@Component
 public class WitzApiClientFallbackImpl implements WitzApiClient {
 
     private static final Logger logger = LoggerFactory.getLogger(WitzApiClientFallbackImpl.class);
 
+    
     private final Throwable cause;
 
     /**

@@ -1,19 +1,17 @@
 package de.fhms.sweng.contactlist.model.EventPublisher.Outbox;
 
-import java.util.UUID;
-
 import java.time.Instant;
+
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-// import ch.qos.logback.core.spi.ConfigurationEvent.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
 import de.fhms.sweng.contactlist.model.Exception.OutboxDeliveryException;
-import de.fhms.sweng.contactlist.outbound.Event.RequiredArgsConstructor;
 import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxRepository;
+import de.fhms.sweng.contactlist.outbound.Event.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
@@ -21,6 +19,7 @@ public class OutboxEventService {
 
     private ObjectMapper objectMapper;
     private OutboxRepository outboxRepository;
+    
    public void publish(String aggregateType, int aggregateId, EventType eventType, PayloadInformationEvent payload) {
         try {
             String jsonPayload = objectMapper.writeValueAsString(payload);

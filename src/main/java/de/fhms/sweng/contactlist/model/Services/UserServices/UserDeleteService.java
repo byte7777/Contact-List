@@ -5,7 +5,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
+import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
@@ -15,6 +19,8 @@ public class UserDeleteService {
     
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private OutboxEventService eventPublisher;
 
     
     /**
@@ -27,8 +33,14 @@ public class UserDeleteService {
     //TODO ADD JWT 
     public void deleteUserById(int id) throws NotFoundException {
         LOGGER.trace("Started deleteUserById for user ID {}", id);
+
         //TODO delete User from Notfications asynchron communicate with the other classes and delete the user from there as well
-        
+        //e.x FriendList
+
+        //delete User asymessage
+        PayloadInformationEvent payload = null; //empty because is user is deleted
+        eventPublisher.publish("User", id, EventType.USER_DELETED, payload);
+
         //check if user exists in the db 
         if (!userRepository.existsById(id)) throw new NotFoundException("User was not found inside the DB");
         LOGGER.info("Attempting to delete user with ID {}", id);
@@ -39,7 +51,18 @@ public class UserDeleteService {
 
 
     public void deleteUserByEmail(String email) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deleteUserByEmail'");
+        LOGGER.trace("Started deleteUserByEmail for user email {}", email);
+        if (email == null ) throw new IllegalArgumentException("email can not be empty");
+        User user = userRepository.findByEmail(email);
+
+        if(!userRepository.existsByEmail(email)) throw new NotFoundException("User was not found inside the DB");
+
+        //delete User asymessage
+        PayloadInformationEvent payload = null; //empty because is user is deleted
+        eventPublisher.publish("User",user.getId(), EventType.USER_DELETED, payload);
+
+        userRepository.deleteByEmail(email);
+        LOGGER.info("Successfully deleted user with ID {}", email);
     }
+
 }

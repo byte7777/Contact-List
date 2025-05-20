@@ -2,24 +2,22 @@ package de.fhms.sweng.contactlist.model.Services.AddressService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.data.domain.Example;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Address;
-import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
-import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
 public class ManageAddressService {
     
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());
-    private UserRepository userRepository; // Assuming you have a UserRepository interface
-    private AddressRepository addressRepository; // Assuming you have an AddressRepository interface
-
+    
+    @Autowired
+    private AddressRepository addressRepository;
     /**
      * Saves the given address to the database.
      *

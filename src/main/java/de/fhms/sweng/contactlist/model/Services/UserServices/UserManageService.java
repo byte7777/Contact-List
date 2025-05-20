@@ -1,12 +1,11 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
-import java.time.Instant;
 import java.util.Map;
-import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -14,24 +13,18 @@ import org.springframework.stereotype.Service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.core.Authentication;
-
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Address;
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
+import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.EventPublisher.EventPublisher;
-import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
-import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
-import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEvent;
-import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
-import de.fhms.sweng.contactlist.model.Exception.OutboxDeliveryException;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
-import de.fhms.sweng.contactlist.outbound.UserRepository;
 import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxRepository;
+import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
 public class UserManageService {
@@ -50,6 +43,7 @@ public class UserManageService {
     private OutboxRepository outboxRepository;
     private ObjectMapper objectMapper;
 
+    @Autowired
     private OutboxEventService eventPublisher;
     
 
@@ -88,9 +82,8 @@ public class UserManageService {
             throw new NotFoundException("User was not found inside the DB after creating");
         }
 
-        //event-update new User !
-    
-        PayloadInformationEvent payload = new PayloadInformationEvent(user.getId(), Map.of("firstname", "Max"));
+        //message 4 asy kommunciation
+        PayloadInformationEvent payload = new PayloadInformationEvent();
         payload.setId(user.getId());
         payload.setNewFields(Map.of("firstname", user.getFirstname()));
         payload.setNewFields(Map.of("lastname", user.getLastname()));

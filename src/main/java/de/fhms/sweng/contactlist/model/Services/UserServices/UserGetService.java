@@ -23,9 +23,6 @@ public class UserGetService {
 
       @Autowired
       private UserRepository userRepository;
-
-      @Autowired
-      private UserGetService userService;
     
    
     /**
@@ -97,7 +94,7 @@ public class UserGetService {
 
         LOGGER.info("Attempting to search user with firstname {} inside the db", firstname);
         //check if the User is inside the db
-        List<User> userList = userRepository.findAllByFirstName(firstname);
+        List<User> userList = userRepository.findAllByFirstname(firstname);
         if (userList.isEmpty()) {
             throw new NotFoundException("No users found with firstname: " + firstname);
         }
@@ -118,7 +115,7 @@ public class UserGetService {
 
         LOGGER.info("Attempting to search user with lastname {} inside the db", lastname);
         //check if the User is inside the db
-        List<User> userList = userRepository.findAllByLastName(lastname);
+        List<User> userList = userRepository.findAllByLastname(lastname);
         if (userList.isEmpty()) {
             throw new NotFoundException("No users found with lastname: " + lastname);
         }

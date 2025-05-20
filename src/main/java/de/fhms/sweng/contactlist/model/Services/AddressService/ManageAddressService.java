@@ -49,12 +49,12 @@ public class ManageAddressService {
      * @throws NotFoundException If the address is not found in the database.
      */
     public void deleteAddress(AddressDTO addressDTO) throws NotFoundException {
-        LOGGER.trace("Started deleteAddress method for address ID {}", addressDTO.getId());
-        if (addressDTO == null) {
+         if (addressDTO == null) {
             LOGGER.error("The given AddressDTO is null");
             throw new IllegalArgumentException("Address was not found");
         }
-
+        LOGGER.trace("Started deleteAddress method for address ID {}", addressDTO.getId());
+       
         Address address = creatAddressEntity(addressDTO); // Mapping
         LOGGER.debug("Mapped AddressDTO to Address entity: {}", address);
 

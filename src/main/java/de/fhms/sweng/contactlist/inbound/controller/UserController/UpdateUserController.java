@@ -26,11 +26,12 @@ public class UpdateUserController {
         return user;
     }
 
+    /* 
     @PutMapping("update/lastname/{id}/{newFirstName}/{newLastName}")
     public UserDTO updateUserFullName(@PathVariable Integer id, @PathVariable String newFirstName, @PathVariable String newLastName) {
         UserDTO user = this.userService.updateFullNameById(0, newFirstName, newLastName);
         return user;
-    }
+    }*/
 
     @PutMapping("update/lastname/{id}/{FullName}")
     public UserDTO updateUserAge(@PathVariable Integer id, @PathVariable Integer newAge) {

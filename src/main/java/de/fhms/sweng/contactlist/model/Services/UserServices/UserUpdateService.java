@@ -25,8 +25,7 @@ public class UserUpdateService {
     @Autowired
     private UserRepository userRepository;
 
-    @Autowired
-    private UserUpdateService userUpdateService;
+ 
 
     @Autowired
     private OutboxEventService eventPublisher ;
@@ -171,6 +170,7 @@ public class UserUpdateService {
         return createUserDTO(user);
     }
 
+    /* 
     /**
      * find a certain user and change the firstname and lastname by changeing the name via a update querry ////
      * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
@@ -180,13 +180,13 @@ public class UserUpdateService {
      * @return the User with the updated name by reqeusting the updated user from the db
      * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
      * @throws NotUpdatedExpetion when the db did not updatet the users fullname
-     */
+     *//* 
     public UserDTO updateFullNameById (int id, String newFirstName, String newLastName) throws NotFoundException, NotUpdatedExpetion {
         LOGGER.trace("Attempting to update lastname for user ID {} to {} {}", id, newFirstName, newLastName);
         userUpdateService.updateFirstNameById(id, newLastName);
         UserDTO user =  userUpdateService.updateLastNameById(id, newLastName);
         return user;
-    }
+    }*/
 
     /**
      * find a certain user and change the age by changeing the age via a update querry ////

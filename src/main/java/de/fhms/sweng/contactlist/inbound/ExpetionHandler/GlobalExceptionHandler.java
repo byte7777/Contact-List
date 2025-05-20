@@ -1,23 +1,25 @@
 package de.fhms.sweng.contactlist.inbound.ExpetionHandler;
+import java.time.LocalDateTime;
+
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-import de.fhms.sweng.contactlist.model.Exception.*;
-
-import org.slf4j.Logger;
-
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
+import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;
+import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.QueryTimeoutException;
-
-import java.time.LocalDateTime;
 
 
 /**
@@ -150,20 +152,6 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
             .body("Intern DB Erorr");
 }
 
-    /**
-     * Handles Feign Client Errors that could not be fixed with a standart response
-     * @param ex The Exception instance.
-     * @return A ResponseEntity containing the error details and HTTP status.
-     */
-    @ExceptionHandler(ExternalApiRuntimeException.class)
-    public ResponseEntity<ErrorResponse> OutboxDeliveryException(ExternalApiRuntimeException ex) {
-        ErrorResponse error = new ErrorResponse(
-            LocalDateTime.now(),
-            HttpStatus.SERVICE_UNAVAILABLE.value(), 
-            ex.toString()
-        );
-        return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
-    }
 
      /**
      * Handles RabittMQ retry Errors that tryed to send a Evenet mulipte times, but the event could not be sended to RabbitMQ 

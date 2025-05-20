@@ -48,7 +48,7 @@ public class JwtValidator {
         return null;
     }
 
-       @PostConstruct
+   /*  @PostConstruct
     protected void loadSigningKeys() throws NoSuchAlgorithmException, IOException, InvalidKeySpecException, java.io.IOException {
         //read public key
         InputStream inputStream = new ClassPathResource("publicKey").getInputStream();
@@ -58,7 +58,7 @@ public class JwtValidator {
         X509EncodedKeySpec publicKeySpec = new X509EncodedKeySpec(encodedPublicKey);
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");
         this.publicKey = keyFactory.generatePublic(publicKeySpec);
-    }
+    } */  
 
     public boolean isValidJWT(String jwt) {
         try {
@@ -76,7 +76,7 @@ public class JwtValidator {
         }
     
     }
-
+ 
 
      /**
      * Derives Authentication object from JWT.

@@ -1,4 +1,4 @@
-.#RabbitMQ Configuration
+#RabbitMQ Configuration
 spring:
   cloud:
     stream:
@@ -19,7 +19,7 @@ spring:
                 virtual-host: feoclhso
  
   #repeat the rabbitmq credentials as follows when actuator health checks are active:
- rabbitmq:
+  rabbitmq:
    host: seal.lmq.cloudamqp.com
    port: 5672
    username: feoclhso

@@ -50,8 +50,8 @@ public class ManageAddressService {
      * @param addressDTO The AddressDTO object containing the address details to be deleted.
      * @throws NotFoundException If the address is not found in the database.
      */
-    public void deleteAddress(int userId, AddressDTO addressDTO) throws NotFoundException {
-        LOGGER.trace("Started deleteAddress method for address ID {}", userId);
+    public void deleteAddress(AddressDTO addressDTO) throws NotFoundException {
+        LOGGER.trace("Started deleteAddress method for address ID {}", addressDTO.getId());
         if (addressDTO == null) {
             LOGGER.error("The given AddressDTO is null");
             throw new IllegalArgumentException("Address was not found");
@@ -74,7 +74,7 @@ public class ManageAddressService {
     
         addressRepository.save(address); //"update" the address
 
-        LOGGER.info("Successfully deleted address with ID {}", userId);
+        LOGGER.info("Successfully deleted address with ID {}", addressDTO.getId());
     }
 
     /**

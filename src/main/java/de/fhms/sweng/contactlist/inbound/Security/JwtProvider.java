@@ -49,17 +49,17 @@ public class JwtProvider {
      * @throws NoSuchAlgorithmException if the RSA algorithm is not available
      * @throws InvalidKeySpecException  if the key specification is invalid
      */
-    @PostConstruct
+ /*   @PostConstruct
     protected void loadSigningKeys() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
         //read privateKey
-        InputStream inputStream = new ClassPathResource("privateKey").getInputStream();
+        InputStream inputStream = new ClassPathResource("privateKey.pem").getInputStream();
         byte[] encodedPrivateKey = IOUtils.toByteArray(inputStream);
 
         //encode privateKey
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");
         PKCS8EncodedKeySpec privateKeySpec = new PKCS8EncodedKeySpec(encodedPrivateKey);
         this.privateKey = keyFactory.generatePrivate(privateKeySpec);
-    }
+    } */
 
     /**
      * Creates a JWT token containing user details.

@@ -81,7 +81,7 @@ public class UserManageService {
         if (user == null) {
             LOGGER.error("User with email {} was not found in the database after registration", userDTO.getEmail());
             throw new NotFoundException("User was not found inside the DB after creating");
-        }
+        } //TODO: Muss sowas angepasst werden 
 
         //message 4 asy kommunciation
         PayloadInformationEvent payload = new PayloadInformationEvent();

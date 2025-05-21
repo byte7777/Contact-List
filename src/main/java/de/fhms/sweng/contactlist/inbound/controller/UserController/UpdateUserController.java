@@ -1,5 +1,6 @@
 package de.fhms.sweng.contactlist.inbound.controller.UserController;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -12,6 +13,7 @@ import de.fhms.sweng.contactlist.model.Services.UserServices.UserUpdateService;
 @RequestMapping("/rest/users")
 public class UpdateUserController {
 
+    @Autowired
     private UserUpdateService userService;
      
     @PutMapping("update/firstname/{id}/{newFirstName}")
@@ -32,7 +34,7 @@ public class UpdateUserController {
         UserDTO user = this.userService.updateFullNameById(0, newFirstName, newLastName);
         return user;
     }*/
-
+     
     @PutMapping("update/lastname/{id}/{FullName}")
     public UserDTO updateUserAge(@PathVariable Integer id, @PathVariable Integer newAge) {
         UserDTO user = this.userService.updateAgeById(0, newAge);
@@ -61,5 +63,5 @@ public class UpdateUserController {
     public UserDTO updateUserNotes(@PathVariable Integer id, @PathVariable String newNotes) {
         UserDTO user = this.userService.updateNotesById(id, newNotes);
         return user;
-    }
+    } 
 }

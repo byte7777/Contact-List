@@ -23,7 +23,7 @@ public class UpdateAddressController {
     
     @Autowired
     private UpdateAddressService addressService;
-
+    
     @PutMapping("/{id}")
     public AddressDTO changeAddress(@RequestBody AddressDTO addressDTO, @PathVariable int id) {
     return addressService.updateAddressById(id, addressDTO);
@@ -52,6 +52,6 @@ public class UpdateAddressController {
     @PutMapping("/{id}/country/{country}")
     public AddressDTO changeCountry(@PathVariable int id, @PathVariable String country) {   
     return addressService.updateCountryById(id, country);
-    }
+    } 
 
 }

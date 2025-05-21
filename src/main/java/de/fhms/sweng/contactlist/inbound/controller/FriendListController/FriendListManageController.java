@@ -18,23 +18,23 @@ import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendLi
 public class FriendListManageController {
 
     private ManageFriendListService friendListService;
-
-    @PutMapping("/add-Friend/{}")
+   
+    @PutMapping("/add-Friend/{id}")
     public FriendListDTO addFriendToFriendList(@PathVariable Integer id, @RequestBody UserDTO newFriend) {
            return friendListService.addUserToFriendListFromId(id, newFriend);
     }
 
-    @PutMapping("/add-Friends/{}")
+    @PutMapping("/add-Friends/{id}")
     public FriendListDTO addManyFriendsFromFriendList(@PathVariable Integer id, @RequestBody List<UserDTO> newFriends) {
        return friendListService.addManyUserToFriendListFromId(id, newFriends);
     }
 
-    @DeleteMapping("/remove-Friend/{}")
+    @DeleteMapping("/remove-Friend/{id}")
     public void removeFriendToFrinedList(@PathVariable Integer id, @RequestBody UserDTO oldFriend) {
        this.friendListService.deleteUserFromFriendListFromId(id, oldFriend);
     }
 
-    @DeleteMapping("/remove-Friends/{}")
+    @DeleteMapping("/remove-Friends/{id}")
     public void removeManyFriendsFromFriendList(@PathVariable Integer id, @RequestBody List<UserDTO> newFriends) {
       this.friendListService.deleteManyUserFromFriendListFromId(id, newFriends);
    }

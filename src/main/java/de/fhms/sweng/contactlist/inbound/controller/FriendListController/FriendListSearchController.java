@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.FriendListService.GetFriendListService;
 
@@ -16,7 +15,7 @@ import de.fhms.sweng.contactlist.model.Services.FriendListService.GetFriendListS
 public class FriendListSearchController {
     
     private GetFriendListService friendListService; 
-
+    
     @GetMapping("/getOneFriend/{idUser}/{idFriend}")
     public UserDTO getOneFriendFromFriendList(@PathVariable int idUser, @PathVariable int idFriend){
         return friendListService.getOneFriendFromFriendListById(idUser, idFriend);
@@ -35,6 +34,6 @@ public class FriendListSearchController {
     @GetMapping("/getAll/{firstname}/{lastname}") 
     public List<UserDTO> getAllFriendsFromFriendList(@PathVariable int idUser, @PathVariable String firstname, @PathVariable String lastname) {
         return friendListService.findAllFriendsWithName(idUser, firstname, lastname);
-    }
+    } 
 
 }

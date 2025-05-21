@@ -10,6 +10,7 @@ import org.springframework.retry.annotation.EnableRetry;
 @EnableRetry
 public class ContactlistApplication {
 
+	
 	public static void main(String[] args) {
 		SpringApplication.run(ContactlistApplication.class, args);
 	}

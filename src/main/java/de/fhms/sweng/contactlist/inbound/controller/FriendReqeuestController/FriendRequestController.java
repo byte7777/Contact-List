@@ -1,5 +1,6 @@
 package de.fhms.sweng.contactlist.inbound.controller.FriendReqeuestController;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -7,16 +8,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendRequestDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.FriendRequest;
 import de.fhms.sweng.contactlist.model.Services.FriendRequestService.FriendRequestService;
 
 @Controller
 @RequestMapping("/rest/friendRequest")
 public class FriendRequestController {
     
+    @Autowired
     private FriendRequestService friendRequestService;
-
-
 
     @PutMapping("/add")
     public FriendRequestDTO sendFriendRequest(@RequestBody UserDTO sender, @RequestBody UserDTO receiver) {
@@ -33,5 +32,5 @@ public class FriendRequestController {
     public void acceptFriendRequest(FriendRequestDTO friendRequestDTO) {
         this.friendRequestService.acceptFriendRequest(friendRequestDTO);
     }
-
+    
 }

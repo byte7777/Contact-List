@@ -1,5 +1,6 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
+import java.time.LocalDate;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -130,6 +131,34 @@ public class UserManageService {
     }
 
     /**
+     * adds Premium to a certin User. If the user already has premium, it will be added on top of the premium status. 
+     * But if the user does not have premium, it will be added first. The status isPremium will be than set on true
+     * Premium will be added for 1 month 
+     *
+     * @param user The User object containing the updated password.
+     * @return The updated User object.
+     */
+    public UserDTO addPremiumToUserById(int id) {
+        LOGGER.trace("Started addPremiumToUserById method for user ID {}", id);
+        User user =  userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the db")); //if the user is not found in the DB
+
+        LocalDate premiumUntil = user.getPremiumUntil();
+
+        if (!user.isPremiumUser()) {
+            //User has non premium
+            user.setPremiumUntil(LocalDate.now().plusMonths(1));
+            user.setPremiumUser(true);
+        } else {
+            //user already has premium
+            user.setPremiumUntil(premiumUntil.plusMonths(1));
+        }
+        LOGGER.info("User with id {} was getting added premium successfully ", id);
+        userRepository.save(user);
+        return createUserDTO(user);
+    }
+
+    /**
      * Checks if an email already exists in the database.
      *
      * @param email The email to check.
@@ -175,4 +204,20 @@ public class UserManageService {
         LOGGER.debug("Created new User entity: {}", user);
         return user;
     }
+
+       private UserDTO createUserDTO(User userEnitiy) {
+    return new UserDTO()
+    .setId(userEnitiy.getId())
+    .setFirstname(userEnitiy.getFirstname())
+    .setLastname(userEnitiy.getLastname())
+    .setAge(userEnitiy.getAge())
+    .setBirthday(userEnitiy.getBirthday())
+    .setNumber(userEnitiy.getNumber())
+    .setPassword(userEnitiy.getPassword()) 
+    .setEmail(userEnitiy.getEmail())
+    .setNotes(userEnitiy.getNotes())
+    .setRole(userEnitiy.getRole())                  
+    .setPremiumUser(userEnitiy.isPremiumUser())  
+    .setPremiumUntil(userEnitiy.getPremiumUntil()); 
+}
 }

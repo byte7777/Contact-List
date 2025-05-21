@@ -1,5 +1,8 @@
 package de.fhms.sweng.contactlist.inbound.dto;
 
+import java.time.LocalDate;
+
+import de.fhms.sweng.contactlist.model.Role;
 import jakarta.validation.constraints.Pattern;
 
 public class UserDTO {
@@ -23,7 +26,9 @@ public class UserDTO {
 
     private FriendListDTO friendListDTO; //every user has one friend list
     private AddressDTO addressDTO; //every user has one address
-
+    private Role role = Role.USER; 
+    private boolean isPremiumUser; //for better methoden implemention 
+    private LocalDate premiumUntil = null; //TODO IMPLEMENT
    
     /* 
     public userDTO(User user) {
@@ -154,6 +159,33 @@ public class UserDTO {
 
     public UserDTO setAddressDTO(AddressDTO addressDTO) {
         this.addressDTO = addressDTO;
+        return this;
+    }
+
+    public Role getRole() {
+        return role;
+    }
+
+    public UserDTO setRole(Role role) {
+        this.role = role;
+        return this;
+    }
+
+    public boolean isPremiumUser() {
+        return isPremiumUser;
+    }
+
+    public UserDTO setPremiumUser(boolean isPremiumUser) {
+        this.isPremiumUser = isPremiumUser;
+        return this;
+    }
+
+    public LocalDate getPremiumUntil() {
+        return premiumUntil;
+    }
+
+    public UserDTO setPremiumUntil(LocalDate premiumUntil) {
+        this.premiumUntil = premiumUntil;
         return this;
     }
 

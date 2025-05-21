@@ -1,5 +1,6 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -38,6 +39,14 @@ public class UserGetService {
         LOGGER.info("Attempting to search user with ID {} inside the db", id);
         User user =  userRepository.findById(id)
         .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the db")); //if the user is not found in the DB
+        
+        //CHECK IF THE USER HAS PREMIUM 
+        if (user.getPremiumUntil() != null && LocalDate.now().isAfter(user.getPremiumUntil())) {
+        user.setPremiumUser(false);
+        user.setPremiumUntil(null);
+        userRepository.save(user);  // Status dauerhaft aktualisieren
+        }
+        
         return createUserDTO(user);
     }
 
@@ -56,6 +65,28 @@ public class UserGetService {
         if (user.getEmail() == null || user.getEmail() == "" ) throw new NotFoundException("User with email " + email + " was not found inside the db"); //if the user is not found in the DB
         return createUserDTO(user);
     }
+    
+    /**
+     * Retrieves the Email of a user by their ID.
+     *
+     * @param id The ID of the user.
+     * @return The updated email.
+     * @throws NotFoundException If the user or their Email is not found in the database.
+     * @throws Exception For unexpected database errors.
+     */
+    public UserDTO getEmailById(int id) throws NotFoundException {
+    LOGGER.trace("Started getBrithdayById for user ID {}", id);
+
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);        
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: " + id));
+    
+        String email = user.getEmail();
+        if (email == null) throw new NotFoundException("Email was not found inside the DB");
+        LOGGER.info("GET-Request of email of the User successful with ID {}", id);
+        return createUserDTO(user);
+    }
+
     
     /**
      * Retrieves all users from the database.
@@ -191,26 +222,6 @@ public class UserGetService {
     //just one User
 
 
-    /**
-     * Retrieves the Email of a user by their ID.
-     *
-     * @param id The ID of the user.
-     * @return The updated email.
-     * @throws NotFoundException If the user or their Email is not found in the database.
-     * @throws Exception For unexpected database errors.
-     */
-    public UserDTO getEmailById(int id) throws NotFoundException {
-    LOGGER.trace("Started getBrithdayById for user ID {}", id);
-
-        LOGGER.info("Attempting to search user with ID {} inside the db", id);        
-        User user = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: " + id));
-    
-        String email = user.getEmail();
-        if (email == null) throw new NotFoundException("Email was not found inside the DB");
-        LOGGER.info("GET-Request of email of the User successful with ID {}", id);
-        return createUserDTO(user);
-    }
    
     //TODO add this function / refotore
     /* 

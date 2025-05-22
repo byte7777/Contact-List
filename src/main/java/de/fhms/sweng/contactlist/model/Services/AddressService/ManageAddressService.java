@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Address;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
 
@@ -23,9 +23,9 @@ public class ManageAddressService {
      *
      * @param addressDTO The AddressDTO object containing the address details to be saved.
      * @throws IllegalArgumentException If the given AddressDTO is null.
-     * @throws AlreadyExisits If the address already exists in the database.
+     * @throws AlreadyExisitsException If the address already exists in the database.
      */
-    public void saveAddress(AddressDTO addressDTO) throws IllegalArgumentException, AlreadyExisits {
+    public void saveAddress(AddressDTO addressDTO) throws IllegalArgumentException, AlreadyExisitsException {
         LOGGER.trace("Started saveAddress method");
         if (addressDTO == null) {
             LOGGER.error("The given AddressDTO is null");

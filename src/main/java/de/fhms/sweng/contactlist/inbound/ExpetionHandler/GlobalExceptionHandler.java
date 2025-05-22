@@ -12,7 +12,7 @@ import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
 import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;
 import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
@@ -101,8 +101,8 @@ public class GlobalExceptionHandler {
      * @param ex The UserAlreadyExisits instance.
      * @return A ResponseEntity containing the error details and HTTP status.
      */
-    @ExceptionHandler(AlreadyExisits.class)
-    public ResponseEntity<ErrorResponse> handleUserAlreadyExists(AlreadyExisits ex) {
+    @ExceptionHandler(AlreadyExisitsException.class)
+    public ResponseEntity<ErrorResponse> handleUserAlreadyExists(AlreadyExisitsException ex) {
         ErrorResponse error = new ErrorResponse(
             LocalDateTime.now(),
             HttpStatus.CONFLICT.value(),  // 409 Conflict

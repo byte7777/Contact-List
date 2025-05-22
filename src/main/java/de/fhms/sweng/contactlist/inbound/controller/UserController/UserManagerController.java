@@ -1,6 +1,7 @@
 package de.fhms.sweng.contactlist.inbound.controller.UserController;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -35,10 +36,13 @@ class UserManagerController {
       return jwtProvider.createJwt(userEmail, role);
     }
 
-    @PutMapping("/change-pw/{pw}")
-    public String changePW(@RequestBody String pw) {
-       // userService.changePw(pw);
+    @PreAuthorize("hasAuthority('USER')")
+    @PutMapping("/change-pw/{id}")
+    public String changePW(@RequestBody String pw, @PathVariable int id) {
+       userService.changePw(pw, id);
        return null;
+       //TODO -> Maybe Response Entity bauen, 
+       //um hier bspw auch zu schicken, dass das PW erfolgreich geändert wurde 
     }
 
     @PutMapping("/premium/{id}")

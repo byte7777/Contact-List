@@ -20,7 +20,7 @@ import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
@@ -36,8 +36,11 @@ public class UserManageService {
     private UserRepository userRepository;
 
     // Security components
+    @Autowired
     private JwtProvider jwtProvider;
+    @Autowired
     private AuthenticationManager authenticationManager; 
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     //Event Stuff ?
@@ -59,7 +62,7 @@ public class UserManageService {
      * @throws AlreadyExisits If a user with the same email already exists.
      * @throws JsonProcessingException 
      */
-    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits {
+    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisitsException {
         LOGGER.trace("Started registerUser method");
         if (userDTO == null) {
             LOGGER.error("The given UserDTO is null");
@@ -68,7 +71,7 @@ public class UserManageService {
 
         if (isEmailExisting(userDTO.getEmail())) {
             LOGGER.warn("User with email {} already exists", userDTO.getEmail());
-            throw new AlreadyExisits("User already exists");
+            throw new AlreadyExisitsException("User already exists");
         }
 
         User userEntity = createNewUser(userDTO);
@@ -109,7 +112,7 @@ public class UserManageService {
      * @throws NotFoundException If the user is not found.
      * @throws AlreadyExisits If the user is already logged in (optional logic).
      */
-    public Role loginUser(String email, String password) throws NotFoundException, AlreadyExisits {
+    public Role loginUser(String email, String password) throws NotFoundException, AlreadyExisitsException {
         LOGGER.trace("Started loginUser method for email {}", email);
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
 
@@ -120,14 +123,25 @@ public class UserManageService {
     /**
      * Changes the password of a user.
      *
-     * @param user The User object containing the updated password.
-     * @return The updated User object.
+     * @param pw The User object containing the updated password.
+     * @param id the id of the user
      */
-    public User changePw(User user) {
-        LOGGER.trace("Started changePw method for user ID {}", user.getId());
-        // TODO: Implement password change logic
-        LOGGER.warn("Password change logic is not yet implemented");
-        return null;
+    public void changePw(String pw, int id) {
+        LOGGER.trace("Started changePw method for user ID {}", id);
+        String newPw = passwordEncoder.encode(pw);
+
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User was not found"));
+
+        String oldpw = user.getPassword();
+
+        if(newPw.equals(oldpw)) {
+            LOGGER.error("Password change fail because user tryed to use the same password again ");
+            throw new AlreadyExisitsException("New password is not alwoed to be the same as the old one");
+        }
+        user.setPassword(newPw);
+        userRepository.save(user);
+        LOGGER.info("User has changed new Password successfully");
     }
 
     /**

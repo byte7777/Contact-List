@@ -27,7 +27,7 @@ public class SearchUserController {
     //single User 
     
     @GetMapping("/{id}")
-    public UserDTO findUser(@PathVariable Integer id) {
+    public UserDTO findUserById(@PathVariable Integer id) {
         return userGetService.getOneUserById(id);
     }
 

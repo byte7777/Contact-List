@@ -62,11 +62,7 @@ public class UserManageService {
      * @throws AlreadyExisits If a user with the same email already exists.
      * @throws JsonProcessingException 
      */
-<<<<<<< HEAD
-    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits {
-=======
     public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisitsException {
->>>>>>> c7b70fc856214e4b2440a7145a88acc4c3871a13
         LOGGER.trace("Started registerUser method");
         if (userDTO == null) {
             LOGGER.error("The given UserDTO is null");
@@ -90,24 +86,6 @@ public class UserManageService {
             throw new NotFoundException("User was not found inside the DB after creating");
         } //TODO: Muss sowas angepasst werden 
 
-<<<<<<< HEAD
-        //event-update new User !
-        //TODO DAS AUSLAGERN AUF EINEN EIGENEN SERVICE DAMIT MAN NUR EINEN AUFRUF MACHEN MUSS
-        String payload;
-        try {
-            payload = objectMapper.writeValueAsString(user);
-        } catch (JsonProcessingException e) {
-            throw new RuntimeException("Failed to serialize user object", e);
-        } //TODO DAS SCHEISSE SO 
-        var event = new OutboxEvent(
-            UUID.randomUUID(),
-            "User",
-            String.valueOf(user.getId()),
-            "UserCreated",
-            payload,
-            Instant.now()
-        );
-=======
         //message 4 asy kommunciation
         PayloadInformationEvent payload = new PayloadInformationEvent();
         payload.setId(user.getId());
@@ -118,7 +96,6 @@ public class UserManageService {
         payload.setNewFields(Map.of("role", user.getRole()));
         
         eventPublisher.publish("User", user.getId(), EventType.USER_CREATED, payload);
->>>>>>> c7b70fc856214e4b2440a7145a88acc4c3871a13
 
 
         LOGGER.info("JWT token created for user with ID {}", user.getId());

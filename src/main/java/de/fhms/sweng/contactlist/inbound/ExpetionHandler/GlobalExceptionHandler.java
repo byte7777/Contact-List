@@ -12,21 +12,14 @@ import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
-<<<<<<< HEAD
 import com.fasterxml.jackson.core.JsonProcessingException;
 
-import de.fhms.sweng.contactlist.model.Exception.*;
-
-import org.slf4j.Logger;
-
-=======
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
 import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;
 import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
->>>>>>> c7b70fc856214e4b2440a7145a88acc4c3871a13
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.QueryTimeoutException;
 

@@ -1,18 +1,31 @@
 package de.fhms.sweng.contactlist.inbound.Security;
 
+import java.io.InputStream;
+import java.security.KeyFactory;
+import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
+import java.security.spec.InvalidKeySpecException;
+import java.security.spec.X509EncodedKeySpec;
 
+import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.MalformedJwtException;
+import io.jsonwebtoken.security.SignatureException;
+import io.jsonwebtoken.UnsupportedJwtException;
+import io.jsonwebtoken.io.IOException;
+import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
 
 
@@ -38,17 +51,17 @@ public class JwtValidator {
         return null;
     }
 
-   /*  @PostConstruct
+    @PostConstruct
     protected void loadSigningKeys() throws NoSuchAlgorithmException, IOException, InvalidKeySpecException, java.io.IOException {
         //read public key
-        InputStream inputStream = new ClassPathResource("publicKey").getInputStream();
+        InputStream inputStream = new ClassPathResource("public_key.pem").getInputStream();
         byte[] encodedPublicKey = IOUtils.toByteArray(inputStream);
 
         //encode publicKey
         X509EncodedKeySpec publicKeySpec = new X509EncodedKeySpec(encodedPublicKey);
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");
         this.publicKey = keyFactory.generatePublic(publicKeySpec);
-    } */  
+    }  
 
     public boolean isValidJWT(String jwt) {
         try {
@@ -60,7 +73,8 @@ public class JwtValidator {
 
             /* mainly this ex: ExpiredJwtException | UnsupportedJwtException| MalformedJwtException |
                 SignatureException | IllegalArgumentException */
-        } catch (Exception e) {
+        } catch (ExpiredJwtException | UnsupportedJwtException| MalformedJwtException |
+                SignatureException | IllegalArgumentException e) { //SignatureException was deprecated changed the import to import io.jsonwebtoken.security.SignatureException;
             LOGGER.info("Token rejected because " + e.getMessage());
             throw new NotFoundException("JWT invalid");
         }
@@ -104,8 +118,22 @@ public class JwtValidator {
                 .parseSignedClaims(jwt);
         final Claims payload = token.getPayload();
     
-        return payload.get("id", int.class); 
+        return payload.get("id", Integer.class); 
     }   
 
+     /**
+     * Extracts the user's role from a JWT.
+     * @param jwt
+     * @return
+     */
+    public String getUserRole(String jwt) {
+        final Jws<Claims> token = Jwts.parser()
+                .verifyWith(publicKey)
+                .build()
+                .parseSignedClaims(jwt);
+        final Claims payload = token.getPayload();
+    
+        return payload.get("role", String.class); 
+    }   
 }
 

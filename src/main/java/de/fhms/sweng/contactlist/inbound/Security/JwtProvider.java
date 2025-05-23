@@ -1,8 +1,17 @@
 package de.fhms.sweng.contactlist.inbound.Security;
 
+import java.io.InputStream;
+import java.security.KeyFactory;
+import java.security.NoSuchAlgorithmException;
+import java.security.PrivateKey;
+import java.security.spec.InvalidKeySpecException;
+import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.Date;
 
+import org.apache.commons.io.IOUtils;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.model.Role;
@@ -10,6 +19,8 @@ import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.IOException;
+import jakarta.annotation.PostConstruct;
 
 /**
  * Component responsible for creating JWT tokens and loading the RSA private key used for signing.
@@ -20,8 +31,9 @@ public class JwtProvider {
     @Value("${security.jwt.token.expire-length:3600000}")
     private long validityTime;
 
-  //  private PrivateKey privateKey;
-//TODO ANPASSEN
+    @Autowired
+    private PrivateKey privateKey;
+    @Autowired
     private UserRepository userRepository;
     
 
@@ -31,18 +43,19 @@ public class JwtProvider {
      * @throws IOException              if reading the key file fails
      * @throws NoSuchAlgorithmException if the RSA algorithm is not available
      * @throws InvalidKeySpecException  if the key specification is invalid
+     * @throws java.io.IOException 
      */
- /*   @PostConstruct
-    protected void loadSigningKeys() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
+    @PostConstruct
+    protected void loadSigningKeys() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException {
         //read privateKey
-        InputStream inputStream = new ClassPathResource("privateKey.pem").getInputStream();
+        InputStream inputStream = new ClassPathResource("private_key.pem").getInputStream();
         byte[] encodedPrivateKey = IOUtils.toByteArray(inputStream);
 
         //encode privateKey
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");
         PKCS8EncodedKeySpec privateKeySpec = new PKCS8EncodedKeySpec(encodedPrivateKey);
         this.privateKey = keyFactory.generatePrivate(privateKeySpec);
-    } */
+    } 
 
     /**
      * Creates a JWT token containing user details.
@@ -75,7 +88,7 @@ public class JwtProvider {
     }
 
     /**
-     * Creates a JWT token containing only the user's email.
+     * Creates a JWT token containing only the user's email. I guess this is dead code ?? //TODO
      *
      * @param email the user's email address
      * @return the signed JWT as a string

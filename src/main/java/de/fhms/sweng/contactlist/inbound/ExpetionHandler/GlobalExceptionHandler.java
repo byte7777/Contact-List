@@ -1,8 +1,11 @@
 package de.fhms.sweng.contactlist.inbound.ExpetionHandler;
+import java.security.NoSuchAlgorithmException;
+import java.security.spec.InvalidKeySpecException;
 import java.time.LocalDateTime;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
@@ -20,10 +23,11 @@ import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;
 import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
+import io.jsonwebtoken.io.IOException;
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.QueryTimeoutException;
 
-
+//IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException
 /**
  * GlobalExceptionHandler is a centralized exception handler for the application.
  * It handles specific exceptions and provides appropriate HTTP responses with error details.
@@ -32,6 +36,28 @@ import jakarta.persistence.QueryTimeoutException;
 public class GlobalExceptionHandler {
     
    private final Logger LOGGER = LoggerFactory.getLogger(getClass());
+
+     /**
+     * Handles IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException which can caused by the loding the SigningKeys for JWT
+     * retuern a 500 HTTP Status response
+     * @param e The RuntimeExpcetion instance. 
+     * @return A ResponseEntity containing the error details and HTTP status.
+     */
+    @ExceptionHandler({
+        IOException.class,
+        NoSuchAlgorithmException.class,
+        InvalidKeySpecException.class,
+        java.io.IOException.class
+    })
+    public ResponseEntity<ErrorResponse> handleLodingSiginKeysExp(RuntimeException e) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(), 
+            0, 
+            e.getMessage());
+
+        return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
+    }
+
 
     /**
      * Handles NotFoundException and returns a 404 Not Found response.

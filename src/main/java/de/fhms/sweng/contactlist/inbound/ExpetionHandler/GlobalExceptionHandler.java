@@ -10,6 +10,8 @@ import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+
 import de.fhms.sweng.contactlist.model.Exception.*;
 
 import org.slf4j.Logger;
@@ -164,6 +166,22 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
         );
         return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
     }
+
+    /**
+     * Handles RabittMQ retry Errors that tryed to send a Evenet mulipte times, but the event could not be sended to RabbitMQ 
+     *@param ex The Exception instance.
+     * @return A ResponseEntity containing the error details and HTTP status.
+     */
+    @ExceptionHandler(JsonProcessingException.class)
+    public ResponseEntity<ErrorResponse> handleJsonProcessingException(JsonProcessingException ex) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.INTERNAL_SERVER_ERROR.value(), 
+            ex.toString()
+        );
+        return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
 
      /**
      * Handles RabittMQ retry Errors that tryed to send a Evenet mulipte times, but the event could not be sended to RabbitMQ 

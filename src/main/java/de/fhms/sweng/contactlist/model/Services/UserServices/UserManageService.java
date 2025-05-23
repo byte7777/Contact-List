@@ -58,7 +58,7 @@ public class UserManageService {
      * @throws AlreadyExisits If a user with the same email already exists.
      * @throws JsonProcessingException 
      */
-    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits, JsonProcessingException {
+    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits {
         LOGGER.trace("Started registerUser method");
         if (userDTO == null) {
             LOGGER.error("The given UserDTO is null");
@@ -84,7 +84,12 @@ public class UserManageService {
 
         //event-update new User !
         //TODO DAS AUSLAGERN AUF EINEN EIGENEN SERVICE DAMIT MAN NUR EINEN AUFRUF MACHEN MUSS
-        var payload = objectMapper.writeValueAsString(user);
+        String payload;
+        try {
+            payload = objectMapper.writeValueAsString(user);
+        } catch (JsonProcessingException e) {
+            throw new RuntimeException("Failed to serialize user object", e);
+        } //TODO DAS SCHEISSE SO 
         var event = new OutboxEvent(
             UUID.randomUUID(),
             "User",

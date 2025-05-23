@@ -1,25 +1,34 @@
 package de.fhms.sweng.contactlist.inbound.ExpetionHandler;
+import java.time.LocalDateTime;
+
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
+<<<<<<< HEAD
 import com.fasterxml.jackson.core.JsonProcessingException;
 
 import de.fhms.sweng.contactlist.model.Exception.*;
 
 import org.slf4j.Logger;
 
+=======
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
+import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;
+import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
+>>>>>>> c7b70fc856214e4b2440a7145a88acc4c3871a13
 import jakarta.persistence.OptimisticLockException;
 import jakarta.persistence.QueryTimeoutException;
-
-import java.time.LocalDateTime;
 
 
 /**
@@ -101,8 +110,8 @@ public class GlobalExceptionHandler {
      * @param ex The UserAlreadyExisits instance.
      * @return A ResponseEntity containing the error details and HTTP status.
      */
-    @ExceptionHandler(AlreadyExisits.class)
-    public ResponseEntity<ErrorResponse> handleUserAlreadyExists(AlreadyExisits ex) {
+    @ExceptionHandler(AlreadyExisitsException.class)
+    public ResponseEntity<ErrorResponse> handleUserAlreadyExists(AlreadyExisitsException ex) {
         ErrorResponse error = new ErrorResponse(
             LocalDateTime.now(),
             HttpStatus.CONFLICT.value(),  // 409 Conflict
@@ -149,23 +158,9 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
     LOGGER.error("Repository layer error: ", ex);
     return ResponseEntity
             .status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body("Ein interner Datenbankfehler ist aufgetreten.");
+            .body("Intern DB Erorr");
 }
 
-    /**
-     * Handles Feign Client Errors that could not be fixed with a standart response
-     * @param ex The Exception instance.
-     * @return A ResponseEntity containing the error details and HTTP status.
-     */
-    @ExceptionHandler(ExternalApiRuntimeException.class)
-    public ResponseEntity<ErrorResponse> OutboxDeliveryException(ExternalApiRuntimeException ex) {
-        ErrorResponse error = new ErrorResponse(
-            LocalDateTime.now(),
-            HttpStatus.SERVICE_UNAVAILABLE.value(), 
-            ex.toString()
-        );
-        return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
-    }
 
     /**
      * Handles RabittMQ retry Errors that tryed to send a Evenet mulipte times, but the event could not be sended to RabbitMQ 
@@ -193,6 +188,21 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
         ErrorResponse error = new ErrorResponse(
             LocalDateTime.now(),
             HttpStatus.SERVICE_UNAVAILABLE.value(), 
+            ex.toString()
+        );
+        return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
+    /**
+     * To handle all other RuntimeExceptions as a 500 Intital Server Erorr
+     *@param ex The Exception instance.
+     * @return A ResponseEntity containing the error details and HTTP status.
+     */
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<ErrorResponse> RuntimeException(RuntimeException ex) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.INTERNAL_SERVER_ERROR.value(), 
             ex.toString()
         );
         return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);

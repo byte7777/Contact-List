@@ -1,11 +1,12 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
-import java.time.Instant;
-import java.util.UUID;
+import java.time.LocalDate;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -13,21 +14,18 @@ import org.springframework.stereotype.Service;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.core.Authentication;
-
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Address;
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
+import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.EventPublisher.EventPublisher;
-import de.fhms.sweng.contactlist.model.EventPublisher.OutboxEvent;
-import de.fhms.sweng.contactlist.model.EventPublisher.UserRegisterEvent;
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
+import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-import de.fhms.sweng.contactlist.outbound.Event.OutboxRepository;
 
 @Service
 public class UserManageService {
@@ -38,13 +36,19 @@ public class UserManageService {
     private UserRepository userRepository;
 
     // Security components
+    @Autowired
     private JwtProvider jwtProvider;
+    @Autowired
     private AuthenticationManager authenticationManager; 
+    @Autowired
     private PasswordEncoder passwordEncoder;
 
     //Event Stuff ?
     private OutboxRepository outboxRepository;
     private ObjectMapper objectMapper;
+
+    @Autowired
+    private OutboxEventService eventPublisher;
     
 
     /**
@@ -58,7 +62,11 @@ public class UserManageService {
      * @throws AlreadyExisits If a user with the same email already exists.
      * @throws JsonProcessingException 
      */
+<<<<<<< HEAD
     public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisits {
+=======
+    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisitsException {
+>>>>>>> c7b70fc856214e4b2440a7145a88acc4c3871a13
         LOGGER.trace("Started registerUser method");
         if (userDTO == null) {
             LOGGER.error("The given UserDTO is null");
@@ -67,7 +75,7 @@ public class UserManageService {
 
         if (isEmailExisting(userDTO.getEmail())) {
             LOGGER.warn("User with email {} already exists", userDTO.getEmail());
-            throw new AlreadyExisits("User already exists");
+            throw new AlreadyExisitsException("User already exists");
         }
 
         User userEntity = createNewUser(userDTO);
@@ -80,8 +88,9 @@ public class UserManageService {
         if (user == null) {
             LOGGER.error("User with email {} was not found in the database after registration", userDTO.getEmail());
             throw new NotFoundException("User was not found inside the DB after creating");
-        }
+        } //TODO: Muss sowas angepasst werden 
 
+<<<<<<< HEAD
         //event-update new User !
         //TODO DAS AUSLAGERN AUF EINEN EIGENEN SERVICE DAMIT MAN NUR EINEN AUFRUF MACHEN MUSS
         String payload;
@@ -98,11 +107,23 @@ public class UserManageService {
             payload,
             Instant.now()
         );
+=======
+        //message 4 asy kommunciation
+        PayloadInformationEvent payload = new PayloadInformationEvent();
+        payload.setId(user.getId());
+        payload.setNewFields(Map.of("firstname", user.getFirstname()));
+        payload.setNewFields(Map.of("lastname", user.getLastname()));
+        payload.setNewFields(Map.of("email", user.getEmail()));
+        payload.setNewFields(Map.of("password", user.getPassword()));
+        payload.setNewFields(Map.of("role", user.getRole()));
+        
+        eventPublisher.publish("User", user.getId(), EventType.USER_CREATED, payload);
+>>>>>>> c7b70fc856214e4b2440a7145a88acc4c3871a13
 
-        outboxRepository.save(event);
 
         LOGGER.info("JWT token created for user with ID {}", user.getId());
-        return jwtProvider.createJwt(user.getEmail(),  Role.USER);
+        return jwtProvider.createJwt(user.getEmail(), Role.USER);
+
     }
 
     /**
@@ -114,7 +135,7 @@ public class UserManageService {
      * @throws NotFoundException If the user is not found.
      * @throws AlreadyExisits If the user is already logged in (optional logic).
      */
-    public Role loginUser(String email, String password) throws NotFoundException, AlreadyExisits {
+    public Role loginUser(String email, String password) throws NotFoundException, AlreadyExisitsException {
         LOGGER.trace("Started loginUser method for email {}", email);
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
 
@@ -125,14 +146,53 @@ public class UserManageService {
     /**
      * Changes the password of a user.
      *
+     * @param pw The User object containing the updated password.
+     * @param id the id of the user
+     */
+    public void changePw(String pw, int id) {
+        LOGGER.trace("Started changePw method for user ID {}", id);
+        String newPw = passwordEncoder.encode(pw);
+
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User was not found"));
+
+        String oldpw = user.getPassword();
+
+        if(newPw.equals(oldpw)) {
+            LOGGER.error("Password change fail because user tryed to use the same password again ");
+            throw new AlreadyExisitsException("New password is not alwoed to be the same as the old one");
+        }
+        user.setPassword(newPw);
+        userRepository.save(user);
+        LOGGER.info("User has changed new Password successfully");
+    }
+
+    /**
+     * adds Premium to a certin User. If the user already has premium, it will be added on top of the premium status. 
+     * But if the user does not have premium, it will be added first. The status isPremium will be than set on true
+     * Premium will be added for 1 month 
+     *
      * @param user The User object containing the updated password.
      * @return The updated User object.
      */
-    public User changePw(User user) {
-        LOGGER.trace("Started changePw method for user ID {}", user.getId());
-        // TODO: Implement password change logic
-        LOGGER.warn("Password change logic is not yet implemented");
-        return null;
+    public UserDTO addPremiumToUserById(int id) {
+        LOGGER.trace("Started addPremiumToUserById method for user ID {}", id);
+        User user =  userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the db")); //if the user is not found in the DB
+
+        LocalDate premiumUntil = user.getPremiumUntil();
+
+        if (!user.isPremiumUser()) {
+            //User has non premium
+            user.setPremiumUntil(LocalDate.now().plusMonths(1));
+            user.setPremiumUser(true);
+        } else {
+            //user already has premium
+            user.setPremiumUntil(premiumUntil.plusMonths(1));
+        }
+        LOGGER.info("User with id {} was getting added premium successfully ", id);
+        userRepository.save(user);
+        return createUserDTO(user);
     }
 
     /**
@@ -181,4 +241,20 @@ public class UserManageService {
         LOGGER.debug("Created new User entity: {}", user);
         return user;
     }
+
+       private UserDTO createUserDTO(User userEnitiy) {
+    return new UserDTO()
+    .setId(userEnitiy.getId())
+    .setFirstname(userEnitiy.getFirstname())
+    .setLastname(userEnitiy.getLastname())
+    .setAge(userEnitiy.getAge())
+    .setBirthday(userEnitiy.getBirthday())
+    .setNumber(userEnitiy.getNumber())
+    .setPassword(userEnitiy.getPassword()) 
+    .setEmail(userEnitiy.getEmail())
+    .setNotes(userEnitiy.getNotes())
+    .setRole(userEnitiy.getRole())                  
+    .setPremiumUser(userEnitiy.isPremiumUser())  
+    .setPremiumUntil(userEnitiy.getPremiumUntil()); 
+}
 }

@@ -1,9 +1,17 @@
 package de.fhms.sweng.contactlist.model;
 
+import java.time.LocalDate;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 
 
 @Entity
@@ -44,8 +52,8 @@ public class User {
     private String password; 
     private String notes; //TODO IMPLEMENT
     private Role role = Role.USER; 
-    private String premiumUntil; //TODO IMPLEMENT
-
+    private boolean isPremiumUser; //for better methoden implemention 
+    private LocalDate premiumUntil = null;
     //attributes with dep of other classes
     //
     // -->
@@ -168,8 +176,30 @@ public class User {
         return this;
     }
     
-    
-    
+    public String getPasswordHash() {
+        PasswordEncoder encoder = new BCryptPasswordEncoder();
+        return encoder.encode(password);
+    }
+
+    public User setPremiumUntil(LocalDate preiumUntil) {
+        this.premiumUntil = preiumUntil;
+        return this;
+    }
+
+   
+    public LocalDate getPremiumUntil() {
+        return premiumUntil;
+    }
+
+    public boolean isPremiumUser() {
+        return isPremiumUser;
+    }
+
+    public User setPremiumUser(boolean isPremiumUser) {
+        this.isPremiumUser = isPremiumUser;
+        return this;
+    }
+
 
     //other java stuff 
     @Override
@@ -287,10 +317,6 @@ public class User {
         return birthdayRegex != null && birthday.matches(birthdayRegex);
     }
 
-    public String getPasswordHash() {
-        PasswordEncoder encoder = new BCryptPasswordEncoder();
-        return encoder.encode(password);
-    }
 
    
     

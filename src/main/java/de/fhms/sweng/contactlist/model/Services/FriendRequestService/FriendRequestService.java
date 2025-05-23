@@ -1,27 +1,21 @@
 package de.fhms.sweng.contactlist.model.Services.FriendRequestService;
 
-import java.time.Instant;
-import java.time.LocalDateTime;
-import java.util.Optional;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.PutMapping;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendRequestDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.FriendRequest;
 import de.fhms.sweng.contactlist.model.FriendRequestStatus;
-import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendListService;
+import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-import de.fhms.sweng.contactlist.outbound.friendListRepository;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @Service
 public class FriendRequestService {
@@ -33,7 +27,7 @@ public class FriendRequestService {
     @Autowired
     private FriendRequestRepository friendRequestRepository;
     @Autowired
-    private friendListRepository friendListRepository;
+    private FriendListRepository friendListRepository;
     @Autowired
     private ManageFriendListService friendListService;
 
@@ -45,7 +39,7 @@ public class FriendRequestService {
      * @return The FriendRequestDTO representing the created friend request.
      * @throws NotFoundException If the sender or receiver is not found in the database.
      * @throws IllegalArgumentException If the sender and receiver are the same user.
-     * @throws AlreadyExisits If a friend request already exists or the users are already friends.
+     * @throws AlreadyExisitsException If a friend request already exists or the users are already friends.
      */
     public FriendRequestDTO sendFriendRequest(UserDTO senderDTO, UserDTO revciverDTO) {
         LOGGER.trace("Started sendFriendRequest method");
@@ -137,7 +131,7 @@ public class FriendRequestService {
      *
      * @param sender The sender user.
      * @param receiver The receiver user.
-     * @throws AlreadyExisits If a friend request or friendship already exists between the users.
+     * @throws AlreadyExisitsException If a friend request or friendship already exists between the users.
      */
     private void checkIfFriendshipExists(User sender, User receiver) {
         LOGGER.trace("Started checkIfFriendshipExists method for sender ID {} and receiver ID {}", sender.getId(), receiver.getId());
@@ -145,14 +139,14 @@ public class FriendRequestService {
         FriendRequest existingRequest = friendRequestRepository.findBetweenUsers(sender, receiver);
         if (existingRequest != null) {
             LOGGER.warn("A friend request already exists between user ID {} and user ID {}", sender.getId(), receiver.getId());
-            throw new AlreadyExisits("A friend request already exists between these users.");
+            throw new AlreadyExisitsException("A friend request already exists between these users.");
         }
 
-        boolean alreadyFriends = friendListRepository.existsByOwnerAndFriend(sender, receiver)
-            || friendListRepository.existsByOwnerAndFriend(receiver, sender);
+        boolean alreadyFriends = friendListRepository.existsByUserAndFriend(sender, receiver)
+            || friendListRepository.existsByUserAndFriend(receiver, sender);
         if (alreadyFriends) {
             LOGGER.warn("Users with ID {} and ID {} are already friends", sender.getId(), receiver.getId());
-            throw new AlreadyExisits("These users are already friends.");
+            throw new AlreadyExisitsException("These users are already friends.");
         }
 
         LOGGER.info("No existing friendship or friend request found between user ID {} and user ID {}", sender.getId(), receiver.getId());

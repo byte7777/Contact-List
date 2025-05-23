@@ -1,6 +1,5 @@
 package de.fhms.sweng.contactlist.model.Services.FriendListService;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -10,17 +9,18 @@ import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Exception.*;
+import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-import de.fhms.sweng.contactlist.outbound.friendListRepository;
 
 @Service
 public class ManageFriendListService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ManageFriendListService.class);
-    private friendListRepository friendListRepository;
+    private FriendListRepository friendListRepository;
     private UserRepository userRepository;
     
 
@@ -94,8 +94,6 @@ public class ManageFriendListService {
 
             LOGGER.info("Successfully removed a friend with the ID {} from the friend list of user with ID {}", id, oldFriend.getId());
     }
-
-
 
         /**
      * Adds multiple new friends to the user's friend list by user ID.

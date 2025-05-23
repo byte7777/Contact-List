@@ -2,32 +2,30 @@ package de.fhms.sweng.contactlist.model.Services.AddressService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.data.domain.Example;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Address;
-import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyExisits;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
-import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
 public class ManageAddressService {
     
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());
-    private UserRepository userRepository; // Assuming you have a UserRepository interface
-    private AddressRepository addressRepository; // Assuming you have an AddressRepository interface
-
+    
+    @Autowired
+    private AddressRepository addressRepository;
     /**
      * Saves the given address to the database.
      *
      * @param addressDTO The AddressDTO object containing the address details to be saved.
      * @throws IllegalArgumentException If the given AddressDTO is null.
-     * @throws AlreadyExisits If the address already exists in the database.
+     * @throws AlreadyExisitsException If the address already exists in the database.
      */
-    public void saveAddress(AddressDTO addressDTO) throws IllegalArgumentException, AlreadyExisits {
+    public void saveAddress(AddressDTO addressDTO) throws IllegalArgumentException, AlreadyExisitsException {
         LOGGER.trace("Started saveAddress method");
         if (addressDTO == null) {
             LOGGER.error("The given AddressDTO is null");
@@ -50,13 +48,13 @@ public class ManageAddressService {
      * @param addressDTO The AddressDTO object containing the address details to be deleted.
      * @throws NotFoundException If the address is not found in the database.
      */
-    public void deleteAddress(int userId, AddressDTO addressDTO) throws NotFoundException {
-        LOGGER.trace("Started deleteAddress method for address ID {}", userId);
-        if (addressDTO == null) {
+    public void deleteAddress(AddressDTO addressDTO) throws NotFoundException {
+         if (addressDTO == null) {
             LOGGER.error("The given AddressDTO is null");
             throw new IllegalArgumentException("Address was not found");
         }
-
+        LOGGER.trace("Started deleteAddress method for address ID {}", addressDTO.getId());
+       
         Address address = creatAddressEntity(addressDTO); // Mapping
         LOGGER.debug("Mapped AddressDTO to Address entity: {}", address);
 
@@ -74,7 +72,7 @@ public class ManageAddressService {
     
         addressRepository.save(address); //"update" the address
 
-        LOGGER.info("Successfully deleted address with ID {}", userId);
+        LOGGER.info("Successfully deleted address with ID {}", addressDTO.getId());
     }
 
     /**

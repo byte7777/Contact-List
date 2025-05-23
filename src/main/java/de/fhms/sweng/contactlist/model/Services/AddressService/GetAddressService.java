@@ -2,14 +2,12 @@ package de.fhms.sweng.contactlist.model.Services.AddressService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Address;
-import de.fhms.sweng.contactlist.model.Exception.*;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
-import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
 public class GetAddressService {
@@ -28,7 +26,9 @@ public class GetAddressService {
             return createAddressDTO(address);
     }
 
-   /* 
+    //TODO Anpassen -> das unten ist maybe dead code ?
+
+/* 
     public String getStreetById(int id) throws NotFoundException {
         LOGGER.trace("Started getStreetById for address ID {}", id);
         
@@ -127,7 +127,9 @@ public class GetAddressService {
             throw new Exception("Unknown error while fetching country of the Address");
         }
     }
-    */
+    */ 
+
+
      /**
      * Maps an Address entity to an AddressDTO.
      *

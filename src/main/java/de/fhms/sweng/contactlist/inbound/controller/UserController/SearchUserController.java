@@ -4,29 +4,30 @@ package de.fhms.sweng.contactlist.inbound.controller.UserController;
 
 import java.util.List;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
-import de.fhms.sweng.contactlist.outbound.AddressRepository;
 import de.fhms.sweng.contactlist.model.Services.AddressService.GetAddressService;
+import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
 
 @RestController
 @RequestMapping("/rest/user/search")
 public class SearchUserController {
 
+    @Autowired
     private UserGetService userGetService;
+    @Autowired
     private GetAddressService GetaddressService;
 
     //single User 
-
+    
     @GetMapping("/{id}")
-    public UserDTO findUser(@PathVariable Integer id) {
+    public UserDTO findUserById(@PathVariable Integer id) {
         return userGetService.getOneUserById(id);
     }
 
@@ -39,7 +40,6 @@ public class SearchUserController {
     public AddressDTO getUserAdressById(@PathVariable int id) {
         return GetaddressService.getAddressById(id);
     }
-
 
     //attribute search
 
@@ -77,5 +77,5 @@ public class SearchUserController {
     @GetMapping("/getUserNotes/{id}")
     public UserDTO getUsersNotes(@PathVariable Integer id) {
         return this.userGetService.getNotesById(id);
-    }
+    } 
 }

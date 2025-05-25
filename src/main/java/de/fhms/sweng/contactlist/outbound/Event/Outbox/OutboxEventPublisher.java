@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.AmqpException;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,10 +28,12 @@ import lombok.RequiredArgsConstructor;
 public class OutboxEventPublisher {
 
     private static final Logger logger = LoggerFactory.getLogger(OutboxEventPublisher.class);
-
+    
+    @Autowired
     private final OutboxRepository outboxRepository;
+    @Autowired
     private final RabbitTemplate rabbitTemplate;
-
+    @Autowired
     private DeadLetterRepository deadLetterRepository;
 
     /**

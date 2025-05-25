@@ -1,11 +1,13 @@
 package de.fhms.sweng.contactlist.inbound.Security;
 
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.security.KeyFactory;
 import java.security.NoSuchAlgorithmException;
 import java.security.PrivateKey;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
+import java.util.Base64;
 import java.util.Date;
 
 import org.apache.commons.io.IOUtils;
@@ -31,7 +33,7 @@ public class JwtProvider {
     @Value("${security.jwt.token.expire-length:3600000}")
     private long validityTime;
 
-    @Autowired
+   //TODO change 
     private PrivateKey privateKey;
     @Autowired
     private UserRepository userRepository;
@@ -48,8 +50,12 @@ public class JwtProvider {
     @PostConstruct
     protected void loadSigningKeys() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException {
         //read privateKey
-        InputStream inputStream = new ClassPathResource("private_key.pem").getInputStream();
-        byte[] encodedPrivateKey = IOUtils.toByteArray(inputStream);
+    InputStream inputStream = new ClassPathResource("private_key.pem").getInputStream();
+    String key = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+    key = key.replaceAll("-----BEGIN (.*)-----", "")
+             .replaceAll("-----END (.*)-----", "")
+             .replaceAll("\\s", "");
+        byte[] encodedPrivateKey = Base64.getDecoder().decode(key);
 
         //encode privateKey
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");
@@ -83,7 +89,7 @@ public class JwtProvider {
                 .claims(claims)
                 .issuedAt(now)
                 .expiration(validity)
-             //   .signWith(privateKey)
+                .signWith(privateKey)
                 .compact();
     }
 

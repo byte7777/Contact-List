@@ -17,7 +17,7 @@ public class DeleteUserController {
     
     @Autowired
     private UserDeleteService userService;
-    @Autowired
+    //@Autowired
     private JwtValidator jwtValidator;
     
     @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" ) 

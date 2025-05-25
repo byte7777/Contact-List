@@ -38,7 +38,7 @@ class UserManagerController {
     }
 
     //via #id == authentication.principal.id kann ein User sich nur mit seiner eigen id die methode aufrufen und kein anderer Benutzer
-    // #id ist die id von aufruf, also vom path und die auth...prin... .id ist das aus dem JWT -> damit kann man dann nur die Funktion für sich selber aufrufen
+    // #id ist die id von aufruf, also vom path und die auth...prin... .id ist das aus dem JWT -> damit kann man dann nur die Funktion für sich selber
     /**
      * 
      * @param pw
@@ -47,9 +47,9 @@ class UserManagerController {
      */
     @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
     @PutMapping("/change-pw/{id}")
-    public ResponseEntity<String> changePW(@RequestBody String pw, @PathVariable int id) {
+    public String changePW(@RequestBody String pw, @PathVariable int id) {
        userService.changePw(pw, id);
-       return ResponseEntity.ok("Password changed successfully");
+       return "Passwort wurde erfolgreich geändert ";
        //TODO -> Maybe Response Entity bauen, 
        //um hier bspw auch zu schicken, dass das PW erfolgreich geändert wurde 
     }

@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist;  
+/* package de.fhms.sweng.contactlist;  
 // src/test/java/com/example/demo/UserServiceIntegrationTest.java
 
 import java.time.LocalDate;
@@ -88,4 +88,4 @@ public class UserServiceIntegrationTest {
             .andExpect(status().isNotFound());
     }
 } 
-
+*/

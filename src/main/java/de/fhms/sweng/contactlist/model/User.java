@@ -58,9 +58,6 @@ public class User {
     //
     // -->
     
-    //@Autowired
-    //protected Notfications notfiy;
-
 
     public User() {}
     
@@ -314,7 +311,7 @@ public class User {
     
     private boolean isValidBirthday(String birthday) {
         String birthdayRegex = "^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
-        return birthdayRegex != null && birthday.matches(birthdayRegex);
+        return birthday != null && birthday.matches(birthdayRegex);
     }
 
 

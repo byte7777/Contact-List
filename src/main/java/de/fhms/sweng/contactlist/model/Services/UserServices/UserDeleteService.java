@@ -1,5 +1,7 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
+import java.util.List;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +11,9 @@ import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
@@ -21,7 +25,8 @@ public class UserDeleteService {
     private UserRepository userRepository;
     @Autowired
     private OutboxEventService eventPublisher;
-
+    @Autowired
+    private FriendListRepository friendListRepo;
     
     /**
      * Deletes a User. If the user is was not found in the db then it throws a new NotFoundExpetion. If the User Exisits it will be deleted.
@@ -34,9 +39,6 @@ public class UserDeleteService {
     public void deleteUserById(int id) throws NotFoundException {
         LOGGER.trace("Started deleteUserById for user ID {}", id);
 
-        //TODO delete User from Notfications asynchron communicate with the other classes and delete the user from there as well
-        //e.x FriendList
-
         //delete User asymessage
         PayloadInformationEvent payload = null; //empty because is user is deleted
         eventPublisher.publish("User", id, EventType.USER_DELETED, payload);
@@ -47,6 +49,13 @@ public class UserDeleteService {
         //delete User
         userRepository.deleteById(id);
         LOGGER.info("Successfully deleted user with ID {}", id);
+
+        //delete user from every friendlist he is inside
+        List<FriendList> allFriendLists = friendListRepo.findAll();
+        for (FriendList fl : allFriendLists) {
+            fl.getFriendList().removeIf(friend -> friend.getId() == id);
+            friendListRepo.save(fl);
+        }
     }
 
 
@@ -63,6 +72,13 @@ public class UserDeleteService {
 
         userRepository.deleteByEmail(email);
         LOGGER.info("Successfully deleted user with ID {}", email);
+
+        //delete user from every friendlist he is inside
+        List<FriendList> allFriendLists = friendListRepo.findAll();
+        for (FriendList fl : allFriendLists) {
+            fl.getFriendList().removeIf(friend -> friend.getEmail().equals(email));
+            friendListRepo.save(fl);
+        }
     }
 
 }

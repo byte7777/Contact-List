@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.Services.AddressService.GetAddressService;
+import de.fhms.sweng.contactlist.model.Services.AddressService.ManageAddressService;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
 
 @RestController
@@ -22,7 +22,7 @@ public class SearchUserController {
     @Autowired
     private UserGetService userGetService;
     @Autowired
-    private GetAddressService GetaddressService;
+    private ManageAddressService addressService;
 
     //single User 
     
@@ -38,7 +38,7 @@ public class SearchUserController {
 
     @GetMapping("/adress")
     public AddressDTO getUserAdressById(@PathVariable int id) {
-        return GetaddressService.getAddressById(id);
+        return addressService.getAddressById(id);
     }
 
     //attribute search

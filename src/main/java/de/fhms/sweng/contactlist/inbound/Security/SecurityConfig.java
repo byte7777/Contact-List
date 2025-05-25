@@ -49,7 +49,6 @@ public class SecurityConfig {
                         .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated())
                .addFilterBefore(new JwtFilter(jwtValidator), UsernamePasswordAuthenticationFilter.class)
-               //TODO ÄNDERN, DASS DIESE NOCH GEÄNDERT WIRD
                 .headers(headers -> headers.frameOptions(header -> header.disable()))  // h2-console uses i-frame
                 .build();
     } 

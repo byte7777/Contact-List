@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Address;
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
 
 @Service
@@ -15,7 +14,7 @@ public class GetAddressService {
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());
     private AddressRepository addressRepository;
 
-     
+     /* 
     public AddressDTO getAddressById(int id) throws NotFoundException {
         LOGGER.trace("Started getAdressById for address ID {}", id);
         

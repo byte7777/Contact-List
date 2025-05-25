@@ -28,7 +28,7 @@ public class UserDTO {
     private AddressDTO addressDTO; //every user has one address
     private Role role = Role.USER; 
     private boolean isPremiumUser; //for better methoden implemention 
-    private LocalDate premiumUntil = null; //TODO IMPLEMENT
+    private LocalDate premiumUntil = null; 
    
     /* 
     public userDTO(User user) {

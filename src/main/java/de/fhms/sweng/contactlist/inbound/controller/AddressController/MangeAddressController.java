@@ -2,6 +2,8 @@ package de.fhms.sweng.contactlist.inbound.controller.AddressController;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -24,5 +26,10 @@ public class MangeAddressController {
     @PostMapping("/delete")
     public void deleteAddress(@RequestBody AddressDTO addressDTO) {
         this.mangeAddressService.deleteAddress(addressDTO);
+    }
+
+     @GetMapping("/{id}")
+    public AddressDTO searchAddress(@PathVariable int id) {
+    return mangeAddressService.getAddressById(id);
     }
 }

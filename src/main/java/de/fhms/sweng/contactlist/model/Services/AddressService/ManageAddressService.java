@@ -43,7 +43,6 @@ public class ManageAddressService {
     // TODO: Delete address from notifications asynchronously and communicate with other classes
     /**
      * Deletes the given address from the database by ID.
-     * // TODO: Delete address from notifications asynchronously and communicate with other classes
      * @param id The ID of the address to be deleted.
      * @param addressDTO The AddressDTO object containing the address details to be deleted.
      * @throws NotFoundException If the address is not found in the database.
@@ -73,6 +72,16 @@ public class ManageAddressService {
         addressRepository.save(address); //"update" the address
 
         LOGGER.info("Successfully deleted address with ID {}", addressDTO.getId());
+    }
+
+     public AddressDTO getAddressById(int id) throws NotFoundException {
+        LOGGER.trace("Started getAdressById for address ID {}", id);
+        
+            Address address = addressRepository.findById(id)
+                    .orElseThrow(() -> new NotFoundException("Address not found with Id: " + id));
+    
+            LOGGER.info("GET-Request of street successful for address ID {}", id);
+            return createAddressDTO(address);
     }
 
     /**

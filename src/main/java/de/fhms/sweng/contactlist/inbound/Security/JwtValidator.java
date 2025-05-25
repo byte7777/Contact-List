@@ -22,9 +22,9 @@ import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jws;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.MalformedJwtException;
-import io.jsonwebtoken.security.SignatureException;
 import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.io.IOException;
+import io.jsonwebtoken.security.SignatureException;
 import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
 
@@ -88,7 +88,7 @@ public class JwtValidator {
      * @return
      */
     public Authentication getAuthentication(String jwt) {
-        return new UsernamePasswordAuthenticationToken(getUserEmail(jwt), null); //TODO //TODO //TODO //TODO!!
+        return new UsernamePasswordAuthenticationToken(getUserEmail(jwt), null); //TODO 
     }
 
     /**
@@ -105,7 +105,6 @@ public class JwtValidator {
         return payload.getSubject();
     }
 
-    //TODO anpassen dass man die noch richtig bekommt die id
     /**
      * Extracts the user's id from a JWT.
      * @param jwt

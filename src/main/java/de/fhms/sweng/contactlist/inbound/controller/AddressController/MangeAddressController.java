@@ -1,6 +1,7 @@
 package de.fhms.sweng.contactlist.inbound.controller.AddressController;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,18 +19,21 @@ public class MangeAddressController {
     @Autowired
     private ManageAddressService mangeAddressService;
     
-    @PostMapping("/save")
-    public void saveAddress(@RequestBody AddressDTO addressDTO) {
+    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @PostMapping("/save/{id}")
+    public void saveAddress(@RequestBody AddressDTO addressDTO, @PathVariable int id) {
         this.mangeAddressService.saveAddress(addressDTO);
     }
 
-    @PostMapping("/delete")
-    public void deleteAddress(@RequestBody AddressDTO addressDTO) {
+    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @PostMapping("/delete/{id}")
+    public void deleteAddress(@RequestBody AddressDTO addressDTO, @PathVariable int id) {
         this.mangeAddressService.deleteAddress(addressDTO);
     }
 
-     @GetMapping("/{id}")
+    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @GetMapping("/get/{id}")
     public AddressDTO searchAddress(@PathVariable int id) {
-    return mangeAddressService.getAddressById(id);
+        return mangeAddressService.getAddressById(id);
     }
 }

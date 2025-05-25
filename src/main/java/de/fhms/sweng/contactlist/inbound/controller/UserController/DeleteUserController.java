@@ -20,14 +20,14 @@ public class DeleteUserController {
     @Autowired
     private JwtValidator jwtValidator;
     
-    
-    @PreAuthorize("hasAuthority('USER')")
+    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" ) 
     @DeleteMapping("/deleteUser/{id}")
     public void deleteUserById(@RequestHeader String Authentication) {
         int userID = jwtValidator.getUserId(Authentication.substring(7));
         this.userService.deleteUserById(userID);
     }
 
+    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" ) 
     @DeleteMapping("/deleteUser/{email}")
     public void deleteUseByEmail(@RequestBody de.fhms.sweng.contactlist.inbound.dto.UserDTO oldUser) {
         this.userService.deleteUserByEmail(oldUser.getEmail());

@@ -1,6 +1,7 @@
 package de.fhms.sweng.contactlist.inbound.controller.UserController;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -36,11 +37,19 @@ class UserManagerController {
       return jwtProvider.createJwt(userEmail, role);
     }
 
-    @PreAuthorize("hasAuthority('USER')")
+    //via #id == authentication.principal.id kann ein User sich nur mit seiner eigen id die methode aufrufen und kein anderer Benutzer
+    // #id ist die id von aufruf, also vom path und die auth...prin... .id ist das aus dem JWT -> damit kann man dann nur die Funktion für sich selber aufrufen
+    /**
+     * 
+     * @param pw
+     * @param id
+     * @return
+     */
+    @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
     @PutMapping("/change-pw/{id}")
-    public String changePW(@RequestBody String pw, @PathVariable int id) {
+    public ResponseEntity<String> changePW(@RequestBody String pw, @PathVariable int id) {
        userService.changePw(pw, id);
-       return null;
+       return ResponseEntity.ok("Password changed successfully");
        //TODO -> Maybe Response Entity bauen, 
        //um hier bspw auch zu schicken, dass das PW erfolgreich geändert wurde 
     }

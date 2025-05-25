@@ -1,6 +1,7 @@
 package de.fhms.sweng.contactlist.inbound.controller.FriendReqeuestController;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,7 +17,9 @@ public class FriendRequestController {
     
     @Autowired
     private FriendRequestService friendRequestService;
-
+    
+    //maybe to do add #id == authentication.principal.id ?
+    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     @PutMapping("/add")
     public FriendRequestDTO sendFriendRequest(@RequestBody UserDTO sender, @RequestBody UserDTO receiver) {
         return friendRequestService.sendFriendRequest(sender, receiver);

@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.inbound.controller.FriendListController;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,24 +17,28 @@ public class FriendListSearchController {
     
     private GetFriendListService friendListService; 
     
+    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
     @GetMapping("/getOneFriend/{idUser}/{idFriend}")
     public UserDTO getOneFriendFromFriendList(@PathVariable int idUser, @PathVariable int idFriend){
         return friendListService.getOneFriendFromFriendListById(idUser, idFriend);
     }
 
+     @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
     @GetMapping("/getAll/{idUser}")
     public List<UserDTO> getAllFriendFromFriendList(@PathVariable int idUser){
         return friendListService.getAllFriendsById(idUser);
     }
 
+    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
     @GetMapping("/isFriends/{idUser}/{idUserFriend}") 
     public boolean isFriend(@PathVariable int idUser, @PathVariable int idUserFriend) {
         return friendListService.checkIfAreFriends(idUser, idUserFriend);
     }
 
-    @GetMapping("/getAll/{firstname}/{lastname}") 
-    public List<UserDTO> getAllFriendsFromFriendList(@PathVariable int idUser, @PathVariable String firstname, @PathVariable String lastname) {
-        return friendListService.findAllFriendsWithName(idUser, firstname, lastname);
+     @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @GetMapping("/getAll/{id}/{firstname}/{lastname}") 
+    public List<UserDTO> getAllFriendsFromFriendList(@PathVariable int id, @PathVariable String firstname, @PathVariable String lastname) {
+        return friendListService.findAllFriendsWithName(id, firstname, lastname);
     } 
 
 }

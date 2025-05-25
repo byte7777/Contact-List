@@ -10,6 +10,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Lob;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -50,6 +51,7 @@ public class User {
     private String number;
     private String email;
     private String password; 
+    @Lob //bigger size 
     private String notes; //TODO IMPLEMENT
     private Role role = Role.USER; 
     private boolean isPremiumUser; //for better methoden implemention 

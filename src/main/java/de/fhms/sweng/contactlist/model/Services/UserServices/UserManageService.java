@@ -92,7 +92,7 @@ public class UserManageService {
         payload.setNewFields(Map.of("firstname", user.getFirstname()));
         payload.setNewFields(Map.of("lastname", user.getLastname()));
         payload.setNewFields(Map.of("email", user.getEmail()));
-        payload.setNewFields(Map.of("password", user.getPassword()));
+       // payload.setNewFields(Map.of("password", user.getPassword())); //TODO anpassen
         payload.setNewFields(Map.of("role", user.getRole()));
         
         eventPublisher.publish("User", user.getId(), EventType.USER_CREATED, payload);

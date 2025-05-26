@@ -6,8 +6,10 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Services.AddressService.UpdateAddressService;
 
@@ -24,41 +26,49 @@ public class UpdateAddressController {
     
     @Autowired
     private UpdateAddressService addressService;
+    @Autowired
+    private JwtValidator jwtValidator;
     
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
     @PutMapping("/{id}")
-    public AddressDTO changeAddress(@RequestBody AddressDTO addressDTO, @PathVariable int id) {
-    return addressService.updateAddressById(id, addressDTO);
+    public AddressDTO changeAddress(@RequestBody AddressDTO addressDTO, @RequestHeader String Authorization) {
+    int id = jwtValidator.getUserId(Authorization.substring(7));
+        return addressService.updateAddressById(id, addressDTO);
     }
 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
     @PutMapping("/{id}/street/{street}")
-    public AddressDTO changeAddressStreet(@PathVariable String street, @PathVariable int id) {
-    return addressService.updateStreetById(id, street);
+    public AddressDTO changeAddressStreet(@PathVariable String street, @RequestHeader String Authorization) {
+    int id = jwtValidator.getUserId(Authorization.substring(7));
+        return addressService.updateStreetById(id, street);
     }
 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
     @PutMapping("/{id}/city/{city}")
-    public AddressDTO changeCity(@PathVariable int id, @PathVariable String city) {
-    return addressService.updateCityById(id, city);
+    public AddressDTO changeCity(@RequestHeader String Authorization, @PathVariable String city) {
+    int id = jwtValidator.getUserId(Authorization.substring(7));
+        return addressService.updateCityById(id, city);
     }
 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
     @PutMapping("/{id}/state/{state}")
-    public AddressDTO changeAddressState(@PathVariable String newState, @PathVariable int id) {
+    public AddressDTO changeAddressState(@PathVariable String newState, @RequestHeader String Authorization) {
+    int id = jwtValidator.getUserId(Authorization.substring(7));
     return addressService.updateStateById(id, newState);
     }
 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
     @PutMapping("/{id}/zipCode/{zipCode}")
-    public AddressDTO changeZipCode(@PathVariable int id, @PathVariable String zipCode) {
-    return addressService.updateZipCodeById(id, zipCode);
+    public AddressDTO changeZipCode(@RequestHeader String Authorization, @PathVariable String zipCode) {
+    int id = jwtValidator.getUserId(Authorization.substring(7));
+        return addressService.updateZipCodeById(id, zipCode);
     }
 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
     @PutMapping("/{id}/country/{country}")
-    public AddressDTO changeCountry(@PathVariable int id, @PathVariable String country) {   
-    return addressService.updateCountryById(id, country);
+    public AddressDTO changeCountry(@RequestHeader String Authorization, @PathVariable String country) {   
+    int id = jwtValidator.getUserId(Authorization.substring(7));
+        return addressService.updateCountryById(id, country);
     } 
 
 }

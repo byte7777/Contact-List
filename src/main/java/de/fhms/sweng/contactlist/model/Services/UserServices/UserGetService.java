@@ -1,7 +1,6 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -10,11 +9,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.FriendList;
-import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
@@ -45,7 +42,7 @@ public class UserGetService {
         user.setPremiumUser(false);
         user.setPremiumUntil(null);
         userRepository.save(user);  // Status dauerhaft aktualisieren
-        }
+        } //TODO dazu noch gedanken machen wie man das am besten implementiert 
         
         return createUserDTO(user);
     }
@@ -63,7 +60,15 @@ public class UserGetService {
         LOGGER.info("Attempting to search user with ID {} inside the db", email);
         User user =  userRepository.findByEmail(email);
         if (user.getEmail() == null || user.getEmail() == "" ) throw new NotFoundException("User with email " + email + " was not found inside the db"); //if the user is not found in the DB
-        return createUserDTO(user);
+       
+        //CHECK IF THE USER HAS PREMIUM 
+        if (user.getPremiumUntil() != null && LocalDate.now().isAfter(user.getPremiumUntil())) {
+        user.setPremiumUser(false);
+        user.setPremiumUntil(null);
+        userRepository.save(user);  // Status dauerhaft aktualisieren
+       } //TODO dazu noch gedanken machen wie man das am besten implementiert 
+       
+       return createUserDTO(user);
     }
     
     /**
@@ -87,12 +92,12 @@ public class UserGetService {
         return createUserDTO(user);
     }
 
-    
+    /* dead code ig ?? //TODO
     /**
      * Retrieves all users from the database.
      *
      * @return A list of all users.
-     */
+     *//* 
     public List<UserDTO> getAllUsers() {
         LOGGER.info("Fetching all users from the database");
         List<User> userListEnlist = userRepository.findAll();
@@ -104,7 +109,7 @@ public class UserGetService {
             userListDTO.add(userDTO);
         }
         return userListDTO; 
-    } 
+    } */ 
     
     //many User //many User //many User //many User //many User //many User //many User //many User 
       //many User //many User //many User //many User //many User //many User //many User //many User 
@@ -266,7 +271,7 @@ public class UserGetService {
     }
 
      //mapping from DTO TO USER for DB 
-     private UserDTO createUserDTO(User userEnitiy) {
+     public UserDTO createUserDTO(User userEnitiy) {
         return new UserDTO()
         .setId(userEnitiy.getId())
         .setFirstname(userEnitiy.getFirstname())

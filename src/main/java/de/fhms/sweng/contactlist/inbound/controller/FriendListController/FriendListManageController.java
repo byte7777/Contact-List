@@ -2,14 +2,18 @@ package de.fhms.sweng.contactlist.inbound.controller.FriendListController;
 
 import java.util.List;
 
+import org.apache.tomcat.util.http.parser.Authorization;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendListService;
@@ -18,29 +22,38 @@ import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendLi
 @RequestMapping("/rest/friendList")
 public class FriendListManageController {
 
+    @Autowired
     private ManageFriendListService friendListService;
+    @Autowired
+    private JwtValidator jwtValidator;
    
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
-    @PutMapping("/add-Friend/{id}")
-    public FriendListDTO addFriendToFriendList(@PathVariable Integer id, @RequestBody UserDTO newFriend) {
-           return friendListService.addUserToFriendListFromId(id, newFriend);
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+    @PutMapping("/add-Friend/")
+    public FriendListDTO addFriendToFriendList(@RequestHeader String Authorization, @RequestBody UserDTO newFriend) {
+      int id = jwtValidator.getUserId(Authorization.substring(7));
+      return friendListService.addUserToFriendListFromId(id, newFriend);
     }
 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
-    @PutMapping("/add-Friends/{id}")
-    public FriendListDTO addManyFriendsFromFriendList(@PathVariable Integer id, @RequestBody List<UserDTO> newFriends) {
-       return friendListService.addManyUserToFriendListFromId(id, newFriends);
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+    @PutMapping("/add-Friends/")
+    public FriendListDTO addManyFriendsFromFriendList(@RequestHeader String Authorization, @RequestBody List<UserDTO> newFriends) {
+      int id = jwtValidator.getUserId(Authorization.substring(7)); 
+      return friendListService.addManyUserToFriendListFromId(id, newFriends);
     }
     
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
-    @DeleteMapping("/remove-Friend/{id}")
-    public void removeFriendToFrinedList(@PathVariable Integer id, @RequestBody UserDTO oldFriend) {
+
+    
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+    @DeleteMapping("/remove-Friend/")
+    public void removeFriendToFrinedList(@RequestHeader String Authorization, @RequestBody UserDTO oldFriend) {
+      int id = jwtValidator.getUserId(Authorization.substring(7));
        this.friendListService.deleteUserFromFriendListFromId(id, oldFriend);
     }
 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
-    @DeleteMapping("/remove-Friends/{id}")
-    public void removeManyFriendsFromFriendList(@PathVariable Integer id, @RequestBody List<UserDTO> newFriends) {
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+    @DeleteMapping("/remove-Friends/")
+    public void removeManyFriendsFromFriendList(@RequestHeader String Authorization, @RequestBody List<UserDTO> newFriends) {
+      int id = jwtValidator.getUserId(Authorization.substring(7));
       this.friendListService.deleteManyUserFromFriendListFromId(id, newFriends);
    }
 

@@ -8,9 +8,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.AddressService.ManageAddressService;
@@ -24,18 +26,22 @@ public class SearchUserController {
     private UserGetService userGetService;
     @Autowired
     private ManageAddressService addressService;
+    @Autowired
+    private JwtValidator jwtValidator;
 
     //single User 
     
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" ) //or hasAuthority('ADMIN')")
-    @GetMapping("/{id}")
-    public UserDTO findUserById(@PathVariable Integer id) {
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" ) //or hasAuthority('ADMIN')")
+    @GetMapping("/get/")
+    public UserDTO findUserById(@RequestHeader String Authorization) {
+        int id = jwtValidator.getUserId(Authorization.substring(7));
         return userGetService.getOneUserById(id);
     }
 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" ) 
-    @GetMapping("/{email}")
-    public UserDTO findUsersByEmail(@PathVariable String email) {
+    @PreAuthorize("isAuthenticated()  or hasAuthority('ADMIN')" ) 
+    @GetMapping("/get/{email}")
+    public UserDTO findUsersByEmail(@RequestHeader String Authorization) {
+        String email = jwtValidator.getUserEmail(Authorization.substring(7));
         return userGetService.getOneUserByEmail(email);
     }
 
@@ -83,9 +89,10 @@ public class SearchUserController {
     }
 
     //TODO anpassen das so machen das man nur die Notizen sieht die man auch sehen sollte 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" ) 
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
     @GetMapping("/getUserNotes/{id}")
-    public UserDTO getUsersNotes(@PathVariable Integer id) {
+    public UserDTO getUsersNotes(@RequestHeader String Authorization) {
+        int id = jwtValidator.getUserId(Authorization.substring(7));
         return this.userGetService.getNotesById(id);
     } 
 }

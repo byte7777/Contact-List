@@ -103,7 +103,9 @@ public class JwtProvider {
         final Claims claims = (Claims) Jwts.claims();  //new claim obj has to be cast see docu from jjwt (!)
         User user = userRepository.findByEmail(email);
         int id = user.getId();
+
         claims.put("id", id);
+        claims.put("role", role);
 
         Date now = new Date();
         Date validity = new Date(now.getTime() + validityTime);
@@ -113,7 +115,7 @@ public class JwtProvider {
                 .claims(claims)
                 .issuedAt(now)
                 .expiration(validity)
-             //   .signWith(privateKey)
+                .signWith(privateKey)
                 .compact();
     }
 }

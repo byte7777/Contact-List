@@ -4,9 +4,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserUpdateService;
 
@@ -16,18 +18,22 @@ public class UpdateUserController {
 
     @Autowired
     private UserUpdateService userService;
+    @Autowired
+    private JwtValidator jwtValidator;
     
-    @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
-    @PutMapping("update/firstname/{id}/{newFirstName}")
-    public UserDTO updateUserFirstName(@PathVariable Integer id, @PathVariable String newFirstName) {
-        UserDTO user = this.userService.updateFirstNameById(0, newFirstName);
+    @PreAuthorize("isAuthenticated()") //or hasAuthority('ADMIN')")
+    @PutMapping("update/firstname/{newFirstName}")
+    public UserDTO updateUserFirstName(@RequestHeader String Authorization, @PathVariable String newFirstName) {
+        int id = jwtValidator.getUserId(Authorization.substring(7));
+        UserDTO user = this.userService.updateFirstNameById(id, newFirstName);
         return user;
     }
 
-    @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
-    @PutMapping("update/lastname/{id}/{newLastName}")
-    public UserDTO updateUserLastName(@PathVariable Integer id, @PathVariable String newLastName) {
-        UserDTO user = this.userService.updateLastNameById(0, newLastName);
+    @PreAuthorize("isAuthenticated()" ) //or hasAuthority('ADMIN')")
+    @PutMapping("update/lastname/{newLastName}")
+    public UserDTO updateUserLastName(@RequestHeader String Authorization, @PathVariable String newLastName) {
+        int id = jwtValidator.getUserId(Authorization.substring(7));
+        UserDTO user = this.userService.updateLastNameById(id, newLastName);
         return user;
     }
 
@@ -38,37 +44,42 @@ public class UpdateUserController {
         return user;
     }*/
      
-    @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
-    @PutMapping("update/lastname/{id}/{FullAge}")
-    public UserDTO updateUserAge(@PathVariable Integer id, @PathVariable Integer newAge) {
-        UserDTO user = this.userService.updateAgeById(0, newAge);
+    @PreAuthorize("isAuthenticated()" ) //or hasAuthority('ADMIN')")
+    @PutMapping("update/age/{FullAge}")
+    public UserDTO updateUserAge(@RequestHeader String Authorization, @PathVariable Integer newAge) {
+        int id = jwtValidator.getUserId(Authorization.substring(7));
+        UserDTO user = this.userService.updateAgeById(id , newAge);
         return user;
     }
 
-    @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
-    @PutMapping("update/birthday/{id}/{newBirthday}")
-    public UserDTO updateUserBirthday(@PathVariable Integer id, @PathVariable String newBirthday) {
+    @PreAuthorize("isAuthenticated()" ) //or hasAuthority('ADMIN')")
+    @PutMapping("update/birthday/{newBirthday}")
+    public UserDTO updateUserBirthday(@RequestHeader String Authorization, @PathVariable String newBirthday) {
+        int id = jwtValidator.getUserId(Authorization.substring(7));
         UserDTO user = this.userService.updateBirthdayById(id, newBirthday);
         return user;
     }
 
-    @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
-    @PutMapping("update/number/{id}/{newNumber}")
-    public UserDTO updateUserNumber(@PathVariable Integer id, @PathVariable String newNumber) {
+    @PreAuthorize("isAuthenticated()" ) //or hasAuthority('ADMIN')")
+    @PutMapping("update/number/{newNumber}")
+    public UserDTO updateUserNumber(@RequestHeader String Authorization, @PathVariable String newNumber) {
+        int id = jwtValidator.getUserId(Authorization.substring(7));
         UserDTO user = this.userService.updateNumberById(id, newNumber);
         return user;
     }
 
-    @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
+    @PreAuthorize("isAuthenticated()" ) //or hasAuthority('ADMIN')")
     @PutMapping("update/email/{id}/{newEmail}")
-    public UserDTO updateUserEmail(@PathVariable Integer id, @PathVariable String newEmail) {
+    public UserDTO updateUserEmail(@RequestHeader String Authorization, @PathVariable String newEmail) {
+        int id = jwtValidator.getUserId(Authorization.substring(7));
         UserDTO user = this.userService.updateEmailById(id, newEmail);
         return user;
     }
 
-    @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
+    @PreAuthorize("isAuthenticated()" ) //or hasAuthority('ADMIN')")
     @PutMapping("update/notes/{id}/{newNotes}")
-    public UserDTO updateUserNotes(@PathVariable Integer id, @PathVariable String newNotes) {
+    public UserDTO updateUserNotes(@RequestHeader String Authorization, @PathVariable String newNotes) {
+        int id = jwtValidator.getUserId(Authorization.substring(7));
         UserDTO user = this.userService.updateNotesById(id, newNotes);
         return user;
     } 

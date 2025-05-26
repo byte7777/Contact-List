@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,6 +24,7 @@ import de.fhms.sweng.contactlist.outbound.Event.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/dead-events")
 @RequiredArgsConstructor
+@PreAuthorize("hasAuthority('ADMIN')" ) //only admin should be able to use this 
 public class DeadLetterController {
 
     private DeadLetterService deadLetterService;
@@ -32,7 +34,7 @@ public class DeadLetterController {
      *
      * @return List of unresolved DeadLetterEventDTOs.
      */
-    @GetMapping
+    @GetMapping("/get")
     public List<DeadLetterEventDTO> listDeadEvents() {
         return deadLetterService.getUnresolvedEvents();
     }
@@ -55,7 +57,7 @@ public class DeadLetterController {
      * @param id The UUID of the dead letter event to delete.
      * @return Success message.
      */
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/delete/{id}")
     public String delete(@PathVariable UUID id) {
         deadLetterService.deleteEvent(id);
         return "Dead Letter was delete";

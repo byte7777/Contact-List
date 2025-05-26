@@ -18,19 +18,20 @@ public class FriendRequestController {
     @Autowired
     private FriendRequestService friendRequestService;
     
-    //maybe to do add #id == authentication.principal.id ?
+    //maybe to do add #id == authentication.principal.id ? aber das nicht schlimm ig 
     @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     @PutMapping("/add")
     public FriendRequestDTO sendFriendRequest(@RequestBody UserDTO sender, @RequestBody UserDTO receiver) {
         return friendRequestService.sendFriendRequest(sender, receiver);
     }
 
+    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     @PutMapping("/cancel")
     public void cancelFriendRequest(FriendRequestDTO friendRequestDTO) {
         this.friendRequestService.cancelFriendRequest(friendRequestDTO);
     }
 
-    
+    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
     @PutMapping("/accept")
     public void acceptFriendRequest(FriendRequestDTO friendRequestDTO) {
         this.friendRequestService.acceptFriendRequest(friendRequestDTO);

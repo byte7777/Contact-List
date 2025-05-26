@@ -1,16 +1,17 @@
 package de.fhms.sweng.contactlist.inbound.controller.UserController;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
+import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserManageService;
@@ -24,6 +25,8 @@ class UserManagerController {
     private UserManageService userService;
     @Autowired
     private JwtProvider jwtProvider;
+    @Autowired
+    private JwtValidator jwtValidator;
      
     @PostMapping("/register")
     public String registerUser(@RequestBody @Valid UserDTO newUser) {
@@ -45,17 +48,23 @@ class UserManagerController {
      * @param id
      * @return
      */
-    @PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
-    @PutMapping("/change-pw/{id}")
-    public String changePW(@RequestBody String pw, @PathVariable int id) {
+    //@PreAuthorize("#id == authentication.principal.id" ) //or hasAuthority('ADMIN')")
+    @PreAuthorize("isAuthenticated()")
+    @PutMapping("/change-pw/")
+    public String changePW(@RequestHeader String Authorization, @RequestBody String pw) {
+      int id = jwtValidator.getUserId(Authorization.substring(7));
        userService.changePw(pw, id);
        return "Passwort wurde erfolgreich geändert ";
        //TODO -> Maybe Response Entity bauen, 
        //um hier bspw auch zu schicken, dass das PW erfolgreich geändert wurde 
     }
+    //TODO nochmal anschauen, ob es sinnmacht sich die id aus dem JWT zu holen und durch pfad
 
-    @PutMapping("/premium/{id}")
-    public UserDTO addPremium(@PathVariable int id) {
+    //or hasAuthority('ADMIN')")
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" ) 
+    @PutMapping("/premium/")
+    public UserDTO addPremium(@RequestHeader String Authorization) {
+      int id = jwtValidator.getUserId(Authorization.substring(7));
       return this.userService.addPremiumToUserById(id);
     }
     

@@ -6,6 +6,10 @@ spring:
         eventPublisher-out-0:
           destination: sweng.events
           binder: cloud_rabbit
+        eventPublisher-in-0:
+          destination: sweng.events
+          binder: cloud_rabbit
+
       binders:
         cloud_rabbit:
           type: rabbit

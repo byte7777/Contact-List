@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeService;
+import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.JokeService;
 
 /**
  * REST controller for fun-related endpoints.

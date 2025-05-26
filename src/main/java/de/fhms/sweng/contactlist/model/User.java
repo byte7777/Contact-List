@@ -54,8 +54,9 @@ public class User {
     @Lob //bigger size 
     private String notes; //TODO IMPLEMENT
     private Role role = Role.USER; 
-    private boolean isPremiumUser; //for better methoden implemention 
+    private boolean isPremiumUser = false; //for better methoden implemention 
     private LocalDate premiumUntil = null;
+    private int messageCounter = 0;
     //attributes with dep of other classes
     //
     // -->
@@ -185,7 +186,14 @@ public class User {
         return this;
     }
 
-   
+     public int getMessageCounter() {
+        return messageCounter;
+    }
+
+    public void setMessageCounter(int messageCounte) {
+        this.messageCounter = messageCounte;
+    }
+    
     public LocalDate getPremiumUntil() {
         return premiumUntil;
     }
@@ -315,6 +323,8 @@ public class User {
         String birthdayRegex = "^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
         return birthday != null && birthday.matches(birthdayRegex);
     }
+
+   
 
 
    

@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.model.externalApiClients.FeignClients;
+package de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -7,7 +7,6 @@ import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
-
 import feign.RetryableException;
 
 /**

@@ -12,13 +12,14 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendListService;
 
-@Controller
+@RestController
 @RequestMapping("/rest/friendList")
 public class FriendListManageController {
 
@@ -42,7 +43,7 @@ public class FriendListManageController {
     }
     
 
-    
+
     @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
     @DeleteMapping("/remove-Friend/")
     public void removeFriendToFrinedList(@RequestHeader String Authorization, @RequestBody UserDTO oldFriend) {

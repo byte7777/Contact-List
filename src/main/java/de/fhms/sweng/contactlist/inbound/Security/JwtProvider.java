@@ -9,8 +9,12 @@ import java.security.spec.InvalidKeySpecException;
 import java.security.spec.PKCS8EncodedKeySpec;
 import java.util.Base64;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.apache.commons.io.IOUtils;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
@@ -18,6 +22,7 @@ import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -29,6 +34,8 @@ import jakarta.annotation.PostConstruct;
  */
 @Component
 public class JwtProvider {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(JwtProvider.class);
 
     @Value("${security.jwt.token.expire-length:3600000}")
     private long validityTime;
@@ -49,6 +56,7 @@ public class JwtProvider {
      */
     @PostConstruct
     protected void loadSigningKeys() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException {
+        LOGGER.debug("Loading RSA private key from classpath resource 'private_key.pem'");
         //read privateKey
     InputStream inputStream = new ClassPathResource("private_key.pem").getInputStream();
     String key = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
@@ -61,6 +69,7 @@ public class JwtProvider {
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");
         PKCS8EncodedKeySpec privateKeySpec = new PKCS8EncodedKeySpec(encodedPrivateKey);
         this.privateKey = keyFactory.generatePrivate(privateKeySpec);
+        LOGGER.debug("RSA private key loaded successfully");
     } 
 
     /**
@@ -73,33 +82,49 @@ public class JwtProvider {
      * @return the signed JWT as a string
      */
     public String createJwt(int id, String email, Role role) {
+        LOGGER.debug("Creating JWT for user with id: {}, email: {}, role: {}", id, email, role);
         //Claims 
-        final Claims claims = (Claims) Jwts.claims()  //new claim obj has to be cast see docu from jjwt (!)
-        .subject(email)
-        .build();
+       /*  Claims claims = new Claims(); //new claim obj has to be cast see docu from jjwt (!)
+        claims.setSubject(email);
         //add claims
         claims.put("id", id);
+        claims.put("role", role); 
+        System.out.println("Creating JWT with:");
+        System.out.println("id: " + id);
+        System.out.println("email: " + email);
+        System.out.println("role: " + role);
+        System.out.println("privateKey: " + privateKey);
+        */
+       Map<String, Object> claims = new HashMap<>();
+        claims.put("id", id);
+        System.out.println("id: " + id);
         claims.put("role", role);
-       
+        System.out.println("role: " + role);
+        claims.put("sub", email);
+         System.out.println("email: " + email);
 
         Date now = new Date();
         Date validity = new Date(now.getTime() + validityTime);
+        
 
         return Jwts.builder()
                 .claims(claims)
                 .issuedAt(now)
                 .expiration(validity)
-                .signWith(privateKey)
+                .signWith(this.privateKey)
                 .compact();
     }
 
+/* 
     /**
      * Creates a JWT token containing only the user's email. I guess this is dead code ?? //TODO
      *
      * @param email the user's email address
      * @return the signed JWT as a string
      */
+    /*
     public String createJwt(String email, Role role) {
+        LOGGER.debug("Creating JWT for user with email: {}, role: {}", email, role);
         final Claims claims = (Claims) Jwts.claims();  //new claim obj has to be cast see docu from jjwt (!)
         User user = userRepository.findByEmail(email);
         int id = user.getId();
@@ -117,5 +142,5 @@ public class JwtProvider {
                 .expiration(validity)
                 .signWith(privateKey)
                 .compact();
-    }
+    }*/
 }

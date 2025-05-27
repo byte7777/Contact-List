@@ -11,6 +11,7 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -36,6 +37,10 @@ import jakarta.persistence.QueryTimeoutException;
 public class GlobalExceptionHandler {
     
    private final Logger LOGGER = LoggerFactory.getLogger(getClass());
+
+   //TODO validate the methods 
+    //TODO validate the methods 
+     //TODO validate the methods 
 
      /**
      * Handles IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException which can caused by the loding the SigningKeys for JWT
@@ -180,6 +185,20 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
             .body("Intern DB Erorr");
 }
 
+    /**
+     * Handels a AuthenticationException that can be caused if the login fail
+     *@param ex The Exception instance.
+     * @return A ResponseEntity containing the error details and HTTP status.
+     */
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<ErrorResponse> AuthenticationException(AuthenticationException ex) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.BAD_REQUEST.value(), 
+            ex.toString()
+        );
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+    }
 
     /**
      * Handles RabittMQ retry Errors that tryed to send a Evenet mulipte times, but the event could not be sended to RabbitMQ 

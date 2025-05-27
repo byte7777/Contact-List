@@ -4,7 +4,9 @@ import java.time.Instant;
 import java.util.UUID;
 
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
+import jakarta.annotation.Generated;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
@@ -17,6 +19,7 @@ import jakarta.persistence.Table;
 public class OutboxEvent {
 
     @Id
+    @GeneratedValue
     private UUID id;
 
     private String aggregateType; // z. B. "User"

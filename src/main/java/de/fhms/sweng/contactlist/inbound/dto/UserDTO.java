@@ -29,6 +29,7 @@ public class UserDTO {
     private Role role = Role.USER; 
     private boolean isPremiumUser; //for better methoden implemention 
     private LocalDate premiumUntil = null; 
+    private int messageCount = 0; //TODO: Implement message count into the createDTO methods
    
     /* 
     public userDTO(User user) {
@@ -55,6 +56,7 @@ public class UserDTO {
         this.notes = notes;
         this.friendListDTO = new FriendListDTO(); // Initialize with an empty FriendListDTO
     } //TODO NOCH CON ANAPPSEN
+
 
     public UserDTO() {
     this.friendListDTO = new FriendListDTO();

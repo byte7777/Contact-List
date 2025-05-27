@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.model.EventPublisher.Outbox;
 
 import java.time.Instant;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -16,8 +17,9 @@ import de.fhms.sweng.contactlist.outbound.Event.RequiredArgsConstructor;
 @Service
 @RequiredArgsConstructor
 public class OutboxEventService {
-
+    @Autowired
     private ObjectMapper objectMapper;
+    @Autowired
     private OutboxRepository outboxRepository;
     
    public void publish(String aggregateType, int aggregateId, EventType eventType, PayloadInformationEvent payload) {

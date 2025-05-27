@@ -62,7 +62,7 @@ public class UserManageService {
      * @throws AlreadyExisits If a user with the same email already exists.
      * @throws JsonProcessingException 
      */
-    public String registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisitsException {
+    public UserDTO registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisitsException {
         LOGGER.trace("Started registerUser method");
         if (userDTO == null) {
             LOGGER.error("The given UserDTO is null");
@@ -80,26 +80,25 @@ public class UserManageService {
         userRepository.save(userEntity);
         LOGGER.info("User with ID {} has been saved successfully", userEntity.getId());
 
-        User user = userRepository.findByEmail(userDTO.getEmail());
-        if (user == null) {
+        userEntity = userRepository.findByEmail(userDTO.getEmail());
+        if (userEntity == null) {
             LOGGER.error("User with email {} was not found in the database after registration", userDTO.getEmail());
             throw new NotFoundException("User was not found inside the DB after creating");
         } //TODO: Muss sowas angepasst werden 
 
         //message 4 asy kommunciation
         PayloadInformationEvent payload = new PayloadInformationEvent();
-        payload.setId(user.getId());
-        payload.setNewFields(Map.of("firstname", user.getFirstname()));
-        payload.setNewFields(Map.of("lastname", user.getLastname()));
-        payload.setNewFields(Map.of("email", user.getEmail()));
+        payload.setId(userEntity.getId());
+        payload.setNewFields(Map.of("firstname", userEntity.getFirstname()));
+        payload.setNewFields(Map.of("lastname", userEntity.getLastname()));
+        payload.setNewFields(Map.of("email", userEntity.getEmail()));
        // payload.setNewFields(Map.of("password", user.getPassword())); //TODO anpassen
-        payload.setNewFields(Map.of("role", user.getRole()));
+        payload.setNewFields(Map.of("role", userEntity.getRole()));
         
-        eventPublisher.publish("User", user.getId(), EventType.USER_CREATED, payload);
+        eventPublisher.publish("User", userEntity.getId(), EventType.USER_CREATED, payload);
 
-
-        LOGGER.info("JWT token created for user with ID {}", user.getId());
-        return jwtProvider.createJwt(user.getEmail(), Role.USER);
+        LOGGER.info("JWT token created for user with ID {}", userEntity.getId());
+        return createUserDTO(userEntity);
 
     }
 
@@ -112,12 +111,12 @@ public class UserManageService {
      * @throws NotFoundException If the user is not found.
      * @throws AlreadyExisits If the user is already logged in (optional logic).
      */
-    public Role loginUser(String email, String password) throws NotFoundException, AlreadyExisitsException {
+    public UserDTO loginUser(String email, String password) throws NotFoundException, AlreadyExisitsException {
         LOGGER.trace("Started loginUser method for email {}", email);
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
 
         LOGGER.info("User with email {} authenticated successfully", email);
-        return userRepository.findByEmail(email).getRole();
+        return createUserDTO(userRepository.findByEmail(email));
     }
 
     /**
@@ -212,8 +211,9 @@ public class UserManageService {
             .setLastname(userDTO.getLastname())
             .setEmail(userDTO.getEmail())
             .setAddress(address)
-            .setPassword(passwordEncoder.encode(userDTO.getPassword()))
-            .setRole(Role.USER);
+           // .setPassword(passwordEncoder.encode(userDTO.getPassword()))
+           .setPassword(passwordEncoder.encode(userDTO.getPassword()))
+           .setRole(Role.USER); //standart User is null
 
         LOGGER.debug("Created new User entity: {}", user);
         return user;

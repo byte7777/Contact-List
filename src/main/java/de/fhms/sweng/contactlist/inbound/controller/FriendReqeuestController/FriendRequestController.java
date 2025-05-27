@@ -6,12 +6,13 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendRequestDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.FriendRequestService.FriendRequestService;
 
-@Controller
+@RestController
 @RequestMapping("/rest/friendRequest")
 public class FriendRequestController {
     

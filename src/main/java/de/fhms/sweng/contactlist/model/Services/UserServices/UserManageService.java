@@ -125,7 +125,7 @@ public class UserManageService {
      * @param pw The User object containing the updated password.
      * @param id the id of the user
      */
-    public void changePw(String pw, int id) {
+    public void changePw(String pw, int id) { 
         LOGGER.trace("Started changePw method for user ID {}", id);
         String newPw = passwordEncoder.encode(pw);
 
@@ -151,7 +151,7 @@ public class UserManageService {
      * @param user The User object containing the updated password.
      * @return The updated User object.
      */
-    public UserDTO addPremiumToUserById(int id) {
+    public UserDTO addPremiumToUserById(int id) { 
         LOGGER.trace("Started addPremiumToUserById method for user ID {}", id);
         User user =  userRepository.findById(id)
         .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the db")); //if the user is not found in the DB
@@ -211,15 +211,14 @@ public class UserManageService {
             .setLastname(userDTO.getLastname())
             .setEmail(userDTO.getEmail())
             .setAddress(address)
-           // .setPassword(passwordEncoder.encode(userDTO.getPassword()))
            .setPassword(passwordEncoder.encode(userDTO.getPassword()))
-           .setRole(Role.USER); //standart User is null
+           .setRole(Role.USER); //standard is user 
 
         LOGGER.debug("Created new User entity: {}", user);
         return user;
     }
 
-       private UserDTO createUserDTO(User userEnitiy) {
+    private UserDTO createUserDTO(User userEnitiy) {
     return new UserDTO()
     .setId(userEnitiy.getId())
     .setFirstname(userEnitiy.getFirstname())

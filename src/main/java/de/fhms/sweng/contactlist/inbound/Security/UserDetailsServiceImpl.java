@@ -31,7 +31,7 @@ private UserRepository userRepository;
     return new CustomUserDetails(
         user.getId(),
         user.getEmail(),
-        user.getPasswordHash(),
+        user.getPassword(),
         authorities
     );
     }

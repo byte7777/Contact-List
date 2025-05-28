@@ -31,9 +31,9 @@ public class SearchUserController {
 
     //single User 
     
-   // @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" ) //or hasAuthority('ADMIN')")
-    @GetMapping("/get/")
-    public UserDTO findUserById(@RequestHeader String Authorization) {
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" ) //or hasAuthority('ADMIN')")
+    @GetMapping("/getOne/")
+    public UserDTO findUserById(@RequestHeader String Authorization) { //@RequestHeader String Authorization
         int id = jwtValidator.getUserId(Authorization.substring(7));
         return userGetService.getOneUserById(id);
     }

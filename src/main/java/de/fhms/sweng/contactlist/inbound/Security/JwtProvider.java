@@ -12,7 +12,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,10 +20,7 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.model.Role;
-import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.IOException;
 import jakarta.annotation.PostConstruct;
@@ -37,7 +33,7 @@ public class JwtProvider {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(JwtProvider.class);
 
-    @Value("${security.jwt.token.expire-length:3600000}")
+    @Value("${security.jwt.token.expire-length:3600000}") //3600000 TODO CHANGE
     private long validityTime;
 
    //TODO change 
@@ -45,7 +41,6 @@ public class JwtProvider {
     @Autowired
     private UserRepository userRepository;
     
-
     /**
      * Loads the RSA private key from the classpath resource 'privateKey'.
      *

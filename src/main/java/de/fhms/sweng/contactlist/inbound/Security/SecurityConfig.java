@@ -11,9 +11,7 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
-import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
@@ -27,6 +25,11 @@ public class SecurityConfig {
      @Bean
     public PasswordEncoder passwordEncoder() {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+    }
+
+    @Autowired
+    public SecurityConfig(JwtValidator jwtValidator) {
+        this.jwtValidator = jwtValidator;
     }
 
     @Bean
@@ -54,10 +57,12 @@ public class SecurityConfig {
             .requestMatchers("/error").permitAll()
             .requestMatchers("/rest/users/register").permitAll()
             .requestMatchers("/rest/users/login").permitAll()
+            //.anyRequest().hasRole("USER")
+           // .anyRequest().hasRole("ADMIN")
             .anyRequest().authenticated()
         )
         .addFilterBefore(new JwtFilter(jwtValidator), UsernamePasswordAuthenticationFilter.class)
         .headers(headers -> headers.frameOptions(frame -> frame.disable())) // H2-Konsole erlaubt iFrames
-        .build();
+    .build();
     } 
 }

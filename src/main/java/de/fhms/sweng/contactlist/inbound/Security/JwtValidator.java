@@ -2,25 +2,24 @@ package de.fhms.sweng.contactlist.inbound.Security;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.security.KeyFactory;
 import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.X509EncodedKeySpec;
+import java.util.ArrayList;
 import java.util.Base64;
+import java.util.List;
 
-import org.apache.commons.io.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jws;
@@ -31,7 +30,6 @@ import io.jsonwebtoken.io.IOException;
 import io.jsonwebtoken.security.SignatureException;
 import jakarta.annotation.PostConstruct;
 import jakarta.servlet.http.HttpServletRequest;
-
 
 @Component
 public class JwtValidator {
@@ -48,18 +46,22 @@ public class JwtValidator {
      * @return JWT as String withoud previx
      */
     public String resolveToken(HttpServletRequest req) {
+        LOGGER.trace("Resolving token from HTTP request header");
         String bearerToken = req.getHeader("Authorization");
         if (bearerToken != null && bearerToken.startsWith("Bearer ")) {
+            LOGGER.debug("Bearer token found and resolved");
             return bearerToken.substring(7);
         }
+        LOGGER.debug("No Bearer token found in request header");
         return null;
     }
 
     @PostConstruct
     protected void loadSigningKeys() throws NoSuchAlgorithmException, IOException, InvalidKeySpecException, java.io.IOException {
+        LOGGER.trace("Loading RSA public key from classpath resource 'public_key.pem'");
         //read public key
-       InputStream inputStream = new ClassPathResource("public_key.pem").getInputStream();
-       String key = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+        InputStream inputStream = new ClassPathResource("public_key.pem").getInputStream();
+        String key = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
         key = key.replace("-----BEGIN PUBLIC KEY-----", "")
              .replace("-----END PUBLIC KEY-----", "")
              .replaceAll("\\s+", "");
@@ -69,14 +71,17 @@ public class JwtValidator {
         X509EncodedKeySpec publicKeySpec = new X509EncodedKeySpec(encodedPublicKey);
         KeyFactory keyFactory = KeyFactory.getInstance("RSA");
         this.publicKey = keyFactory.generatePublic(publicKeySpec);
+        LOGGER.debug("RSA public key loaded successfully");
     }  
 
     public boolean isValidJWT(String jwt) {
+        LOGGER.trace("Validating JWT");
         try {
             Jwts.parser()
                     .verifyWith(publicKey)
                     .build()
                     .parseSignedClaims(jwt);
+            LOGGER.debug("JWT is valid");
             return true;
 
             /* mainly this ex: ExpiredJwtException | UnsupportedJwtException| MalformedJwtException |
@@ -84,7 +89,7 @@ public class JwtValidator {
         } catch (ExpiredJwtException | UnsupportedJwtException| MalformedJwtException |
                 SignatureException | IllegalArgumentException e) { //SignatureException was deprecated changed the import to import io.jsonwebtoken.security.SignatureException;
             LOGGER.info("Token rejected because " + e.getMessage());
-            throw new NotFoundException("JWT invalid");
+            throw new SecurityException("JWT invalid");
         }
     
     }
@@ -96,8 +101,16 @@ public class JwtValidator {
      * @return
      */
     public Authentication getAuthentication(String jwt) {
-        return new UsernamePasswordAuthenticationToken(getUserEmail(jwt), null); //TODO 
+        LOGGER.trace("Getting Authentication object from JWT");
+        String role = getUserRole(jwt);
+        List<SimpleGrantedAuthority> authorities = new ArrayList<>();
+        if (role != null) {
+            LOGGER.debug("Role '{}' extracted from JWT", role);
+            authorities.add(new SimpleGrantedAuthority("ROLE_" + role)); 
+        } 
+        return new UsernamePasswordAuthenticationToken(getUserEmail(jwt), null, authorities);
     }
+
 
     /**
      * Extracts the user's email from a JWT.
@@ -105,12 +118,15 @@ public class JwtValidator {
      * @return
      */
     public String getUserEmail(String jwt) {
+        LOGGER.trace("Extracting user email from JWT");
         final Jws<Claims> token = Jwts.parser()
                 .verifyWith(publicKey)
                 .build()
                 .parseSignedClaims(jwt);
         final Claims payload = token.getPayload();
-        return payload.getSubject();
+        String email = payload.getSubject();
+        LOGGER.debug("Extracted email '{}' from JWT", email);
+        return email;
     }
 
     /**
@@ -119,13 +135,15 @@ public class JwtValidator {
      * @return
      */
     public int getUserId(String jwt) {
+        LOGGER.trace("Extracting user id from JWT");
         final Jws<Claims> token = Jwts.parser()
                 .verifyWith(publicKey)
                 .build()
                 .parseSignedClaims(jwt);
         final Claims payload = token.getPayload();
-    
-        return payload.get("id", Integer.class); 
+        int id = payload.get("id", Integer.class); 
+        LOGGER.debug("Extracted user id '{}' from JWT", id);
+        return id;
     }   
 
      /**
@@ -134,13 +152,14 @@ public class JwtValidator {
      * @return
      */
     public String getUserRole(String jwt) {
+        LOGGER.trace("Extracting user role from JWT");
         final Jws<Claims> token = Jwts.parser()
                 .verifyWith(publicKey)
                 .build()
                 .parseSignedClaims(jwt);
         final Claims payload = token.getPayload();
-    
-        return payload.get("role", String.class); 
+        String role = payload.get("role", String.class); 
+        LOGGER.debug("Extracted user role '{}' from JWT", role);
+        return role;
     }   
 }
-

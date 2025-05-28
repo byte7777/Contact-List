@@ -63,6 +63,15 @@ public class UserDTO {
      // Initialize with an empty FriendListDTO        
     }
 
+    public UserDTO(int id, String firstname, String lastname, String email, int age) {
+         this.id = id;
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.age = age;
+        this.email = email;
+    }
+ 
+
     // Getters and Setters
     public int getId() {
         return id;

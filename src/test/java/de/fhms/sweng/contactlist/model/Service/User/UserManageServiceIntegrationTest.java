@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.model;  
+package de.fhms.sweng.contactlist.model.Service.User;  
 // src/test/java/com/example/demo/UserServiceIntegrationTest.java
 
 import java.time.LocalDate;
@@ -15,8 +15,10 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
@@ -31,6 +33,9 @@ class UserServiceTest {
 
     @InjectMocks
     private UserGetService userService;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
 
 
     @Test

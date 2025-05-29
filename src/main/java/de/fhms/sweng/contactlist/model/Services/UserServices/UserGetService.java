@@ -56,6 +56,11 @@ public class UserGetService {
      */
     public UserDTO getOneUserByEmail(String email) throws NotFoundException {
         LOGGER.trace("Started getOneUserByEmail for user ID {}", email);
+
+        if (!isValidEmail(email)) {
+        throw new IllegalArgumentException("Invalid email format");
+        }
+
         //seachers the User from the db
         LOGGER.info("Attempting to search user with ID {} inside the db", email);
         User user =  userRepository.findByEmail(email);
@@ -191,6 +196,10 @@ public class UserGetService {
     public List<UserDTO> getAllUsersWithBrithday(String birthday) throws NotFoundException {
         LOGGER.trace("started getAllUsersWithFristName");
 
+        if (!isValidBirthday(birthday)) {
+        throw new IllegalArgumentException("Invalid birthday format");
+        }
+
         LOGGER.info("Attempting to search user with the birthday of {} inside the db", birthday);
         //check if the User is inside the db
         List<User> userList = userRepository.findAllByBirthday(birthday);
@@ -212,6 +221,10 @@ public class UserGetService {
     public List<UserDTO> getAllUsersWithNumber(String number) throws NotFoundException {
         LOGGER.trace("started getAllUsersWithNumber");
 
+        if (!isValidNumber(number)) {
+        throw new IllegalArgumentException("Invalid phone number format");
+        }
+
         LOGGER.info("Attempting to search user with the number of {} inside the db", number);
         //check if the User is inside the db
         List<User> userList = userRepository.findAllByNumber(number);
@@ -222,32 +235,6 @@ public class UserGetService {
         LOGGER.info("GET-Request was succesful for every user with the number {}", number);
         return createListUserDTO(userList); //retrun the DTO 
     }
-
-
-    //just one User
-
-
-   
-    //TODO add this function / refotore
-    /* 
-    public String getPasswordById(int id) throws NotFoundException, Exception {
-        try {
-            User user = userRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("User not found with Id: " + id));
-    
-            String password = user.getPassword();
-            if (password == null) throw new NotFoundException("Password is null");
-            return password;
-    
-        } catch (NotFoundException e) { 
-            e.printStackTrace();
-            throw new NotFoundException("User does not have a password");
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new Exception("Unknown Error while fetching the password of the User");
-        }
-    }
-    */
 
     /**
      * 
@@ -284,25 +271,28 @@ public class UserGetService {
         .setNotes(userEnitiy.getNotes()); 
     }
 
-      //mapping from dto to user 
-      private User createUser(UserDTO userDTO) {
-        return new User()
-        .setId(userDTO.getId())
-        .setFirstname(userDTO.getFirstname())
-        .setLastname(userDTO.getLastname())
-        .setAge(userDTO.getAge())
-        .setBirthday(userDTO.getBirthday())
-        .setNumber(userDTO.getNumber())
-        .setPassword(userDTO.getPassword()) 
-        .setEmail(userDTO.getEmail())
-        .setNotes(userDTO.getNotes()); 
-    }
 
      private List<UserDTO> createListUserDTO(List<User> userListEntity) {
         List<UserDTO> usersFriendListDtos = userListEntity.stream()
             .map(user -> this.createUserDTO(user))
             .collect(Collectors.toList());
         return usersFriendListDtos; 
+    }
+
+     private boolean isValidEmail(String email) {
+        // Regex erlaubt Umlaute im lokalen Teil
+        String emailRegex = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
+        return email != null && email.matches(emailRegex);
+    }
+
+    private boolean isValidNumber(String number) {
+        String phoneRegex = "^(\\+49|0)[1-9][0-9]{8,14}$";
+        return number != null && number.matches(phoneRegex);
+    }
+    
+    private boolean isValidBirthday(String birthday) {
+        String birthdayRegex = "^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
+        return birthday != null && birthday.matches(birthdayRegex);
     }
 
 }

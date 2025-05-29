@@ -116,7 +116,13 @@ public class UserManageService {
         authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(email, password));
 
         LOGGER.info("User with email {} authenticated successfully", email);
-        return createUserDTO(userRepository.findByEmail(email));
+        User user = userRepository.findByEmail(email);
+
+        if (user == null) {
+            throw new NotFoundException("User was not found");
+        }
+
+        return createUserDTO(user);
     }
 
     /**

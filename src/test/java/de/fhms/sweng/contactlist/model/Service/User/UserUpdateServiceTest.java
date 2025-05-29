@@ -1,31 +1,40 @@
-package de.fhms.sweng.contactlist.model;
+package de.fhms.sweng.contactlist.model.Service.User;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.util.Optional;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.times;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.EventPublisher.EventPublisher;
+import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserUpdateService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@SpringBootTest
 public class UserUpdateServiceTest {
 
     @Mock
     private UserRepository userRepository;
 
     @Mock
-    private EventPublisher eventPublisher;
+    private OutboxEventService eventPublisher;
 
     @InjectMocks
     private UserUpdateService userService; // Deine Service-Klasse
@@ -38,6 +47,10 @@ public class UserUpdateServiceTest {
 
         // Erstelle ein Testobjekt User
         testUser = new User("John", "Doe", 30, "john.doe@example.com");
+        testUser.setId(1);
+        testUser.setBirthday("01.01.1990");
+        testUser.setNumber("0123456789");
+        testUser.setNotes("Old notes");
     }
 
     @Test
@@ -55,7 +68,7 @@ public class UserUpdateServiceTest {
         assertEquals("Jack", updatedUser.getFirstname());
         verify(userRepository, times(1)).save(testUser);
       //  verify(eventPublisher, times(1)).publish(eq("User"), eq(testUser.getId()), eq(EventType.USER_UPDATE_FIRSTNAME), any());
-    } //TODO
+    } 
 
     @Test
     void testUpdateFirstNameById_SameName() {
@@ -124,6 +137,64 @@ public class UserUpdateServiceTest {
             userService.updateLastNameById(1, newLastName);
         });
         assertEquals("User was not found in the DB with ID: 1", exception.getMessage());
+    }
+
+    @Test
+    void testUpdateAgeById_Success() throws NotUpdatedExpetion {
+        when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
+
+        UserDTO result = userService.updateAgeById(1, 31);
+
+        assertEquals(31, result.getAge());
+        verify(userRepository).save(any());
+        verify(eventPublisher).publish(eq("User"), eq(1), eq(EventType.USER_UPDATE_AGE), any());
+    }
+
+    @Test
+    void testUpdateAgeById_NoChange() {
+        when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
+        assertThrows(NotUpdatedExpetion.class, () -> userService.updateAgeById(1, 30));
+    }
+
+    @Test
+    void testUpdateBirthdayById_Success() throws NotUpdatedExpetion {
+        when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
+        UserDTO result = userService.updateBirthdayById(1, "02.02.1991");
+        assertEquals("02.02.1991", result.getBirthday());
+        verify(eventPublisher).publish(eq("User"), eq(1), eq(EventType.USER_UPDATE_BIRTHDAY), any());
+    }
+
+    @Test
+    void testUpdateBirthdayById_NoChange() {
+        when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
+        assertThrows(NotUpdatedExpetion.class, () -> userService.updateBirthdayById(1, "01.01.1990"));
+    }
+
+    @Test
+    void testUpdateNumberById_Success() throws NotUpdatedExpetion {
+        when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
+        UserDTO result = userService.updateNumberById(1, "0987654321");
+        assertEquals("0987654321", result.getNumber());
+    }
+
+    @Test
+    void testUpdateNumberById_NoChange() {
+        when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
+        assertThrows(NotUpdatedExpetion.class, () -> userService.updateNumberById(1, "0123456789"));
+    }
+
+    @Test
+    void testUpdateEmailById_Success() throws NotUpdatedExpetion {
+        when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
+        UserDTO result = userService.updateEmailById(1, "new@example.com");
+        assertEquals("new@example.com", result.getEmail());
+    }
+
+    @Test
+    void testUpdateNotesById_Success() throws Exception {
+        when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
+        UserDTO result = userService.updateNotesById(1, "New notes");
+        assertEquals("New notes", result.getNotes());
     }
 }
 

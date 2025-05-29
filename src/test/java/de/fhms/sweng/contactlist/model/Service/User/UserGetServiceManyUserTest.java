@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.model;
+package de.fhms.sweng.contactlist.model.Service.User;
 
 
 import java.util.Arrays;
@@ -16,12 +16,15 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@SpringBootTest
 public class UserGetServiceManyUserTest {
     
    
@@ -38,15 +41,19 @@ public class UserGetServiceManyUserTest {
     void setUp() {
         MockitoAnnotations.openMocks(this);  // Initialisiert Mocks
 
-        // Erstelle ein Testobjekt UserDTO
         testUserDTO = new UserDTO(1, "John", "Doe", "john.doe@example.com", 30);
 
-        // Erstelle eine Liste von Test-Usern
-        testUsers = Arrays.asList(
-            new User("John", "Doe", 30, "john.doe@example.com"),
-            new User("Jane", "Doe", 28, "jane.doe@example.com")
-        );
+        User user1 = new User("John", "Doe", 30, "john.doe@example.com");
+        user1.setNumber("0123456789");
+        user1.setBirthday("01.01.1990");
+
+        User user2 = new User("Jane", "Doe", 28, "jane.doe@example.com");
+        user2.setNumber("0123456789");
+        user2.setBirthday("01.01.1990");
+
+        testUsers = Arrays.asList(user1, user2);
     }
+
 
     @Test
     void testGetAllUsersWithFirstName_Found() throws NotFoundException {
@@ -138,7 +145,7 @@ public class UserGetServiceManyUserTest {
     }
 
     @Test
-void testGetAllUsersWithNumber_Found() throws NotFoundException {
+    void testGetAllUsersWithNumber_Found() throws NotFoundException {
     // Arrange
     String validNumber = "0123456789";  // Gültige Telefonnummer
     when(userRepository.findAllByNumber(validNumber)).thenReturn(testUsers);
@@ -155,56 +162,54 @@ void testGetAllUsersWithNumber_Found() throws NotFoundException {
 
     @Test
     void testGetAllUsersWithNumber_InvalidNumber() {
-    // Arrange
-    String invalidNumber = "abc123";  // Ungültige Telefonnummer
-    User invalidUser = new User("John", "Doe", 30, "john.doe@example.com");
-    invalidUser.setNumber(invalidNumber);  
+        // Arrange
+        String invalidNumber = "abc123";  // Ungültige Telefonnummer
 
-    when(userRepository.findAllByNumber(invalidNumber)).thenReturn(Collections.singletonList(invalidUser));
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            userService.getAllUsersWithNumber(invalidNumber);
+        });
 
-    // Act & Assert
-    IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        userService.getAllUsersWithNumber(invalidNumber);
-    });
-    assertEquals("Invalid phone number format", exception.getMessage());
-}
+        assertEquals("Invalid phone number format", exception.getMessage());
+    }
 
-@Test
-void testGetAllUsersWithBirthday_Found() throws NotFoundException {
-    // Arrange
-    String validBirthday = "01.01.1990";  // Gültiges Geburtsdatum
-    when(userRepository.findAllByBirthday(validBirthday)).thenReturn(testUsers);
 
-    // Act
-    List<UserDTO> result = userService.getAllUsersWithBrithday(validBirthday);
+    @Test
+    void testGetAllUsersWithBirthday_Found() throws NotFoundException {
+        // Arrange
+        String validBirthday = "01.01.1990";  // Gültiges Geburtsdatum
+        when(userRepository.findAllByBirthday(validBirthday)).thenReturn(testUsers);
 
-    // Assert
-    assertNotNull(result);
-    assertEquals(2, result.size());
-    assertEquals("01.01.1990", result.get(0).getBirthday());
-    verify(userRepository, times(1)).findAllByBirthday(validBirthday);
-}
+        // Act
+        List<UserDTO> result = userService.getAllUsersWithBrithday(validBirthday);
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(2, result.size());
+        assertEquals("01.01.1990", result.get(0).getBirthday());
+        verify(userRepository, times(1)).findAllByBirthday(validBirthday);
+    }
 
     @Test
     void testGetAllUsersWithBirthday_InvalidBirthday() {
-    // Arrange
-    String invalidBirthday = "1990-01-01";  // Ungültiges Geburtsdatum
-    User invalidUser = new User("John", "Doe", 30, "john.doe@example.com");
-    invalidUser.setBirthday(invalidBirthday);  // Setze ungültigen Geburtstag
+        // Arrange
+        String invalidBirthday = "1990-01-01";  // Angenommen, dieses Format ist ungültig
 
-    when(userRepository.findAllByBirthday(invalidBirthday)).thenReturn(Collections.singletonList(invalidUser));
+        // Kein User erstellen, da das Setter evtl. Exception wirft
+        // Repo-Call wird sowieso nie erreicht
 
-    // Act & Assert
-    IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
-        userService.getAllUsersWithBrithday(invalidBirthday);
-    });
-    assertEquals("Invalid birthday format", exception.getMessage());
-}
+        // Act & Assert
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            userService.getAllUsersWithBrithday(invalidBirthday);
+        });
+
+        assertEquals("Invalid birthday format", exception.getMessage());
+    }
 
     @Test
     void testGetAllUsersWithBirthday_NotFound() {
         // Arrange
-        String birthday = "2000-01-01"; // Keine User mit diesem Geburtstag
+       String birthday = "01.01.2000"; // Keine User mit diesem Geburtstag
         when(userRepository.findAllByBirthday(birthday)).thenReturn(Collections.emptyList());
 
         // Act & Assert
@@ -218,7 +223,7 @@ void testGetAllUsersWithBirthday_Found() throws NotFoundException {
     @Test
     void testGetAllUsersWithNumber_NotFound() {
         // Arrange
-        String number = "9876543210"; // Keine User mit dieser Telefonnummer
+        String number = "0123456589"; // Keine User mit dieser Telefonnummer
         when(userRepository.findAllByNumber(number)).thenReturn(Collections.emptyList());
 
         // Act & Assert

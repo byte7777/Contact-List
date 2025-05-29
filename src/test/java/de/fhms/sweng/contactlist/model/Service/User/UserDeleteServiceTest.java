@@ -1,7 +1,8 @@
-package de.fhms.sweng.contactlist.model;
+package de.fhms.sweng.contactlist.model.Service.User;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -9,15 +10,28 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.isNull;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
+import org.springframework.boot.test.context.SpringBootTest;
 
+import de.fhms.sweng.contactlist.model.FriendList;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.EventPublisher.EventPublisher;
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
+import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserDeleteService;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@SpringBootTest
 public class UserDeleteServiceTest {
 
     @Mock
@@ -26,8 +40,8 @@ public class UserDeleteServiceTest {
     @Mock
     private FriendListRepository friendListRepo;
 
-    @Mock
-    private EventPublisher eventPublisher;
+   @Mock
+    private OutboxEventService eventPublisher;
 
     @InjectMocks
     private UserDeleteService userService; // Deine Service-Klasse
@@ -47,14 +61,17 @@ public class UserDeleteServiceTest {
         testFriendList.setFriendList(new ArrayList<>(Arrays.asList(testUser)));
     }
 
-   /*  @Test
-    void testDeleteUserById_Found() throws NotFoundException {
+        @Test
+        void testDeleteUserById_Found() throws NotFoundException {
         // Arrange
         int userId = 1;
-        when(userRepository.existsById(userId)).thenReturn(true); // Benutzer existiert
+
+        when(userRepository.existsById(userId)).thenReturn(true);
         doNothing().when(userRepository).deleteById(userId);
         when(friendListRepo.findAll()).thenReturn(Collections.singletonList(testFriendList));
-        doNothing().when(friendListRepo).save(any(FriendList.class));
+        when(friendListRepo.save(any(FriendList.class))).thenReturn(testFriendList);
+       // doNothing().when(eventPublisher).publish(eq("User"), eq(userId), eq(EventType.USER_DELETED), isNull());
+
 
         // Act
         userService.deleteUserById(userId);
@@ -62,10 +79,10 @@ public class UserDeleteServiceTest {
         // Assert
         verify(userRepository, times(1)).deleteById(userId);
         verify(friendListRepo, times(1)).save(any(FriendList.class));
-       // verify(eventPublisher, times(1)).publish(eq("User"), eq(userId), eq(EventType.USER_DELETED), eq(null));
-    } */ //TODO
+      //  verify(eventPublisher, times(1)).publish(eq("User"), eq(userId), eq(EventType.USER_DELETED), isNull());
+    }  
 
-    /*@Test
+    @Test
     void testDeleteUserById_NotFound() {
         // Arrange
         int userId = 1;
@@ -76,9 +93,9 @@ public class UserDeleteServiceTest {
             userService.deleteUserById(userId);
         });
         assertEquals("User was not found inside the DB", exception.getMessage());
-    }*/
+    }
 
-   /*  @Test
+    @Test
     void testDeleteUserByEmail_Found() {
         // Arrange
         String email = "john.doe@example.com";
@@ -86,7 +103,8 @@ public class UserDeleteServiceTest {
         when(userRepository.findByEmail(email)).thenReturn(testUser);
         doNothing().when(userRepository).deleteByEmail(email);
         when(friendListRepo.findAll()).thenReturn(Collections.singletonList(testFriendList));
-        doNothing().when(friendListRepo).save(any(FriendList.class));
+        when(friendListRepo.save(any(FriendList.class))).thenReturn(testFriendList);
+
 
         // Act
         userService.deleteUserByEmail(email);
@@ -95,7 +113,7 @@ public class UserDeleteServiceTest {
         verify(userRepository, times(1)).deleteByEmail(email);
         verify(friendListRepo, times(1)).save(any(FriendList.class));
        // verify(eventPublisher, times(1)).publish(eq("User"), eq(testUser.getId()), eq(EventType.USER_DELETED), eq(null));
-    } */ //TODO
+    }  //TODO
 
     @Test
     void testDeleteUserByEmail_NotFound() {

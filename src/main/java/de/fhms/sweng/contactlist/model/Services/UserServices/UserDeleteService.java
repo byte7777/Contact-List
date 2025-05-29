@@ -39,13 +39,10 @@ public class UserDeleteService {
     public void deleteUserById(int id) throws NotFoundException {
         LOGGER.trace("Started deleteUserById for user ID {}", id);
 
-        //delete User asymessage
-        PayloadInformationEvent payload = null; //empty because is user is deleted
-        eventPublisher.publish("User", id, EventType.USER_DELETED, payload);
-
         //check if user exists in the db 
         if (!userRepository.existsById(id)) throw new NotFoundException("User was not found inside the DB");
         LOGGER.info("Attempting to delete user with ID {}", id);
+
         //delete User
         userRepository.deleteById(id);
         LOGGER.info("Successfully deleted user with ID {}", id);
@@ -56,6 +53,10 @@ public class UserDeleteService {
             fl.getFriendList().removeIf(friend -> friend.getId() == id);
             friendListRepo.save(fl);
         }
+
+        //delete User asymessage
+        PayloadInformationEvent payload = null;
+        eventPublisher.publish("User", id, EventType.USER_DELETED, payload);
     }
 
 
@@ -66,10 +67,6 @@ public class UserDeleteService {
 
         if(!userRepository.existsByEmail(email)) throw new NotFoundException("User was not found inside the DB");
 
-        //delete User asymessage
-        PayloadInformationEvent payload = null; //empty because is user is deleted
-        eventPublisher.publish("User",user.getId(), EventType.USER_DELETED, payload);
-
         userRepository.deleteByEmail(email);
         LOGGER.info("Successfully deleted user with ID {}", email);
 
@@ -79,6 +76,10 @@ public class UserDeleteService {
             fl.getFriendList().removeIf(friend -> friend.getEmail().equals(email));
             friendListRepo.save(fl);
         }
+
+        //delete User asymessage
+        PayloadInformationEvent payload = null; //empty because is user is deleted
+        eventPublisher.publish("User",user.getId(), EventType.USER_DELETED, payload);
     }
 
 }

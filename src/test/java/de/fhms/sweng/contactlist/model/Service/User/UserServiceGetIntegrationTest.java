@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.model;
+package de.fhms.sweng.contactlist.model.Service.User;
 
 import java.time.LocalDate;
 import java.util.Collections;
@@ -22,12 +22,15 @@ import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@SpringBootTest
 class UserServiceGetIntegrationTest {
 
     @Mock

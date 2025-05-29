@@ -64,11 +64,16 @@ public class UserDTO {
     }
 
     public UserDTO(int id, String firstname, String lastname, String email, int age) {
-         this.id = id;
+        this.id = id;
         this.firstname = firstname;
         this.lastname = lastname;
         this.age = age;
         this.email = email;
+    }
+
+    public UserDTO(int id, String fristname) {
+        this.id = id;
+        this.firstname = fristname;
     }
  
 

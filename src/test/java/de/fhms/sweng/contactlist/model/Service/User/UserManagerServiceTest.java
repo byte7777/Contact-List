@@ -100,20 +100,7 @@ class UserManageServiceTest {
         assertEquals("User was null", ex.getMessage());
     }
 
-  /*  @Test
-    void testRegisterUser_NotFoundAfterSave() {
-        when(userRepository.findByEmail(testUserDTO.getEmail()))
-            .thenReturn(null)      // existiert vorher nicht
-            .thenReturn(null);     // auch nach Save nicht gefunden
 
-        when(userRepository.save(any(User.class))).thenReturn(testUser);
-
-        NotFoundException ex = assertThrows(NotFoundException.class, () -> {
-            userService.registerUser(testUserDTO);
-        });
-
-        assertEquals("User was not found inside the DB after creating", ex.getMessage());
-    } */ //TODO !!
 
     // ---------------------------
     // loginUser(...) Tests
@@ -238,6 +225,28 @@ class UserManageServiceTest {
         });
 
         assertEquals("User with id 42 was not found inside the db", ex.getMessage());
+    }
+
+    @Test
+    void testSetInvalidEmail_ThrowsException() {
+        String invalidEmail = "invalid-email"; // kein @ enthalten
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            testUser.setEmail(invalidEmail);
+        });
+
+        assertEquals("Illegal E-Mail: " + invalidEmail, exception.getMessage());
+    }
+
+    @Test
+    void testSetInvalidPhoneNumber_ThrowsException() {
+        String invalidNumber = "abc123!"; // enthält ungültige Zeichen
+
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () -> {
+            testUser.setNumber(invalidNumber);
+        });
+
+        assertEquals("Illegal Handynummer: " + invalidNumber, exception.getMessage());
     }
 
     @Test

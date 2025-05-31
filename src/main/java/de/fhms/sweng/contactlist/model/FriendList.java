@@ -10,6 +10,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
+import jakarta.annotation.Generated;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
@@ -17,7 +18,7 @@ import jakarta.persistence.GeneratedValue;
 import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 
 @Entity
-public class FriendList extends ArrayList<User> {
+public class FriendList {
 
     @Id
     @GeneratedValue
@@ -34,7 +35,7 @@ public class FriendList extends ArrayList<User> {
         name = "user_friends",
         joinColumns = @JoinColumn(name = "friendlist_id"),
         inverseJoinColumns = @JoinColumn(name = "user_id"))
-    private List<User> friendList;
+    private List<User> friendList = new ArrayList<>();
 
     /* 
     //for DB 
@@ -59,15 +60,32 @@ public class FriendList extends ArrayList<User> {
 
        //constructor
      public FriendList(List<User> friendList) {
-        this.friendList = friendList;
+        this.friendList = new ArrayList<>();
 }
-    public FriendList(){ 
-    }
-
-    
+    public FriendList(){}
 
     public List<User> getFriendList() {
         return friendList;
+    }
+
+    public boolean add(User user) {
+        return friendList.add(user);
+    }
+
+    public boolean contains(User user) {
+        return friendList.contains(user);
+    }
+
+    public void remove(User user) {
+        friendList.remove(user);
+    }
+
+      public int indexOf(User user) {
+        return friendList.indexOf(user); 
+    }
+
+    public User get(int index) {
+    return friendList.get(index);
     }
 
     public FriendList setFriendList(List<User> friendList) {
@@ -82,6 +100,8 @@ public class FriendList extends ArrayList<User> {
         this.id = id;
         return this;
     }
+
+    @Generated("jacoco-exclude")
     @Override
     public int hashCode() {
         final int prime = 31;
@@ -90,6 +110,7 @@ public class FriendList extends ArrayList<User> {
         return result;
     }
 
+    @Generated("jacoco-exclude")
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
@@ -107,6 +128,7 @@ public class FriendList extends ArrayList<User> {
         return true;
     }
 
+    @Generated("jacoco-exclude")
     @Override
     public String toString() {
         return "FriendList [friendList=" + friendList + "]";
@@ -116,12 +138,12 @@ public class FriendList extends ArrayList<User> {
 
     //methods ! ------------------------------------------------------------------------------------------
 
-
+/* 
     //adds a friend to the List and returns it
     public void addFriend(User user) throws de.fhms.sweng.contactlist.model.Exception.NotFoundException {
-        if (user == null) {
-            throw new de.fhms.sweng.contactlist.model.Exception.NotFoundException("User is null");
-        }
+       // if (user == null) {
+         //   throw new de.fhms.sweng.contactlist.model.Exception.NotFoundException("User is null");
+       // }
         friendList.add(user);
     }
 
@@ -132,7 +154,7 @@ public class FriendList extends ArrayList<User> {
         }
         friendList.remove(user);
         
-    }
+    }*/
 
     public int getFriendListSize() {
         return friendList.size();

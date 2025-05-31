@@ -16,6 +16,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
@@ -25,6 +26,7 @@ import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@SpringBootTest
 public class FriendListServicePostiveTest {
 
     @Mock
@@ -57,36 +59,38 @@ public class FriendListServicePostiveTest {
 
     // --- Add single friend ---
 
-   @Test
-void testAddUserToFriendListFromId_Success() throws Exception {
-    // Arrange
-    int userId = 1;
-    UserDTO friendDTO = new UserDTO(2, "Jane", "Doe", "jane.doe@example.com", 28);
-    
-    // Erstelle echten Freund aus DTO (anstatt createUser(...) aufzurufen)
-    User friend = new User(friendDTO.getFirstname(), friendDTO.getLastname(), friendDTO.getAge(), friendDTO.getEmail());
-    friend.setId(friendDTO.getId());
-    friend.setFriendList(new FriendList());
+    @Test
+    void testAddUserToFriendListFromId_Success() throws Exception {
+        // Arrange
+        int userId = 1;
 
-    // Erstelle User mit leerer Freundesliste
-    User user = new User("John", "Doe", 30, "john.doe@example.com");
-    user.setId(userId);
-    user.setFriendList(new FriendList());
+        // Erstelle User
+        User user = new User("John", "Doe", 30, "john.doe@example.com");
+        user.setId(userId);
+        user.setFriendList(new FriendList());
 
-    when(userRepository.findById(userId)).thenReturn(Optional.of(user));
-    when(friendListRepository.save(any(FriendList.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        // FriendDTO ohne FriendListDTO 
+        UserDTO friendDTO = new UserDTO(2, "Jane", "Doe", "jane.doe@example.com", 28);
+        friendDTO.setFriendListDTO(new FriendListDTO());
 
-    // Act
-    FriendListDTO result = friendListService.addUserToFriendListFromId(userId, friendDTO);
+        when(userRepository.findById(userId)).thenReturn(Optional.of(user));
+        when(friendListRepository.save(any(FriendList.class))).thenAnswer(invocation -> invocation.getArgument(0));
 
-    // Assert
-    assertNotNull(result);
-    assertEquals(1, result.getFriends().size());
-    assertEquals("jane.doe@example.com", result.getFriends().get(0).getEmail());
-    verify(friendListRepository, times(2)).save(any(FriendList.class)); // für beide Richtungen
+        // Act
+        FriendListDTO result = friendListService.addUserToFriendListFromId(userId, friendDTO);
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(1, result.getFriends().size());
+        assertEquals("jane.doe@example.com", result.getFriends().get(0).getEmail());
+
+        verify(friendListRepository, times(2)).save(any(FriendList.class)); // beide Richtungen
     }
 
-        @Test
+
+
+
+    @Test
     void testDeleteUserFromFriendListFromId_Success() throws Exception {
         // Arrange
         int userId = 1;
@@ -94,7 +98,7 @@ void testAddUserToFriendListFromId_Success() throws Exception {
         User oldFriend = new User("Jane", "Doe", 25, "jane@example.com");
         oldFriend.setId(2);
         FriendList friendList = new FriendList();
-        friendList.addFriend(oldFriend);
+        friendList.add(oldFriend);
 
         User user = new User("John", "Doe", 30, "john@example.com");
         user.setId(userId);
@@ -155,8 +159,8 @@ void testAddUserToFriendListFromId_Success() throws Exception {
         friend2.setId(3);
 
         FriendList friendList = new FriendList();
-        friendList.addFriend(friend1);
-        friendList.addFriend(friend2);
+        friendList.add(friend1);
+        friendList.add(friend2);
 
         User user = new User("John", "Doe", 30, "john@example.com");
         user.setId(userId);

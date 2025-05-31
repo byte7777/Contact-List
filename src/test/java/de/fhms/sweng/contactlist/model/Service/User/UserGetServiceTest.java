@@ -36,7 +36,7 @@ public class UserGetServiceTest {
     private UserRepository userRepository;
 
     @InjectMocks
-    private UserGetService userService; // Deine Service-Klasse, die die Methode getEmailById enthält
+    private UserGetService userService;
 
     private User testUser;
 

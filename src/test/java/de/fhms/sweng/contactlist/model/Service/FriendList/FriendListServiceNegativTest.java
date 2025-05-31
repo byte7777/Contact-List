@@ -3,6 +3,7 @@ package de.fhms.sweng.contactlist.model.Service.FriendList;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,6 +13,9 @@ import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import com.jayway.jsonpath.internal.function.sequence.First;
+
+import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
@@ -66,23 +70,32 @@ public class FriendListServiceNegativTest {
         NotFoundException ex = assertThrows(NotFoundException.class, () ->
                 userService.addUserToFriendListFromId(1, friendDTO)
         );
-        assertEquals("User with id1 was not found inside the DB", ex.getMessage());
+        assertEquals("User with id 1 was not found inside the DB", ex.getMessage());
     }
 
     @Test
     void testAddUserToFriendListFromId_AlreadyInFriendList_ThrowsException() {
         User friend = new User("Jane", "Doe", 25, "jane@example.com");
         friend.setId(2);
-        testFriendList.addFriend(friend);
+        friend.setFriendList(new FriendList()); // <<< Ohne das: NPE bei .add(user)
+
+        testFriendList.add(friend);
+        testUser.setFriendList(testFriendList);
+
+        assertNotNull(friend.getFriendList(), "FriendList von 'friend' ist null!");
+        assertNotNull(testUser.getFriendList(), "FriendList von 'testUser' ist null!");
+
         when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
 
         UserDTO friendDTO = new UserDTO(2, "Jane", "Doe", "jane@example.com", 25);
+        friendDTO.setFriendListDTO(new FriendListDTO());
 
         AlreadyInFriendListException ex = assertThrows(AlreadyInFriendListException.class, () ->
                 userService.addUserToFriendListFromId(1, friendDTO)
         );
         assertEquals("User is already in the friend list.", ex.getMessage());
     }
+
 
     // ========== deleteUserFromFriendListFromId ==========
 

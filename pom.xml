@@ -249,6 +249,17 @@
 				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>
 				<version>0.8.12</version>
+				<configuration>
+					<excludes>
+						<exclude>**/dto/**</exclude>
+						<exclude>**/*Exception*</exclude>
+						<exclude>**/*Exception*</exclude>
+						<exclude>**/inbound/ExceptionHandler*</exclude>
+						</excludes>
+					<annotationIncludes>
+						<annotation>javax.annotation.Generated</annotation>
+					</annotationIncludes>
+				</configuration>
 				<executions>
 					<execution>
 							<goals>

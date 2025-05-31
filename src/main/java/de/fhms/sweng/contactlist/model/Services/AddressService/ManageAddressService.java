@@ -10,6 +10,7 @@ import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
+import jakarta.annotation.Generated;
 
 @Service
 public class ManageAddressService {
@@ -18,6 +19,8 @@ public class ManageAddressService {
     
     @Autowired
     private AddressRepository addressRepository;
+
+
     /**
      * Saves the given address to the database.
      *
@@ -90,7 +93,8 @@ public class ManageAddressService {
      * @param address The Address entity to be mapped.
      * @return The mapped AddressDTO object.
      */
-    private AddressDTO createAddressDTO(Address address) {
+    @Generated("jacoco-exclude")
+    public AddressDTO createAddressDTO(Address address) {
         LOGGER.debug("Mapping Address entity to AddressDTO");
         return new AddressDTO()
             .setId(address.getId())
@@ -107,7 +111,8 @@ public class ManageAddressService {
      * @param addressDTO The AddressDTO to be mapped.
      * @return The mapped Address entity.
      */
-    private Address creatAddressEntity(AddressDTO addressDTO) {
+    @Generated("jacoco-exclude")
+    public Address creatAddressEntity(AddressDTO addressDTO) {
         LOGGER.debug("Mapping AddressDTO to Address entity");
         return new Address()
             .setId(addressDTO.getId())

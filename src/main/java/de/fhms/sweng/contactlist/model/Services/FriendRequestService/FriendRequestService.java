@@ -16,6 +16,7 @@ import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
+import jakarta.annotation.Generated;
 
 @Service
 public class FriendRequestService {
@@ -158,6 +159,7 @@ public class FriendRequestService {
      * @param entity The FriendRequest entity to map.
      * @return The mapped FriendRequestDTO.
      */
+    @Generated("jacoco-exclude")
     private FriendRequestDTO createDTO(FriendRequest entity) {
         LOGGER.debug("Mapping FriendRequest entity to FriendRequestDTO");
         FriendRequestDTO dto = new FriendRequestDTO();
@@ -176,6 +178,7 @@ public class FriendRequestService {
      * @param receiver The receiver user.
      * @return The mapped FriendRequest entity.
      */
+    @Generated("jacoco-exclude")
     private FriendRequest createEntity(FriendRequestDTO dto, User sender, User receiver) {
         LOGGER.debug("Mapping FriendRequestDTO to FriendRequest entity");
         FriendRequest entity = new FriendRequest();

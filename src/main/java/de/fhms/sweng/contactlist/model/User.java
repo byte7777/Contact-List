@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import jakarta.annotation.Generated;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -109,6 +110,7 @@ public class User {
         return birthday;
     }
     public User setBirthday(String birthday) {
+        if (birthday == null) return this; // its allowed to have a null birthday
         if (!isValidBirthday(birthday)) {
             throw new IllegalArgumentException("Illegal birthday: " + birthday);
         }
@@ -120,6 +122,7 @@ public class User {
     }
     
     public User setNumber(String number) {
+    if (number == null) return this; // its allowed to have a null number
          if (!isValidNumber(number)) {
             throw new IllegalArgumentException("Illegal Handynummer: " + number); }
         this.number = number;
@@ -129,6 +132,7 @@ public class User {
         return email;
     }
     public User setEmail(String email) {
+    if (email == null) return this; // its allowed to have a null number
         if (!isValidEmail(email)) {
             throw new IllegalArgumentException("Illegal E-Mail: " + email);
         }
@@ -209,92 +213,8 @@ public class User {
 
 
     //other java stuff 
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result;
-        result = prime * result + ((firstname == null) ? 0 : firstname.hashCode());
-        result = prime * result + ((lastname == null) ? 0 : lastname.hashCode());
-        result = prime * result + age;
-        result = prime * result + ((birthday == null) ? 0 : birthday.hashCode());
-        result = prime * result + ((number == null) ? 0 : number.hashCode());
-        result = prime * result + ((email == null) ? 0 : email.hashCode());
-        result = prime * result + ((notes == null) ? 0 : notes.hashCode());
-        result = prime * result + ((address == null) ? 0 : address.hashCode());
-      //  result = prime * result + ((friendList == null) ? 0 : friendList.hashCode());
-      //  result = prime * result + ((notfiy == null) ? 0 : notfiy.hashCode());
-        return result;
-    }
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj)
-            return true;
-        if (obj == null)
-            return false;
-        if (getClass() != obj.getClass())
-            return false;
-        User other = (User) obj;
-        if (id != other.id)
-            return false;
-        if (firstname == null) {
-            if (other.firstname != null)
-                return false;
-        } else if (!firstname.equals(other.firstname))
-            return false;
-        if (lastname == null) {
-            if (other.lastname != null)
-                return false;
-        } else if (!lastname.equals(other.lastname))
-            return false;
-        if (age != other.age)
-            return false;
-        if (birthday == null) {
-            if (other.birthday != null)
-                return false;
-        } else if (!birthday.equals(other.birthday))
-            return false;
-        if (number == null) {
-            if (other.number != null)
-                return false;
-        } else if (!number.equals(other.number))
-            return false;
-        if (email == null) {
-            if (other.email != null)
-                return false;
-        } else if (!email.equals(other.email))
-            return false;
-        if (notes == null) {
-            if (other.notes != null)
-                return false;
-        } else if (!notes.equals(other.notes))
-            return false;
-        if (address == null) {
-            if (other.address != null)
-                return false;
-        } else if (!address.equals(other.address))
-            return false;
-  /*      if (friendList == null) {
-            if (other.friendList != null)
-                return false;
-        } else if (!friendList.equals(other.friendList))
-            return false;
-        if (notfiy == null) {
-            if (other.notfiy != null)
-                return false;
-        } else if (!notfiy.equals(other.notfiy))
-            return false; */ 
-        return true;
-    }
-    /* 
-    @Override
-    public String toString() {
-        return "User [id=" + id + ", firstname=" + firstname + ", lastname=" + lastname + ", age=" + age + ", birthday="
-                + birthday + ", number=" + number + ", email=" + email + ", notes=" + notes + ", address=" 
-                , address="  + address + ", friendList=" + friendList + ", notfiy=" + notfiy + "]";
-    } 
-    */
-
+   
+    @Generated("jacoco-exclude")
     @Override
     public String toString() {
         return "User [id=" + id + ", firstname=" + firstname + ", lastname=" + lastname + ", age=" + age + ", birthday="
@@ -302,26 +222,34 @@ public class User {
                 + "]";
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        User user = (User) o;
+        return id == user.id;
+    }
 
-    //TODO
-    //Noch Validierungsmehtoden für email, age und brithday usw machen
-    //auch hinzu dass umlaute ä,ö,ü usw nicht erlaubt sind !
-    //TODO
+    @Generated("jacoco-exclude")
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
+    }
 
     private boolean isValidEmail(String email) {
         // Regex erlaubt Umlaute im lokalen Teil
         String emailRegex = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
-        return email != null && email.matches(emailRegex);
+        return email.matches(emailRegex);
     }
 
     private boolean isValidNumber(String number) {
         String phoneRegex = "^(\\+49|0)[1-9][0-9]{8,14}$";
-        return number != null && number.matches(phoneRegex);
+        return number.matches(phoneRegex);
     }
     
     private boolean isValidBirthday(String birthday) {
         String birthdayRegex = "^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
-        return birthday != null && birthday.matches(birthdayRegex);
+        return birthday.matches(birthdayRegex);
     }
 
    

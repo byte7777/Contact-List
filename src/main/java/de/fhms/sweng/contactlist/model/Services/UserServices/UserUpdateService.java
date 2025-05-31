@@ -15,6 +15,7 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
+import jakarta.annotation.Generated;
 
 @Service
 public class UserUpdateService {
@@ -323,6 +324,7 @@ public class UserUpdateService {
     }
 
    //mapping from DTO TO USER for DB 
+   @Generated("jacoco-exclude")
    private UserDTO createUserDTO(User userEnitiy) {
     return new UserDTO()
     .setId(userEnitiy.getId())

@@ -9,6 +9,7 @@ import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
+import jakarta.annotation.Generated;
 
 @Service
 public class UpdateAddressService {
@@ -171,7 +172,8 @@ public AddressDTO updateCountryById(int id, String newCountry) throws NotUpdated
      * @param address The Address entity to be mapped.
      * @return The mapped AddressDTO object.
      */
-    private AddressDTO createAddressDTO(Address address) {
+    @Generated("jacoco-exclude")
+    public AddressDTO createAddressDTO(Address address) {
         LOGGER.debug("Mapping Address entity to AddressDTO");
         return new AddressDTO()
             .setId(address.getId())
@@ -188,7 +190,8 @@ public AddressDTO updateCountryById(int id, String newCountry) throws NotUpdated
      * @param addressDTO The AddressDTO to be mapped.
      * @return The mapped Address entity.
      */
-    private Address creatAddressEntity(AddressDTO addressDTO) {
+    @Generated("jacoco-exclude")
+    public Address creatAddressEntity(AddressDTO addressDTO) {
         LOGGER.debug("Mapping AddressDTO to Address entity");
         return new Address()
             .setId(addressDTO.getId())

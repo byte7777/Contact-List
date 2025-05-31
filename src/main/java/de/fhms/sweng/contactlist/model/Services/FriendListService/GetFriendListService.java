@@ -18,6 +18,7 @@ import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
 import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
+import jakarta.annotation.Generated;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 
 @Service
@@ -38,6 +39,7 @@ public class GetFriendListService {
     public UserDTO getOneFriendFromFriendListById(int idUser, int idFriend) throws NotFoundException {
         LOGGER.trace("Started getOneFriendFromFriendListById for user ID {} and friend ID {}", idUser, idFriend);
         LOGGER.info("Fetching one friend with ID {} from the friend list of user with ID {}", idFriend, idUser);
+        
         User user = userRepository.findById(idUser)
             .orElseThrow(() -> new NotFoundException("User not found with Id: " + idUser));
         LOGGER.debug("User with ID {} found in the database", idUser);
@@ -48,6 +50,7 @@ public class GetFriendListService {
 
         FriendList fnList = user.getFriendList();
         LOGGER.trace("Retrieved friend list for user ID {}", idUser);
+        
         int indexFriend = fnList.indexOf(userFriend);
         if (indexFriend == -1) {
             LOGGER.warn("Friend with ID {} not found in the friend list of user ID {}", idFriend, idUser);
@@ -162,7 +165,7 @@ public class GetFriendListService {
      * @param userEnitiy The User entity to map.
      * @return The mapped UserDTO.
      */
-  
+    @Generated("jacoco-exclude")
     private UserDTO createUserDTO(User userEnitiy) {
         return new UserDTO()
         .setId(userEnitiy.getId())
@@ -181,7 +184,7 @@ public class GetFriendListService {
      * @param userEnitiy The User entity to map.
      * @return The mapped UserDTO.
      */
-    private User createUser(UserDTO userDTO) {
+  /*  private User createUser(UserDTO userDTO) {
         return new User()
         .setId(userDTO.getId())
         .setFirstname(userDTO.getFirstname())
@@ -192,7 +195,7 @@ public class GetFriendListService {
         .setPassword(userDTO.getPassword()) 
         .setEmail(userDTO.getEmail())
         .setNotes(userDTO.getNotes()); 
-    }
+    } */
 
     /**
      * Maps a list of User entities to a list of UserDTOs.

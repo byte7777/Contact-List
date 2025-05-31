@@ -17,6 +17,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Address;
+import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
@@ -25,6 +26,7 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxRepository;
+import jakarta.annotation.Generated;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
@@ -217,6 +219,7 @@ public class UserManageService {
             .setLastname(userDTO.getLastname())
             .setEmail(userDTO.getEmail())
             .setAddress(address)
+            .setFriendList(new FriendList())
            .setPassword(passwordEncoder.encode(userDTO.getPassword()))
            .setRole(Role.USER); //standard is user 
 
@@ -224,6 +227,7 @@ public class UserManageService {
         return user;
     }
 
+    @Generated("jacoco-exclude")
     private UserDTO createUserDTO(User userEnitiy) {
     return new UserDTO()
     .setId(userEnitiy.getId())

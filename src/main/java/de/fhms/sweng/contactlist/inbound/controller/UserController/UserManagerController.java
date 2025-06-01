@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
+import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserManageService;
@@ -38,9 +39,9 @@ class UserManagerController {
      *
      * @param newUser The new user to register.
      * @return JWT token for the registered user.
-     */
+     */ 
     @PostMapping("/register")
-    public String registerUser(@RequestBody @Valid UserDTO newUser) {
+    public String registerUser(@RequestBody @Valid RegisterDTO newUser) {
         LOGGER.debug("Received registerUser request for email: {}", newUser.getEmail());
         UserDTO user = this.userService.registerUser(newUser);
         LOGGER.debug("User registered successfully with id: {}", user.getId());

@@ -36,7 +36,6 @@ public class JwtProvider {
     @Value("${security.jwt.token.expire-length:3600000}") //3600000 TODO CHANGE
     private long validityTime;
 
-   //TODO change 
     private PrivateKey privateKey;
     @Autowired
     private UserRepository userRepository;
@@ -78,30 +77,14 @@ public class JwtProvider {
      */
     public String createJwt(int id, String email, Role role) {
         LOGGER.debug("Creating JWT for user with id: {}, email: {}, role: {}", id, email, role);
-        //Claims 
-       /*  Claims claims = new Claims(); //new claim obj has to be cast see docu from jjwt (!)
-        claims.setSubject(email);
-        //add claims
-        claims.put("id", id);
-        claims.put("role", role); 
-        System.out.println("Creating JWT with:");
-        System.out.println("id: " + id);
-        System.out.println("email: " + email);
-        System.out.println("role: " + role);
-        System.out.println("privateKey: " + privateKey);
-        */
        Map<String, Object> claims = new HashMap<>();
         claims.put("id", id);
-        System.out.println("id: " + id);
         claims.put("role", role);
-        System.out.println("role: " + role);
         claims.put("sub", email);
-         System.out.println("email: " + email);
-
+         
         Date now = new Date();
         Date validity = new Date(now.getTime() + validityTime);
         
-
         return Jwts.builder()
                 .claims(claims)
                 .issuedAt(now)

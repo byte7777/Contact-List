@@ -34,8 +34,8 @@ import jakarta.servlet.http.HttpServletRequest;
 @Component
 public class JwtValidator {
 
-    @Value("${security.jwt.token.secret-key}")
-    private String secretKey;
+  //  @Value("${security.jwt.token.secret-key}")
+   // private String secretKey;
     private PublicKey publicKey;
 
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());

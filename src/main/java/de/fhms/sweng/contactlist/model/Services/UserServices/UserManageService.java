@@ -15,6 +15,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
+import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.FriendList;
@@ -64,27 +65,27 @@ public class UserManageService {
      * @throws AlreadyExisits If a user with the same email already exists.
      * @throws JsonProcessingException 
      */
-    public UserDTO registerUser(UserDTO userDTO) throws NotFoundException, AlreadyExisitsException {
+    public UserDTO registerUser(RegisterDTO registerDTO) throws NotFoundException, AlreadyExisitsException {
         LOGGER.trace("Started registerUser method");
-        if (userDTO == null) {
+        if (registerDTO == null) {
             LOGGER.error("The given UserDTO is null");
             throw new IllegalArgumentException("User was null");
         }
 
-        if (isEmailExisting(userDTO.getEmail())) {
-            LOGGER.warn("User with email {} already exists", userDTO.getEmail());
+        if (isEmailExisting(registerDTO.getEmail())) {
+            LOGGER.warn("User with email {} already exists", registerDTO.getEmail());
             throw new AlreadyExisitsException("User already exists");
         }
 
-        User userEntity = createNewUser(userDTO);
+        User userEntity = createNewUser(registerDTO);
         LOGGER.debug("Mapped UserDTO to User entity: {}", userEntity);
 
         userRepository.save(userEntity);
         LOGGER.info("User with ID {} has been saved successfully", userEntity.getId());
 
-        userEntity = userRepository.findByEmail(userDTO.getEmail());
+        userEntity = userRepository.findByEmail(registerDTO.getEmail());
         if (userEntity == null) {
-            LOGGER.error("User with email {} was not found in the database after registration", userDTO.getEmail());
+            LOGGER.error("User with email {} was not found in the database after registration", registerDTO.getEmail());
             throw new NotFoundException("User was not found inside the DB after creating");
         } //TODO: Muss sowas angepasst werden 
 
@@ -197,17 +198,17 @@ public class UserManageService {
      * @param userDTO The UserDTO to map.
      * @return The mapped User entity.
      */
-    private User createNewUser(UserDTO userDTO) {
+    private User createNewUser(RegisterDTO registerDTO) {
         LOGGER.debug("Mapping UserDTO to User entity");
         Address address;
-        if (userDTO.getAddressDTO() != null) {
+        if (registerDTO.getAddressDTO() != null) {
             LOGGER.debug("Mapping AddressDTO to Address entity");
             address = new Address()
-                .setStreet(userDTO.getAddressDTO().getStreet())
-                .setCity(userDTO.getAddressDTO().getCity())
-                .setZipCode(userDTO.getAddressDTO().getZipCode())
-                .setState(userDTO.getAddressDTO().getState())
-                .setCountry(userDTO.getAddressDTO().getCountry());
+                .setStreet(registerDTO.getAddressDTO().getStreet())
+                .setCity(registerDTO.getAddressDTO().getCity())
+                .setZipCode(registerDTO.getAddressDTO().getZipCode())
+                .setState(registerDTO.getAddressDTO().getState())
+                .setCountry(registerDTO.getAddressDTO().getCountry());
         } 
         else {
             LOGGER.debug("No AddressDTO provided, creating an empty Address entity");
@@ -215,12 +216,12 @@ public class UserManageService {
         }
 
         User user = new User()
-            .setFirstname(userDTO.getFirstname())
-            .setLastname(userDTO.getLastname())
-            .setEmail(userDTO.getEmail())
+            .setFirstname(registerDTO.getFirstname())
+            .setLastname(registerDTO.getLastname())
+            .setEmail(registerDTO.getEmail())
             .setAddress(address)
             .setFriendList(new FriendList())
-           .setPassword(passwordEncoder.encode(userDTO.getPassword()))
+           .setPassword(passwordEncoder.encode(registerDTO.getPassword()))
            .setRole(Role.USER); //standard is user 
 
         LOGGER.debug("Created new User entity: {}", user);

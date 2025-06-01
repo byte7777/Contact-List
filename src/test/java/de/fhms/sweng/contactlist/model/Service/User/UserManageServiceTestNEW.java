@@ -27,6 +27,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.EventPublisher.EventPublisher;
@@ -56,14 +57,14 @@ public class UserManageServiceTestNEW {
     private UserManageService userService; // Deine Service-Klasse
 
     private User testUser;
-    private UserDTO testUserDTO;
+    private RegisterDTO testUserDTO;
 
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);  // Initialisiert Mocks
 
         // Erstelle ein Testobjekt UserDTO
-        testUserDTO = new UserDTO(1, "John", "Doe", "john.doe@example.com", 30);
+        testUserDTO = new RegisterDTO("John", "Doe", "john.doe@example.com", 30);
         
         // Erstelle ein Testobjekt User
         testUser = new User("John", "Doe", 30, "john.doe@example.com");

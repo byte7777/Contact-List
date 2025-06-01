@@ -15,6 +15,8 @@ import org.mockito.*;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.*;
 
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -112,6 +114,52 @@ class ManageAddressServiceTest {
 
         assertThrows(NotFoundException.class, () -> addressService.getAddressById(1));
     }
+
+    // ========== DTO <--> Entity ==========
+    
+    @Test
+    void testCreateAddressDTO() {
+        Address address = new Address()
+            .setId(1)
+            .setStreet("Musterstraße 1")
+            .setCity("Musterstadt")
+            .setState("NRW")
+            .setZipCode("12345")
+            .setCountry("Deutschland");
+
+        AddressDTO dto = addressService.createAddressDTO(address);
+
+        assertNotNull(dto);
+        assertEquals(1, dto.getId());
+        assertEquals("Musterstraße 1", dto.getStreet());
+        assertEquals("Musterstadt", dto.getCity());
+        assertEquals("NRW", dto.getState());
+        assertEquals("12345", dto.getZipCode());
+        assertEquals("Deutschland", dto.getCountry());
+    }
+
+    @Test
+    void testCreatAddressEntity() {
+        AddressDTO dto = new AddressDTO()
+            .setId(2)
+            .setStreet("Testweg 99")
+            .setCity("Testhausen")
+            .setState("BW")
+            .setZipCode("54321")
+            .setCountry("Österreich");
+
+        Address entity = addressService.creatAddressEntity(dto);
+
+        assertNotNull(entity);
+        assertEquals(2, entity.getId());
+        assertEquals("Testweg 99", entity.getStreet());
+        assertEquals("Testhausen", entity.getCity());
+        assertEquals("BW", entity.getState());
+        assertEquals("54321", entity.getZipCode());
+        assertEquals("Österreich", entity.getCountry());
+    }
+
+
 
     // ========== Helper ==========
 

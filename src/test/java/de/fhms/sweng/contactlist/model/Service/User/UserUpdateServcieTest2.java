@@ -62,7 +62,7 @@ public class UserUpdateServcieTest2 {
         UserDTO result = userService.updateAgeById(1, 30);
 
         assertEquals(30, result.getAge());
-        verify(eventPublisher).publish(eq("User"), eq(1), eq(EventType.USER_UPDATE_AGE), any());
+        verify(eventPublisher).publish(eq(1), eq(EventType.USER_UPDATED), any());
     }
 
     @Test
@@ -93,7 +93,7 @@ public class UserUpdateServcieTest2 {
         UserDTO result = userService.updateBirthdayById(1, "02.02.2000");
 
         assertEquals("02.02.2000", result.getBirthday());
-        verify(eventPublisher).publish(eq("User"), eq(1), eq(EventType.USER_UPDATE_BIRTHDAY), any());
+        verify(eventPublisher).publish(eq(1), eq(EventType.USER_UPDATED), any());
     }
 
     @Test

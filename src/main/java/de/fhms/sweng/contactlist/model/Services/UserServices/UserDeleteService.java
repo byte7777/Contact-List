@@ -56,7 +56,7 @@ public class UserDeleteService {
 
         //delete User asymessage
         PayloadInformationEvent payload = null;
-        eventPublisher.publish("User", id, EventType.USER_DELETED, payload);
+        eventPublisher.publish(id, EventType.USER_DELETED, payload);
     }
 
 
@@ -79,7 +79,7 @@ public class UserDeleteService {
 
         //delete User asymessage
         PayloadInformationEvent payload = null; //empty because is user is deleted
-        eventPublisher.publish("User",user.getId(), EventType.USER_DELETED, payload);
+        eventPublisher.publish(user.getId(), EventType.USER_DELETED, payload);
     }
 
 }

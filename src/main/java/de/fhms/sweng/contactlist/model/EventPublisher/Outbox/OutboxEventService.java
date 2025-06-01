@@ -22,28 +22,24 @@ public class OutboxEventService {
     @Autowired
     private OutboxRepository outboxRepository;
     
-   public void publish(String aggregateType, int aggregateId, EventType eventType, PayloadInformationEvent payload) {
+   public void publish(int aggregateId, EventType eventType, PayloadInformationEvent payload) {
         try {
+
             String jsonPayload = objectMapper.writeValueAsString(payload);
 
             OutboxEvent event = new OutboxEvent();
-            event.setEventType(eventType);
-            event.setAggregateId(aggregateId);
-            event.setAggregateType(aggregateType);
-            event.setPayload(jsonPayload);
-            event.setCreatedAt(Instant.now());
-            /*
-         * UUID.randomUUID(),
-            "User",
-            String.valueOf(user.getId()),
-            "UserCreated",
-            payload,
-            Instant.now()
-         */
+
+            //add information 
+            event.setAggregateId(aggregateId); //id
+            event.setEventType(eventType); //enum type
+            event.setPayload(jsonPayload); //payload of the information
+            event.setCreatedAt(Instant.now()); //time 
+           
             outboxRepository.save(event);
 
         } catch (JsonProcessingException e) {
             throw new OutboxDeliveryException("Error while prasing the payload", e);
         }
     }
-    }
+    
+}

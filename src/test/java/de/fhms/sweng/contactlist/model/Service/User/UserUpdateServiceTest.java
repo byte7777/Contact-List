@@ -147,7 +147,7 @@ public class UserUpdateServiceTest {
 
         assertEquals(31, result.getAge());
         verify(userRepository).save(any());
-        verify(eventPublisher).publish(eq("User"), eq(1), eq(EventType.USER_UPDATE_AGE), any());
+        verify(eventPublisher).publish(eq(1), eq(EventType.USER_UPDATED), any());
     }
 
     @Test
@@ -161,7 +161,7 @@ public class UserUpdateServiceTest {
         when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
         UserDTO result = userService.updateBirthdayById(1, "02.02.1991");
         assertEquals("02.02.1991", result.getBirthday());
-        verify(eventPublisher).publish(eq("User"), eq(1), eq(EventType.USER_UPDATE_BIRTHDAY), any());
+        verify(eventPublisher).publish(eq(1), eq(EventType.USER_UPDATED), any());
     }
 
     @Test

@@ -97,7 +97,7 @@ public class UserManageService {
        // payload.setNewFields(Map.of("password", user.getPassword())); //TODO anpassen
         payload.setNewFields(Map.of("role", userEntity.getRole()));
         
-        eventPublisher.publish("User", userEntity.getId(), EventType.USER_CREATED, payload);
+        eventPublisher.publish(userEntity.getId(), EventType.USER_CREATED, payload);
 
         LOGGER.info("JWT token created for user with ID {}", userEntity.getId());
         return createUserDTO(userEntity);

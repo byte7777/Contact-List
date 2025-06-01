@@ -34,7 +34,7 @@ public class OutboxEventPublisher {
     @Autowired
     private final RabbitTemplate rabbitTemplate;
     @Autowired
-    private DeadLetterRepository deadLetterRepository;
+    private final DeadLetterRepository deadLetterRepository;
 
     /**
      * Processes pending outbox events and publishes them to RabbitMQ.
@@ -48,6 +48,10 @@ public class OutboxEventPublisher {
         List<OutboxEvent> events = outboxRepository.findPendingEvents();
 
         for (OutboxEvent event : events) {
+            if (event.isPublished()) {
+            logger.warn("Skipping already published event: {}", event.getId());
+            continue;
+            }
             try {
                 logger.debug("Publishing event with ID {} and type {}", event.getId(), event.getEventType());
                 rabbitTemplate.convertAndSend("usermanger.events.exchange", event.getEventType().toString(), event.getPayload());
@@ -66,7 +70,6 @@ public class OutboxEventPublisher {
                     logger.error("Event {} failed after 5 retries.", event.getId());
                     DeadLetterEvent deadLetter = new DeadLetterEvent();
                     deadLetter.setAggregateId(event.getAggregateId());
-                    deadLetter.setAggregateType(event.getAggregateType());
                     deadLetter.setEventType(event.getEventType().toString());
                     deadLetter.setPayload(event.getPayload());
                     deadLetter.setFailedAt(Instant.now());
@@ -76,8 +79,10 @@ public class OutboxEventPublisher {
                 deadLetterRepository.save(deadLetter);
                 outboxRepository.deleteById(event.getId());
 
-                throw new OutboxDeliveryException("Event " + event.getId() + " failed after 5 retries.", e);
-                
+                //TODO ?? --> wenn er ne exp wirft, dann bricht ja der Loop ab und es geht nicht weiter !!
+                //throw new OutboxDeliveryException("Event " + event.getId() + " failed after 5 retries.", e);
+                logger.error("Event {} failed after 5 retries and moved to DLQ", event.getId());
+                continue;
                 }
             }
         }

@@ -77,7 +77,7 @@ class UserManageServiceTest {
         assertNotNull(result);
         assertEquals("John", result.getFirstname());
         verify(userRepository).save(any(User.class));
-        verify(eventPublisher).publish(eq("User"), eq(1), eq(EventType.USER_CREATED), any());
+        verify(eventPublisher).publish(eq(1), eq(EventType.USER_CREATED), any());
     }
 
     @Test

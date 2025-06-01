@@ -133,7 +133,7 @@ public class UserUpdateService {
         PayloadInformationEvent payload = new PayloadInformationEvent();
         payload.setId(user.getId());
         payload.setNewFields(Map.of("firstname", user.getFirstname()));  
-        eventPublisher.publish("User", user.getId(), EventType.USER_UPDATE_FIRSTNAME, payload);
+        eventPublisher.publish(user.getId(), EventType.USER_UPDATED, payload);
 
 
         LOGGER.info("Successfully updated firstname for user ID {}", id);
@@ -165,7 +165,7 @@ public class UserUpdateService {
         PayloadInformationEvent payload = new PayloadInformationEvent();
         payload.setId(user.getId());
         payload.setNewFields(Map.of("lastname", user.getLastname()));  
-        eventPublisher.publish("User", user.getId(), EventType.USER_UPDATE_LASTNAME, payload);
+        eventPublisher.publish(user.getId(), EventType.USER_UPDATED, payload);
 
         LOGGER.info("Successfully updated lastname for user ID {}", id);
         return createUserDTO(user);
@@ -214,7 +214,7 @@ public class UserUpdateService {
         PayloadInformationEvent payload = new PayloadInformationEvent();
         payload.setId(user.getId());
         payload.setNewFields(Map.of("age", user.getAge()));  
-        eventPublisher.publish("User", user.getId(), EventType.USER_UPDATE_AGE, payload);
+        eventPublisher.publish(user.getId(), EventType.USER_UPDATED, payload);
 
         LOGGER.info("Successfully updated age for user ID {}", id);
         return createUserDTO(user);
@@ -245,7 +245,7 @@ public class UserUpdateService {
         PayloadInformationEvent payload = new PayloadInformationEvent();
         payload.setId(user.getId());
         payload.setNewFields(Map.of("birthday", user.getBirthday()));  
-        eventPublisher.publish("User", user.getId(), EventType.USER_UPDATE_BIRTHDAY, payload);
+        eventPublisher.publish(user.getId(), EventType.USER_UPDATED, payload);
 
         LOGGER.info("Successfully updated birthday for user ID {}", id);
         return createUserDTO(user);

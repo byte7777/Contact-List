@@ -89,7 +89,6 @@ public class DeadLetterService {
     private DeadLetterEventDTO createDTO(DeadLetterEvent entity) {
         DeadLetterEventDTO dto = new DeadLetterEventDTO();
         dto.setId(entity.getId());
-        dto.setAggregateType(entity.getAggregateType());
         dto.setAggregateId(entity.getAggregateId());
         dto.setEventType(entity.getEventType());
         dto.setPayload(entity.getPayload());
@@ -123,7 +122,6 @@ public class DeadLetterService {
     private DeadLetterEvent createEntity(DeadLetterEventDTO dto) {
         DeadLetterEvent entity = new DeadLetterEvent();
         entity.setId(dto.getId());
-        entity.setAggregateType(dto.getAggregateType());
         entity.setAggregateId(dto.getAggregateId());
         entity.setEventType(dto.getEventType());
         entity.setPayload(dto.getPayload());

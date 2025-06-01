@@ -22,12 +22,11 @@ public class OutboxEvent {
     @GeneratedValue
     private UUID id;
 
-    private String aggregateType; // z. B. "User"
-    private int aggregateId;   // z. B. User-ID
-    private EventType eventType;     // z. B. "UserCreated"
+    private int aggregateId;  
+    private EventType eventType;   
    
     @Lob
-    private String payload;       // JSON als String
+    private String payload;   
 
     private Instant createdAt;
     private boolean published = false;
@@ -40,14 +39,6 @@ public class OutboxEvent {
 
     public void setId(UUID id) {
         this.id = id;
-    }
-
-    public String getAggregateType() {
-        return aggregateType;
-    }
-
-    public void setAggregateType(String aggregateType) {
-        this.aggregateType = aggregateType;
     }
 
     public int getAggregateId() {

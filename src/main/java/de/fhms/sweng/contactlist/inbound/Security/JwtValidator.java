@@ -106,7 +106,7 @@ public class JwtValidator {
         List<SimpleGrantedAuthority> authorities = new ArrayList<>();
         if (role != null) {
             LOGGER.debug("Role '{}' extracted from JWT", role);
-            authorities.add(new SimpleGrantedAuthority("ROLE_" + role)); 
+            authorities.add(new SimpleGrantedAuthority(role)); 
         }  else {
         LOGGER.warn("No role found in JWT");
         }

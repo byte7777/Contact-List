@@ -29,7 +29,7 @@ public class DeleteUserController {
         this.userService.deleteUserById(userID);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" ) 
+    @PreAuthorize("hasAuthority('ROLE_USER')")
     @DeleteMapping("/deleteUser/email")
     public void deleteUseByEmail(@RequestHeader String Authentication) {
         String email = jwtValidator.getUserEmail(Authentication.substring(7));;

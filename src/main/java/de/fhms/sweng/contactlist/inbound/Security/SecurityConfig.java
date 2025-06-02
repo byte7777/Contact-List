@@ -16,6 +16,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import jakarta.servlet.http.HttpServletResponse;
+
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
@@ -57,9 +59,12 @@ public class SecurityConfig {
             .requestMatchers("/error").permitAll()
             .requestMatchers("/rest/users/register").permitAll()
             .requestMatchers("/rest/users/login").permitAll()
-            //.anyRequest().hasRole("USER")
-           // .anyRequest().hasRole("ADMIN")
             .anyRequest().authenticated()
+        )
+        .exceptionHandling(ex -> ex
+            .authenticationEntryPoint((request, response, authException) -> {
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Unauthorized");
+            })
         )
         .addFilterBefore(new JwtFilter(jwtValidator), UsernamePasswordAuthenticationFilter.class)
         .headers(headers -> headers.frameOptions(frame -> frame.disable())) // H2-Konsole erlaubt iFrames

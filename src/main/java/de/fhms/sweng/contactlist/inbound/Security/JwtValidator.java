@@ -107,7 +107,9 @@ public class JwtValidator {
         if (role != null) {
             LOGGER.debug("Role '{}' extracted from JWT", role);
             authorities.add(new SimpleGrantedAuthority("ROLE_" + role)); 
-        } 
+        }  else {
+        LOGGER.warn("No role found in JWT");
+        }
         return new UsernamePasswordAuthenticationToken(getUserEmail(jwt), null, authorities);
     }
 

@@ -15,7 +15,7 @@ public class MessageCounterEventDTO {
         return id;
     }
 
-    public void setChatId(int id) {
+    public void setId(int id) {
         this.id = id;
     }
 

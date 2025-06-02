@@ -18,8 +18,11 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.web.context.WebApplicationContext;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.hamcrest.Matchers.containsString;
 
 import java.util.Arrays;
 
@@ -155,6 +158,125 @@ void registerUser_shouldReturnValidJwt() {
     assertEquals("user2@example.com", jwtValidator.getUserEmail(jwt));
     assertEquals("USER", jwtValidator.getUserRole(jwt));
     }
+
+    @Test
+    void changePassword_shouldSucceedForAuthenticatedUser() throws Exception {
+        // 1. User registrieren
+        RegisterDTO registerDTO = new RegisterDTO();
+        registerDTO.setFirstname("Change");
+        registerDTO.setLastname("User");
+        registerDTO.setEmail("changepw@example.com");
+        registerDTO.setPassword("OldPassword123!");
+        registerDTO.setNumber("017612345678");
+        registerDTO.setBirthday("01.01.1990");
+        registerDTO.setAge(30);
+        registerDTO.setNotes("Change test");
+
+        AddressDTO address = new AddressDTO();
+        address.setStreet("Altstraße");
+        address.setCity("Altstadt");
+        address.setZipCode("12345");
+        address.setCountry("DE");
+        registerDTO.setAddressDTO(address);
+
+        mockMvc.perform(post("/rest/users/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(registerDTO)))
+                .andExpect(status().isOk());
+
+        // 2. Login + JWT
+        LoginDTO loginDTO = new LoginDTO();
+        loginDTO.setEmail("changepw@example.com");
+        loginDTO.setPassword("OldPassword123!");
+
+        MvcResult loginResult = mockMvc.perform(post("/rest/users/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(loginDTO)))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        String jwt = loginResult.getResponse().getContentAsString();
+
+        // 3. Passwort ändern
+        mockMvc.perform(put("/rest/users/change-pw/")
+                .header("Authorization", "Bearer " + jwt)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("\"NewPassword456!\""))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("Passwort wurde erfolgreich geändert")));
+    }
+
+    @Test
+    void addPremium_shouldReturnUserWithPremiumTrue() throws Exception {
+        // 1. Registrieren
+        RegisterDTO registerDTO = new RegisterDTO();
+        registerDTO.setFirstname("Premium");
+        registerDTO.setLastname("User");
+        registerDTO.setEmail("premiumuser@example.com");
+        registerDTO.setPassword("UserPassword123!");
+        registerDTO.setNumber("017612345679");
+        registerDTO.setBirthday("01.01.1995");
+        registerDTO.setAge(28);
+        registerDTO.setNotes("Premium test");
+
+        AddressDTO address = new AddressDTO();
+        address.setStreet("Teststraße");
+        address.setCity("Teststadt");
+        address.setZipCode("54321");
+        address.setCountry("DE");
+        registerDTO.setAddressDTO(address);
+
+        mockMvc.perform(post("/rest/users/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(registerDTO)))
+                .andExpect(status().isOk());
+
+        // 2. Login
+        LoginDTO loginDTO = new LoginDTO();
+        loginDTO.setEmail("premiumuser@example.com");
+        loginDTO.setPassword("UserPassword123!");
+
+        MvcResult loginResult = mockMvc.perform(post("/rest/users/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(loginDTO)))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        String jwt = loginResult.getResponse().getContentAsString();
+
+        // 3. Premium aktivieren
+        MvcResult result = mockMvc.perform(put("/rest/users/premium/")
+                .header("Authorization", "Bearer " + jwt))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        String responseBody = result.getResponse().getContentAsString();
+        assertTrue(responseBody.contains("\"premiumUser\":true"));
+    }
+
+    @Test
+    void changePassword_shouldFailWithoutToken() throws Exception {
+        mockMvc.perform(put("/rest/users/change-pw/")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("\"irgendwas123\""))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void changePassword_shouldFailWithInvalidToken() throws Exception {
+        mockMvc.perform(put("/rest/users/change-pw/")
+                .header("Authorization", "Bearer invalid.token.value")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("\"newPassword456\""))
+                .andExpect(status().isForbidden()); // oder isUnauthorized(), je nach SecurityConfig
+    }
+
+    @Test
+    void addPremium_shouldFailWithoutToken() throws Exception {
+        mockMvc.perform(put("/rest/users/premium/"))
+                .andExpect(status().isUnauthorized());
+    }
+    
 
 }
 

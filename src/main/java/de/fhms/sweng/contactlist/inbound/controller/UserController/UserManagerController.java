@@ -89,7 +89,7 @@ class UserManagerController {
      * @param Authorization The JWT token from the request header.
      * @return Updated UserDTO with premium status.
      */
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')")
     @PutMapping("/premium/")
     public UserDTO addPremium(@RequestHeader String Authorization) {
         int id = jwtValidator.getUserId(Authorization.substring(7));
@@ -97,6 +97,12 @@ class UserManagerController {
         UserDTO updatedUser = this.userService.addPremiumToUserById(id);
         LOGGER.debug("Premium status added for user id: {}", id);
         return updatedUser;
+    }
+
+    @PutMapping("/newAdmin/")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public UserDTO newAdmin(@RequestBody int id) {
+        return null; //TODO !!
     }
 
 }

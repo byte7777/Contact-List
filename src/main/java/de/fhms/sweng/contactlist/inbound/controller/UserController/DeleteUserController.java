@@ -26,7 +26,7 @@ public class DeleteUserController {
     
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))") 
     @DeleteMapping("/deleteUser")
-    public void deleteUserById(@RequestHeader Authentication authentication) {
+    public void deleteUserById(Authentication authentication) {
         //int userID = jwtValidator.getUserId(authentication.substring(7));
       //  CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
       //  int userId = userDetails.getId();
@@ -34,11 +34,11 @@ public class DeleteUserController {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         int userId = userDetails.getId();
         userService.deleteUserById(userId);
- }
+    }
 
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
     @DeleteMapping("/deleteUser/email")
-    public void deleteUseByEmail(@RequestHeader Authentication authentication) {
+    public void deleteUseByEmail(Authentication authentication) {
        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
        String email = userDetails.getUsername(); 
         this.userService.deleteUserByEmail(email);

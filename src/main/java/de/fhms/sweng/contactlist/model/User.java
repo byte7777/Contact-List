@@ -118,8 +118,11 @@ public class User {
         return birthday;
     }
     public User setBirthday(String birthday) {
+
         if (birthday == null) {
-            throw new IllegalArgumentException("Illegal birthday: " + birthday); } // its allowed to have a null birthday}
+        return this;
+    } // its allowed to have a null birthday
+
         if (!isValidBirthday(birthday)) {
            throw new IllegalArgumentException("Illegal birthday: " + birthday);}
 
@@ -145,7 +148,7 @@ public class User {
     public String getEmail() {
         return email;
     }
-    
+
     public User setEmail(String email) {
     if (email == null) return this; // its allowed to have a null number
        if (!isValidEmail(email)) {

@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import de.fhms.sweng.contactlist.inbound.Security.CustomUserDetails;
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
@@ -73,10 +75,11 @@ class UserManagerController {
      * @param pw The new password.
      * @return Success message.
      */
-    @PreAuthorize("isAuthenticated()")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
     @PutMapping("/change-pw/")
-    public String changePW(@RequestHeader String Authorization, @RequestBody String pw) {
-        int id = jwtValidator.getUserId(Authorization.substring(7));
+    public String changePW(Authentication authorization, @RequestBody String pw) {
+       CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
+        int id = userDetails.getId();
         LOGGER.debug("Received changePW request for user id: {}", id);
         userService.changePw(pw, id);
         LOGGER.debug("Password changed successfully for user id: {}", id);
@@ -89,10 +92,11 @@ class UserManagerController {
      * @param Authorization The JWT token from the request header.
      * @return Updated UserDTO with premium status.
      */
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
     @PutMapping("/premium/")
-    public UserDTO addPremium(@RequestHeader String Authorization) {
-        int id = jwtValidator.getUserId(Authorization.substring(7));
+    public UserDTO addPremium(Authentication authorization) {
+        CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
+        int id = userDetails.getId();
         LOGGER.debug("Received addPremium request for user id: {}", id);
         UserDTO updatedUser = this.userService.addPremiumToUserById(id);
         LOGGER.debug("Premium status added for user id: {}", id);

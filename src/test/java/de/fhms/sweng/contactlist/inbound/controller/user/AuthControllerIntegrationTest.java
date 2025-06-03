@@ -11,6 +11,7 @@ import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
@@ -246,7 +247,7 @@ void registerUser_shouldReturnValidJwt() {
 
         // 3. Premium aktivieren
         MvcResult result = mockMvc.perform(put("/rest/users/premium/")
-                .header("Authorization", "Bearer " + jwt))
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwt))
                 .andExpect(status().isOk())
                 .andReturn();
 
@@ -268,7 +269,7 @@ void registerUser_shouldReturnValidJwt() {
                 .header("Authorization", "Bearer invalid.token.value")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("\"newPassword456\""))
-                .andExpect(status().isForbidden()); // oder isUnauthorized(), je nach SecurityConfig
+                .andExpect(status().isUnauthorized()); // oder isUnauthorized(), je nach SecurityConfig
     }
 
     @Test

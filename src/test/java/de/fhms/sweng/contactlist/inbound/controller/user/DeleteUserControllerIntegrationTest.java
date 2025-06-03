@@ -48,13 +48,16 @@ public class DeleteUserControllerIntegrationTest {
 
     @BeforeEach
     void createAndLoginUser() throws Exception {
+        //Schritt 0: alles sauber machen
+        userRepository.deleteAll();
+        
         // Schritt 1: Benutzer anlegen
         RegisterDTO user = new RegisterDTO();
         user.setFirstname("John");
         user.setLastname("Doe");
         user.setEmail("testuser@example.com");
         user.setPassword("passwort123");
-        user.setNumber("017612345678");
+        user.setNumber("491701234567");
         user.setBirthday("01.01.1990");
         user.setAge(30);
         user.setNotes("delete test");

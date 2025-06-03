@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
 
+import de.fhms.sweng.contactlist.inbound.Security.CustomUserDetails;
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserDeleteService;
 
@@ -22,17 +24,23 @@ public class DeleteUserController {
     @Autowired
     private JwtValidator jwtValidator;
     
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" ) 
-    @DeleteMapping("/deleteUser/id/")
-    public void deleteUserById(@RequestHeader String Authentication) {
-        int userID = jwtValidator.getUserId(Authentication.substring(7));
-        this.userService.deleteUserById(userID);
-    }
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))") 
+    @DeleteMapping("/deleteUser")
+    public void deleteUserById(@RequestHeader Authentication authentication) {
+        //int userID = jwtValidator.getUserId(authentication.substring(7));
+      //  CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+      //  int userId = userDetails.getId();
+      //  this.userService.deleteUserById(userId);
+        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+        int userId = userDetails.getId();
+        userService.deleteUserById(userId);
+ }
 
-    @PreAuthorize("hasAuthority('ROLE_USER')")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
     @DeleteMapping("/deleteUser/email")
-    public void deleteUseByEmail(@RequestHeader String Authentication) {
-        String email = jwtValidator.getUserEmail(Authentication.substring(7));;
+    public void deleteUseByEmail(@RequestHeader Authentication authentication) {
+       CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
+       String email = userDetails.getUsername(); 
         this.userService.deleteUserByEmail(email);
     } 
 }

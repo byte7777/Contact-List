@@ -1,106 +1,160 @@
 package de.fhms.sweng.contactlist.inbound.controller.user;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mockito;
+import static org.mockito.Mockito.when;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
-import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
+import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserUpdateService;
+import de.fhms.sweng.contactlist.outbound.UserRepository;
 
-import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 public class UpdateUserControllerIntegrationTest {
 
-    @Autowired
-    private MockMvc mockMvc;
+@Autowired
+private MockMvc mockMvc;
 
-    @Autowired
-    private JwtValidator jwtValidator;
+@Autowired
+private JwtValidator jwtValidator;
 
-    @Autowired
-    private UserUpdateService userService;
+@Autowired
+private UserUpdateService userService;
 
-    private final String token = "Bearer valid.jwt.token";
-    private final int userId = 42;
+@Autowired
+private ObjectMapper objectMapper;
 
-    private UserDTO mockUserDto() {
-        UserDTO user = new UserDTO();
-        user.setId(userId);
-        return user;
+@Autowired
+private UserRepository userRepository;
+
+private String token;
+
+    @BeforeEach
+    void createAndLoginUser() throws Exception {
+        //Schritt 0: alles löschen
+        userRepository.deleteAll();
+
+        // Schritt 1: Benutzer anlegen
+        RegisterDTO user = new RegisterDTO();
+        user.setFirstname("John");
+        user.setLastname("Doe");
+        user.setEmail("testuser@example.com");
+        user.setPassword("passwort123");
+        user.setNumber("017612345678");
+        user.setBirthday("01.01.1990");
+        user.setAge(30);
+        user.setNotes("delete test");
+
+        mockMvc.perform(post("/rest/users/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(user)))
+                .andDo(print())
+                .andExpect(status().isOk())
+                .andReturn();
+
+        // Schritt 2: Login + JWT
+        LoginDTO loginDTO = new LoginDTO();
+        loginDTO.setEmail("testuser@example.com");
+        loginDTO.setPassword("passwort123");
+
+        MvcResult loginResult = mockMvc.perform(post("/rest/users/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(loginDTO)))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        token =  "Bearer " + loginResult.getResponse().getContentAsString();
     }
 
     @Test
     public void updateFirstName_Success() throws Exception {
         String newName = "Max";
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateFirstNameById(userId, newName)).thenReturn(mockUserDto());
 
-        mockMvc.perform(put("/rest/user/update/firstname/" + newName)
+        mockMvc.perform(put("/rest/users/update/firstname/" + newName)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isOk());
     }
 
     @Test
     public void updateFirstName_InvalidToken() throws Exception {
-        when(jwtValidator.getUserId("invalid.token")).thenThrow(new RuntimeException("Invalid"));
 
-        mockMvc.perform(put("/rest/user/update/firstname/Max")
+        mockMvc.perform(put("/rest/users/update/firstname/Max")
                 .header(HttpHeaders.AUTHORIZATION, "Bearer invalid.token"))
-                .andExpect(status().is5xxServerError());
+                .andExpect(status().isUnauthorized()); 
     }
 
     @Test
     public void updateLastName_Success() throws Exception {
         String lastName = "Mustermann";
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateLastNameById(userId, lastName)).thenReturn(mockUserDto());
 
-        mockMvc.perform(put("/rest/user/update/lastname/" + lastName)
+        mockMvc.perform(put("/rest/users/update/lastname/" + lastName)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isOk());
     }
 
     @Test
     public void updateLastName_MissingToken() throws Exception {
-        mockMvc.perform(put("/rest/user/update/lastname/Mustermann"))
+        mockMvc.perform(put("/rest/users/update/lastname/Mustermann"))
                 .andExpect(status().is4xxClientError());
     }
 
     @Test
     public void updateAge_Success() throws Exception {
         int age = 30;
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateAgeById(userId, age)).thenReturn(mockUserDto());
 
-        mockMvc.perform(put("/rest/user/update/age/" + age)
+        mockMvc.perform(put("/rest/users/update/age/" + age)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isOk());
     }
 
     @Test
+    public void updateAge_InvalidAge() throws Exception {
+        int age = 130;
+
+        mockMvc.perform(put("/rest/users/update/age/" + age)
+                .header(HttpHeaders.AUTHORIZATION, token))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
     public void updateAge_InvalidFormat() throws Exception {
-        mockMvc.perform(put("/rest/user/update/age/notanumber")
+        mockMvc.perform(put("/rest/users/update/age/abc")
+                .header(HttpHeaders.AUTHORIZATION, token))
+                .andExpect(status().isBadRequest());
+    }
+
+     @Test
+    public void updateAge_InvalidNumber() throws Exception {
+        mockMvc.perform(put("/rest/users/update/age/-1")
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isBadRequest());
     }
 
     @Test
     public void updateBirthday_Success() throws Exception {
-        String birthday = "2000-01-01";
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateBirthdayById(userId, birthday)).thenReturn(mockUserDto());
+    String birthday = URLEncoder.encode("01.01.2000", StandardCharsets.UTF_8);
+     //  String birthday = "01.01.2000";
 
-        mockMvc.perform(put("/rest/user/update/birthday/" + birthday)
+        mockMvc.perform(put("/rest/users/update/birthday/" + birthday)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isOk());
     }
@@ -108,38 +162,41 @@ public class UpdateUserControllerIntegrationTest {
     @Test
     public void updateBirthday_InvalidDate() throws Exception {
         String invalidDate = "not-a-date";
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateBirthdayById(userId, invalidDate)).thenThrow(new IllegalArgumentException("Invalid date"));
 
-        mockMvc.perform(put("/rest/user/update/birthday/" + invalidDate)
+        mockMvc.perform(put("/rest/users/update/birthday/" + invalidDate)
                 .header(HttpHeaders.AUTHORIZATION, token))
-                .andExpect(status().is5xxServerError());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
     public void updateNumber_Success() throws Exception {
-        String number = "1234567890";
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateNumberById(userId, number)).thenReturn(mockUserDto());
+        String number = "+491701234567";
 
-        mockMvc.perform(put("/rest/user/update/number/" + number)
+        mockMvc.perform(put("/rest/users/update/number/" + number)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isOk());
     }
 
+      @Test
+    public void updateNumber_InvalidNumber() throws Exception {
+        String number = "1";
+
+        mockMvc.perform(put("/rest/users/update/number/" + number)
+                .header(HttpHeaders.AUTHORIZATION, token))
+                .andExpect(status().isBadRequest());
+    }
+
     @Test
     public void updateNumber_Unauthorized() throws Exception {
-        mockMvc.perform(put("/rest/user/update/number/1234567890"))
+        mockMvc.perform(put("/rest/users/update/number/1234567890"))
                 .andExpect(status().is4xxClientError());
     }
 
     @Test
     public void updateEmail_Success() throws Exception {
         String email = "test@example.com";
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateEmailById(userId, email)).thenReturn(mockUserDto());
 
-        mockMvc.perform(put("/rest/user/update/email/" + userId + "/" + email)
+        mockMvc.perform(put("/rest/users/update/email/" + email)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isOk());
     }
@@ -147,21 +204,17 @@ public class UpdateUserControllerIntegrationTest {
     @Test
     public void updateEmail_BadEmail() throws Exception {
         String badEmail = "notanemail";
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateEmailById(userId, badEmail)).thenThrow(new IllegalArgumentException("Invalid email"));
 
-        mockMvc.perform(put("/rest/user/update/email/" + userId + "/" + badEmail)
+        mockMvc.perform(put("/rest/users/update/email/" + badEmail)
                 .header(HttpHeaders.AUTHORIZATION, token))
-                .andExpect(status().is5xxServerError());
+                .andExpect(status().isBadRequest());
     }
 
     @Test
     public void updateNotes_Success() throws Exception {
         String notes = "Some notes";
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateNotesById(userId, notes)).thenReturn(mockUserDto());
 
-        mockMvc.perform(put("/rest/user/update/notes/" + userId + "/" + notes)
+        mockMvc.perform(put("/rest/users/update/notes/" + notes)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isOk());
     }
@@ -169,11 +222,10 @@ public class UpdateUserControllerIntegrationTest {
     @Test
     public void updateNotes_Empty() throws Exception {
         String emptyNote = "";
-        when(jwtValidator.getUserId("valid.jwt.token")).thenReturn(userId);
-        when(userService.updateNotesById(userId, emptyNote)).thenThrow(new IllegalArgumentException("Note is empty"));
 
-        mockMvc.perform(put("/rest/user/update/notes/" + userId + "/" + emptyNote)
+        mockMvc.perform(put("/rest/users/update/notes/" + emptyNote)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().is5xxServerError());
     }
+
 }

@@ -36,7 +36,7 @@ public class JwtFilter extends OncePerRequestFilter {
         } catch (Exception e) {
             // Return forbidden
             SecurityContextHolder.clearContext();
-            httpServletResponse.sendError(HttpServletResponse.SC_FORBIDDEN);
+            httpServletResponse.sendError(HttpServletResponse.SC_UNAUTHORIZED);
             return;
         }
     

@@ -1,38 +1,29 @@
 package de.fhms.sweng.contactlist.inbound.controller.user;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
-import org.mockito.Mockito;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.web.bind.annotation.DeleteMapping;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
-import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserDeleteService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-
-import static org.mockito.Mockito.*;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
-import org.apache.tomcat.util.http.parser.Authorization;
-
-import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
-
-import org.junit.jupiter.api.Test;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -53,10 +44,10 @@ public class DeleteUserControllerIntegrationTest {
     @Autowired
     private ObjectMapper objectMapper;
 
+    private String jwt;
 
-    @Test
-    public void testDeleteUserById_success() throws Exception {
-       
+    @BeforeEach
+    void createAndLoginUser() throws Exception {
         // Schritt 1: Benutzer anlegen
         RegisterDTO user = new RegisterDTO();
         user.setFirstname("John");
@@ -74,8 +65,8 @@ public class DeleteUserControllerIntegrationTest {
                 .andDo(print())
                 .andExpect(status().isOk())
                 .andReturn();
-    
-     // Schritt 2: Login + JWT
+
+        // Schritt 2: Login + JWT
         LoginDTO loginDTO = new LoginDTO();
         loginDTO.setEmail("testuser@example.com");
         loginDTO.setPassword("passwort123");
@@ -86,22 +77,29 @@ public class DeleteUserControllerIntegrationTest {
                 .andExpect(status().isOk())
                 .andReturn();
 
-        String jwt = loginResult.getResponse().getContentAsString();
-       
-        // Schritt 3: REST-Aufruf
-        mockMvc.perform(delete("/rest/user/deleteUser/id/")
+        jwt = loginResult.getResponse().getContentAsString();
+    }
+
+    @Test
+    public void testDeleteUserById_success() throws Exception {
+        //Schritt 0: id speichern
+        int id = jwtValidator.getUserId(jwt);
+
+        // Schritt 1: Delete User 
+        mockMvc.perform(delete("/rest/user/deleteUser")
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwt))
                 .andExpect(status().isOk());
 
-        // Schritt 4: Validieren
-        int id = jwtValidator.getUserId(jwt.substring(7));
+        // Schritt 2: Validieren
         Assertions.assertFalse(userRepository.findById(id).isPresent());
     }
 
     @Test
     public void testDeleteUserById_invalidToken_shouldFail() throws Exception {
-        mockMvc.perform(delete("/rest/user/deleteUser/id/")
+        mockMvc.perform(delete("/rest/user/deleteUser/email")
                 .header(HttpHeaders.AUTHORIZATION, "Bearer ungültigerToken"))
-                .andExpect(status().is5xxServerError()); // oder 401, je nach Konfiguration
+                .andExpect(status().isUnauthorized()); 
     }
+
+
 }

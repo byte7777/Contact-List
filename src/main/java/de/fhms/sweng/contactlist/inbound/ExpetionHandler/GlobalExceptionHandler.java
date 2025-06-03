@@ -15,6 +15,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 
@@ -32,6 +33,41 @@ import jakarta.persistence.QueryTimeoutException;
 /**
  * GlobalExceptionHandler is a centralized exception handler for the application.
  * It handles specific exceptions and provides appropriate HTTP responses with error details.
+ */
+/**
+ * GlobalExceptionHandler is a centralized exception handling component for the application.
+ * <p>
+ * This class uses Spring's {@link org.springframework.web.bind.annotation.ControllerAdvice}
+ * to intercept and handle exceptions thrown by controller methods across the application.
+ * It provides specific handlers for various custom and standard exceptions, mapping them
+ * to appropriate HTTP status codes and response bodies.
+ * </p>
+ *
+ * <p>
+ * The handled exceptions include:
+ * <ul>
+ *   <li>IO and cryptographic exceptions related to JWT signing keys</li>
+ *   <li>Resource not found and conflict exceptions (e.g., NotFoundException, AlreadyInFriendListException)</li>
+ *   <li>Reflection-related exceptions for dynamic attribute updates</li>
+ *   <li>Database and repository layer exceptions</li>
+ *   <li>Authentication and external API errors</li>
+ *   <li>Input validation and type mismatch errors</li>
+ *   <li>Generic runtime and unhandled exceptions</li>
+ * </ul>
+ * </p>
+ *
+ * <p>
+ * Each handler method logs the exception (where appropriate) and returns a
+ * {@link org.springframework.http.ResponseEntity} containing an error response object or message,
+ * along with the corresponding HTTP status code.
+ * </p>
+ *
+ * <p>
+ * This approach ensures consistent error handling and response formatting throughout the application.
+ * </p>
+ *
+ * @see org.springframework.web.bind.annotation.ControllerAdvice
+ * @see org.springframework.web.bind.annotation.ExceptionHandler
  */
 @ControllerAdvice
 public class GlobalExceptionHandler {
@@ -229,6 +265,17 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
             ex.toString()
         );
         return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
+    @ExceptionHandler(NumberFormatException.class)
+    public ResponseEntity<String> handleNumberFormatException(NumberFormatException ex) {
+        return ResponseEntity.badRequest().body("Invalid format for path variable: " + ex.getMessage());
+    }
+    
+    // Optional: allgemeiner Fehler-Handler
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<String> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        return ResponseEntity.badRequest().body("Invalid input: " + ex.getMessage());
     }
 
     /**

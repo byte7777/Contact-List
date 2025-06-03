@@ -1,5 +1,8 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -200,6 +203,7 @@ public class UserUpdateService {
      */
     public UserDTO updateAgeById (int id, int newAge) throws NotUpdatedExpetion {
         LOGGER.trace("Attempting to update age for user ID {} to {}", id, newAge);
+        if (!isValidAge(newAge)) throw  new IllegalArgumentException("Age is not vaild"); 
 
         User user = userRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
@@ -232,11 +236,12 @@ public class UserUpdateService {
      */
     public UserDTO updateBirthdayById (int id, String newBirthday) throws NotUpdatedExpetion {
         LOGGER.trace("Attempting to update birthday for user ID {} to {}", id, newBirthday);
+        if (!isValidBirthday(newBirthday)) throw  new IllegalArgumentException("Birthday is not vaild"); 
 
     User user = userRepository.findById(id)
         .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
 
-    if (user.getBirthday().equals(newBirthday)) throw new NotUpdatedExpetion("New birthday is not allowed to be the same as the old birthday");
+    if (newBirthday.equals(user.getBirthday())) throw new NotUpdatedExpetion("New birthday is not allowed to be the same as the old birthday");
 
         user.setBirthday(newBirthday);
         userRepository.save(user);
@@ -263,12 +268,12 @@ public class UserUpdateService {
      */
     public UserDTO updateNumberById (int id, String NewNumber) throws NotUpdatedExpetion {
         LOGGER.trace("Attempting to update number for user ID {} to {}", id, NewNumber);
+        if (!isValidNumber(NewNumber)) throw  new IllegalArgumentException("Number is not vaild"); 
 
         User user = userRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
     
-        if (user.getNumber().equals(NewNumber))
-            throw new NotUpdatedExpetion("New number is not allowed to be the same as the old number");
+        if (NewNumber.equals(user.getNumber())) throw new NotUpdatedExpetion("New number is not allowed to be the same as the old number");
     
         user.setNumber(NewNumber);
         userRepository.save(user);
@@ -287,11 +292,12 @@ public class UserUpdateService {
      */
     public UserDTO updateEmailById (int id, String newEmail) throws NotUpdatedExpetion {
         LOGGER.trace("Attempting to update email for user ID {} to {}", id, newEmail);
+        if (!isValidEmail(newEmail)) throw  new IllegalArgumentException("Email is not vaild"); 
 
         User user = userRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
     
-        if (user.getEmail().equals(newEmail))
+        if (newEmail.equals(user.getEmail()))
             throw new NotUpdatedExpetion("New email is not allowed to be the same as the old email");
     
         user.setEmail(newEmail);
@@ -315,7 +321,7 @@ public class UserUpdateService {
         User user = userRepository.findById(id)
         .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
 
-        if (user.getNotes().equals(newNotes)) throw new NotUpdatedExpetion("New notes are not allowed to be the same as the old notes");
+        if (newNotes.equals(user.getNotes())) throw new NotUpdatedExpetion("New notes are not allowed to be the same as the old notes");
 
         user.setNotes(newNotes);
         userRepository.save(user);
@@ -337,6 +343,30 @@ public class UserUpdateService {
     .setEmail(userEnitiy.getEmail())
     .setNotes(userEnitiy.getNotes()); 
 }
-
  
+ private boolean isValidEmail(String email) {
+        // Regex erlaubt Umlaute im lokalen Teil
+        String emailRegex = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
+        return email.matches(emailRegex);
+    }
+
+    private boolean isValidNumber(String number) {
+    String phoneRegex = "^(\\+)?[0-9]{8,15}$";
+    return number != null && number.matches(phoneRegex);
+    }
+
+    private boolean isValidBirthday(String birthday) {
+    String birthdayRegex = "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
+    if (!birthday.matches(birthdayRegex)) return false;
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    try {
+        LocalDate.parse(birthday, formatter);
+        return true;
+    } catch (DateTimeParseException ex) {
+        return false; }
+    }
+
+    private boolean isValidAge(int age) {
+       return age >= 0 && age < 120;
+    }
 }

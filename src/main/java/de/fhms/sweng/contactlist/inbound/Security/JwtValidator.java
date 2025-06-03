@@ -13,11 +13,13 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
 import io.jsonwebtoken.Claims;
@@ -39,6 +41,9 @@ public class JwtValidator {
     private PublicKey publicKey;
 
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());
+
+    @Autowired
+    private UserDetailsServiceImpl userDetailsService;
 
    /**
      * Retrieves JWT from HTTP-Header 'Authorization'.
@@ -100,18 +105,23 @@ public class JwtValidator {
      * @param jwt
      * @return
      */
-    public Authentication getAuthentication(String jwt) {
-        LOGGER.trace("Getting Authentication object from JWT");
-        String role = getUserRole(jwt);
-        List<SimpleGrantedAuthority> authorities = new ArrayList<>();
-        if (role != null) {
-            LOGGER.debug("Role '{}' extracted from JWT", role);
-            authorities.add(new SimpleGrantedAuthority(role)); 
-        }  else {
-        LOGGER.warn("No role found in JWT");
-        }
-        return new UsernamePasswordAuthenticationToken(getUserEmail(jwt), null, authorities);
+   public Authentication getAuthentication(String jwt) {
+    LOGGER.trace("Getting Authentication object from JWT");
+    String role = getUserRole(jwt);
+    if (role != null) {
+        LOGGER.debug("Role '{}' extracted from JWT", role);
+        UserDetails userDetails = userDetailsService.loadUserByUsername(getUserEmail(jwt));
+        // Hole Authorities aus UserDetails (nicht: leere Liste!)
+        return new UsernamePasswordAuthenticationToken(
+            userDetails,
+            null,
+            userDetails.getAuthorities()
+        );
     }
+    LOGGER.error("Role is null in this jwt: {} ", jwt);
+    throw new SecurityException("Error in creating JWT");
+}
+
 
 
     /**

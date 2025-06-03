@@ -1,6 +1,8 @@
 package de.fhms.sweng.contactlist.model;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -103,6 +105,12 @@ public class User {
         return age;
     }
     public User setAge(int age) {
+        if (age < 0) {
+        throw new IllegalArgumentException("Illegal age: " + age);
+        }
+        if (!isValidAge(age)) {
+        throw new IllegalArgumentException("Illegal age: " + age);
+        }
         this.age = age;
         return this;
     }
@@ -110,10 +118,11 @@ public class User {
         return birthday;
     }
     public User setBirthday(String birthday) {
-        if (birthday == null) return this; // its allowed to have a null birthday
+        if (birthday == null) {
+            throw new IllegalArgumentException("Illegal birthday: " + birthday); } // its allowed to have a null birthday}
         if (!isValidBirthday(birthday)) {
-            throw new IllegalArgumentException("Illegal birthday: " + birthday);
-        }
+           throw new IllegalArgumentException("Illegal birthday: " + birthday);}
+
         this.birthday = birthday;
         return this;
     }
@@ -122,20 +131,25 @@ public class User {
     }
     
     public User setNumber(String number) {
-    if (number == null) return this; // its allowed to have a null number
-         if (!isValidNumber(number)) {
+   if (number == null)  {
+    this.number = number;
+    return this; 
+    } // its allowed to have a null number
+
+    if (!isValidNumber(number)) {
             throw new IllegalArgumentException("Illegal Handynummer: " + number); }
         this.number = number;
         return this;
     }
+
     public String getEmail() {
         return email;
     }
+    
     public User setEmail(String email) {
     if (email == null) return this; // its allowed to have a null number
-        if (!isValidEmail(email)) {
-            throw new IllegalArgumentException("Illegal E-Mail: " + email);
-        }
+       if (!isValidEmail(email)) {
+            throw new IllegalArgumentException("Illegal E-Mail: " + email); }
         this.email = email;
         return this;
         }
@@ -243,19 +257,26 @@ public class User {
     }
 
     private boolean isValidNumber(String number) {
-        String phoneRegex = "^(\\+49|0)[1-9][0-9]{8,14}$";
-        return number.matches(phoneRegex);
+    String phoneRegex = "^(\\+)?[0-9]{8,15}$";
+    return number != null && number.matches(phoneRegex);
     }
+
     
     private boolean isValidBirthday(String birthday) {
-        String birthdayRegex = "^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
-        return birthday.matches(birthdayRegex);
+    String birthdayRegex = "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
+    if (!birthday.matches(birthdayRegex)) return false;
+    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+    try {
+        LocalDate.parse(birthday, formatter);
+        return true;
+    } catch (DateTimeParseException ex) {
+        return false; }
     }
 
-   
 
-
-   
-    
+    private boolean isValidAge(int age) {
+       return age >= 0 && age < 120;
+    }
 
 }
+

@@ -1,6 +1,8 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -71,6 +73,8 @@ public class UserManageService {
             LOGGER.error("The given UserDTO is null");
             throw new IllegalArgumentException("User was null");
         }
+
+        //TODO Validierung !
 
         if (isEmailExisting(registerDTO.getEmail())) {
             LOGGER.warn("User with email {} already exists", registerDTO.getEmail());
@@ -244,4 +248,5 @@ public class UserManageService {
     .setPremiumUser(userEnitiy.isPremiumUser())  
     .setPremiumUntil(userEnitiy.getPremiumUntil()); 
 }
+
 }

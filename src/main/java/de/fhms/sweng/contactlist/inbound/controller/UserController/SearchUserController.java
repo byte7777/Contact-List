@@ -6,12 +6,14 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import de.fhms.sweng.contactlist.inbound.Security.CustomUserDetails;
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
@@ -31,27 +33,45 @@ public class SearchUserController {
 
     //single User 
     
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" ) //or hasAuthority('ADMIN')")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))") //or hasAuthority('ADMIN')")
     @GetMapping("/getOne/")
-    public UserDTO findUserById(@RequestHeader String Authorization) { //@RequestHeader String Authorization
-        int id = jwtValidator.getUserId(Authorization.substring(7));
+    public UserDTO findUserById(Authentication authorization) { //@RequestHeader String Authorization
+       CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
+        int id = userDetails.getId();
         return userGetService.getOneUserById(id);
     }
 
-    @PreAuthorize("isAuthenticated()  or hasAuthority('ADMIN')" ) 
-    @GetMapping("/get/{email}")
-    public UserDTO findUsersByEmail(@RequestHeader String Authorization) {
-        String email = jwtValidator.getUserEmail(Authorization.substring(7));
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @GetMapping("/get/")
+    public UserDTO findUsersByEmail(Authentication authorization) {
+        CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
+        String email = userDetails.getEmail();
         return userGetService.getOneUserByEmail(email);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')" ) 
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
     @GetMapping("/adress")
-    public AddressDTO getUserAdressById(@PathVariable int id) {
+    public AddressDTO getUserAdressById(Authentication authorization) {
+        CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
+        int id = userDetails.getId();
         return addressService.getAddressById(id);
     }
 
-    //attribute search
+    //admin site //admin site //admin site //admin site //admin site //admin site //admin site 
+
+     @GetMapping("/admin/getOne/")
+    public UserDTO findUserByIdAdmin(@PathVariable int id) { //@RequestHeader String Authorization
+        return userGetService.getOneUserById(id);
+    }
+
+    @PreAuthorize("hasAuthority('ADMIN'))")
+    @GetMapping("/adress/admin/")
+    public AddressDTO getUserAdressByIdAdmin(@PathVariable int id) {
+        return addressService.getAddressById(id);
+    }
+    
+    //More User //More User ////More User ////More User ////More User ////More User ////More User ////More User ////More User ////More User //
+
     @PreAuthorize("hasAuthority('ADMIN')" ) 
     @GetMapping("/all/{firstname}")
     public List<UserDTO> getAllUsersWithFirstName(@PathVariable String fristname) {

@@ -22,6 +22,10 @@ public class CustomUserDetails implements UserDetails {
         return id;
     }
 
+    public String getEmail(){
+        return email;
+    }
+
     @Override public String getUsername() { return email; }
     @Override public String getPassword() { return passwordHash; }
     @Override public Collection<? extends GrantedAuthority> getAuthorities() { return authorities; }

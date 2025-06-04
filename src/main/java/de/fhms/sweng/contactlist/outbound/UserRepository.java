@@ -10,7 +10,6 @@ import de.fhms.sweng.contactlist.model.User;
 @Repository
 public interface UserRepository extends JpaRepository<User, Integer>, CustomUserRepository {
     
-    
     boolean existsById(Long id);
     void deleteById(Long id);
     void deleteByEmail(String email);

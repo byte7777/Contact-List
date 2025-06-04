@@ -184,6 +184,16 @@ public class UserManageService {
         return createUserDTO(user);
     }
 
+    public UserDTO newAdmin(int id) {
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the db")); 
+
+        user.setRole(Role.ADMIN);
+        userRepository.save(user);
+
+        return createUserDTO(user);
+    }
+
     /**
      * Checks if an email already exists in the database.
      *

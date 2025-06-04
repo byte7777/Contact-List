@@ -103,10 +103,14 @@ class UserManagerController {
         return updatedUser;
     }
 
-    @PutMapping("/newAdmin/")
-    @PreAuthorize("hasAuthority('ADMIN')")
-    public UserDTO newAdmin(@RequestBody int id) {
-        return null; //TODO !!
+    //TODO GROSSE SICHERHEITSLÜCKE !!!
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PutMapping("/newAdmin")
+    public String newAdmin(Authentication authorization) {
+        CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
+        int id = userDetails.getId();
+       UserDTO userdto = this.userService.newAdmin(id);
+        return jwtProvider.createJwt(id, userdto.getEmail(), userdto.getRole());
     }
 
 }

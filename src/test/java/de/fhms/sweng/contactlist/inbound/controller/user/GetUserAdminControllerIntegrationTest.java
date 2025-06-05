@@ -47,7 +47,7 @@ class GetUserAdminControllerIntegrationTest {
 
     private String jwt;
 
-    private Integer userId;
+    private int userId;
 
 @BeforeEach
 void createAndLoginUser() throws Exception {
@@ -99,6 +99,9 @@ void createAndLoginUser() throws Exception {
         .andReturn();
 
     this.jwt = adminResult.getResponse().getContentAsString(); // JWT für weitere Tests speichern
+
+    User registeredUser = userRepository.findByEmail("testuser@example.com");
+    this.userId = registeredUser.getId();
 }
 
     //get single User 
@@ -109,7 +112,7 @@ void createAndLoginUser() throws Exception {
 
         @Test
     void testFindUserByIdAdmin() throws Exception {
-        mockMvc.perform(get("/rest/user/search/admin/getOne/1")
+        mockMvc.perform(get("/rest/user/search/admin/getOne/" + this.userId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.id", notNullValue()));
@@ -117,7 +120,7 @@ void createAndLoginUser() throws Exception {
 
     @Test
     void getUserAdressByIdAdmin_shouldReturnAddress() throws Exception {
-        mockMvc.perform(get("/rest/user/search/admin/address/get/1")
+        mockMvc.perform(get("/rest/user/search/admin/address/get/" + this.userId)
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.street").value("Musterstraße 1"));
@@ -144,8 +147,9 @@ void createAndLoginUser() throws Exception {
 
     @Test
     void getAllUsersWithAge_shouldReturnUsers() throws Exception {
+        System.out.println(userRepository.findAll());
         mockMvc.perform(get("/rest/user/search/admin/all/age/30")
-                .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwt))
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$[0].age").value(30));
     }

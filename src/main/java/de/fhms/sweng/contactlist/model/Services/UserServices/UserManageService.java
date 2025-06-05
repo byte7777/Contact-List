@@ -234,6 +234,10 @@ public class UserManageService {
             .setLastname(registerDTO.getLastname())
             .setEmail(registerDTO.getEmail())
             .setAddress(address)
+            .setAge(registerDTO.getAge())
+            .setBirthday(registerDTO.getBirthday())
+            .setNumber(registerDTO.getNumber())
+            .setNotes(registerDTO.getNotes())
             .setFriendList(new FriendList())
            .setPassword(passwordEncoder.encode(registerDTO.getPassword()))
            .setRole(Role.USER); //standard is user 

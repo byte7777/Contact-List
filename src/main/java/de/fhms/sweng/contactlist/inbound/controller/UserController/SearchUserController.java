@@ -87,7 +87,7 @@ public class SearchUserController {
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("admin/all/age/{age}")
-    public List<UserDTO> getAllUsersWithAge(@PathVariable Integer age) {
+    public List<UserDTO> getAllUsersWithAge(@PathVariable int age) {
         return this.userGetService.getAllUsersWithAge(age);
     }
 

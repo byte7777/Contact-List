@@ -119,11 +119,20 @@ private String token;
 
     @Test
     public void updateAge_Success() throws Exception {
-        int age = 30;
+        int age = 20;
 
         mockMvc.perform(put("/rest/users/update/age/" + age)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isOk());
+    }
+
+     @Test
+    public void updateAge_InvalidAgeSameAge() throws Exception {
+        int age = 30;
+
+        mockMvc.perform(put("/rest/users/update/age/" + age)
+                .header(HttpHeaders.AUTHORIZATION, token))
+                .andExpect(status().is5xxServerError());
     }
 
     @Test

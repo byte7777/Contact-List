@@ -15,7 +15,7 @@ public interface UserRepository extends JpaRepository<User, Integer>, CustomUser
     void deleteByEmail(String email);
     List<User> findAllByFirstname(String name);
     List<User> findAllByLastname(String name);
-    List<User> findAllByAge(Integer age);
+    List<User> findAllByAge(int age);
     List<User> findAllByBirthday(String brithday);
     List<User> findAllByNumber(String number);
     List<User> findAllByEmail(String email);

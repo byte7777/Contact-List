@@ -287,7 +287,7 @@ public class UserGetService {
     }
 
     private boolean isValidNumber(String number) {
-        String phoneRegex = "^(\\+49|0)[1-9][0-9]{8,14}$";
+        String phoneRegex = "^(\\+)?[0-9]{8,15}$";
         return number != null && number.matches(phoneRegex);
     }
     

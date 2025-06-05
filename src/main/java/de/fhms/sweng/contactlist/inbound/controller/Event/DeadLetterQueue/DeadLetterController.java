@@ -34,6 +34,7 @@ public class DeadLetterController {
      *
      * @return List of unresolved DeadLetterEventDTOs.
      */
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/get")
     public List<DeadLetterEventDTO> listDeadEvents() {
         return deadLetterService.getUnresolvedEvents();
@@ -45,6 +46,7 @@ public class DeadLetterController {
      * @param id The UUID of the dead letter event to resend.
      * @return Success message.
      */
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("/{id}/resend")
     public String resend(@PathVariable UUID id) {
         deadLetterService.resendEvent(id);
@@ -57,6 +59,7 @@ public class DeadLetterController {
      * @param id The UUID of the dead letter event to delete.
      * @return Success message.
      */
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @DeleteMapping("/delete/{id}")
     public String delete(@PathVariable UUID id) {
         deadLetterService.deleteEvent(id);

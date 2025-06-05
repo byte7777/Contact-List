@@ -33,7 +33,7 @@ public class SearchUserController {
 
     //single User 
     
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))") //or hasAuthority('ADMIN')")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))") //or hasAuthority('ADMIN')")
     @GetMapping("/getOne/")
     public UserDTO findUserById(Authentication authorization) { //@RequestHeader String Authorization
        CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
@@ -41,7 +41,7 @@ public class SearchUserController {
         return userGetService.getOneUserById(id);
     }
 
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @GetMapping("/get/")
     public UserDTO findUsersByEmail(Authentication authorization) {
         CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
@@ -49,7 +49,7 @@ public class SearchUserController {
         return userGetService.getOneUserByEmail(email);
     }
 
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @GetMapping("/adress")
     public AddressDTO getUserAdressById(Authentication authorization) {
         CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
@@ -59,58 +59,58 @@ public class SearchUserController {
 
     //admin site //admin site //admin site //admin site //admin site //admin site //admin site 
 
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/admin/getOne/{id}")
     public UserDTO findUserByIdAdmin(@PathVariable int id) { //@RequestHeader String Authorization
-        return userGetService.getOneUserById(id);
+      return userGetService.getOneUserById(id);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN'))")
-    @GetMapping("/adress/admin/")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("/admin/address/get/{id}")
     public AddressDTO getUserAdressByIdAdmin(@PathVariable int id) {
         return addressService.getAddressById(id);
     }
     
     //More User //More User ////More User ////More User ////More User ////More User ////More User ////More User ////More User ////More User //
 
-    @PreAuthorize("hasAuthority('ADMIN')" ) 
-    @GetMapping("/all/{firstname}")
-    public List<UserDTO> getAllUsersWithFirstName(@PathVariable String fristname) {
-        return this.userGetService.getAllUsersWithFirstName(fristname);
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')") 
+    @GetMapping("admin/all/firstname/{firstname}")
+    public List<UserDTO> getAllUsersWithFirstName(@PathVariable String firstname) {
+        return this.userGetService.getAllUsersWithFirstName(firstname);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')" ) 
-    @GetMapping("/all/{lastname}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')") 
+    @GetMapping("admin/all/lastname/{lastname}")
     public List<UserDTO> getAllUsersWithLastName(@PathVariable String lastname) {
         return this.userGetService.getAllUsersWithLastName(lastname);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')" ) 
-    @GetMapping("/all/{age}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("admin/all/age/{age}")
     public List<UserDTO> getAllUsersWithAge(@PathVariable Integer age) {
         return this.userGetService.getAllUsersWithAge(age);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')" ) 
-    @GetMapping("/all/{birthday}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("admin/all/birthday/{birthday}")
     public List<UserDTO> getAllUsersWithBirthday(@PathVariable String birthday) {
         return this.userGetService.getAllUsersWithBrithday(birthday);
     }
 
-    @PreAuthorize("hasAuthority('ADMIN')" ) 
-    @GetMapping("/all/{email}")
-    public UserDTO getUsersWithEmail(@PathVariable Integer id) {
+  /*   @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("admin/all/email/{email}")
+    public UserDTO getUsersWithEmail(@PathVariable String email) {
         return this.userGetService.getEmailById(id);
-    }
+    }*/ //TODO UNNÖTIGE METHODE ??
 
-    @PreAuthorize("hasAuthority('ADMIN')" ) 
-    @GetMapping("/all/{number}")
+    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
+    @GetMapping("admin/all/number/{number}")
     public List<UserDTO> getAllUsersWithNumber(@PathVariable String number) {
         return this.userGetService.getAllUsersWithNumber(number);
     }
 
     //TODO anpassen das so machen das man nur die Notizen sieht die man auch sehen sollte 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+    @PreAuthorize("isAuthenticated() or hasAuthority('ROLE_ADMIN')" )
     @GetMapping("/getUserNotes/{id}")
     public UserDTO getUsersNotes(@RequestHeader String Authorization) {
         int id = jwtValidator.getUserId(Authorization.substring(7));

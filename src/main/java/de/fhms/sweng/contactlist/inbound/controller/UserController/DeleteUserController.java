@@ -24,7 +24,7 @@ public class DeleteUserController {
     @Autowired
     private JwtValidator jwtValidator;
     
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))") 
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))") 
     @DeleteMapping("/deleteUser")
     public void deleteUserById(Authentication authentication) {
         //int userID = jwtValidator.getUserId(authentication.substring(7));
@@ -36,7 +36,7 @@ public class DeleteUserController {
         userService.deleteUserById(userId);
     }
 
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @DeleteMapping("/deleteUser/email")
     public void deleteUseByEmail(Authentication authentication) {
        CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();

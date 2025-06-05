@@ -30,42 +30,42 @@ public class UpdateAddressController {
     @Autowired
     private JwtValidator jwtValidator;
     
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}")
     public AddressDTO changeAddress(@RequestBody AddressDTO addressDTO, @RequestHeader String Authorization) {
     int id = jwtValidator.getUserId(Authorization.substring(7));
         return addressService.updateAddressById(id, addressDTO);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/street/{street}")
     public AddressDTO changeAddressStreet(@PathVariable String street, @RequestHeader String Authorization) {
     int id = jwtValidator.getUserId(Authorization.substring(7));
         return addressService.updateStreetById(id, street);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/city/{city}")
     public AddressDTO changeCity(@RequestHeader String Authorization, @PathVariable String city) {
     int id = jwtValidator.getUserId(Authorization.substring(7));
         return addressService.updateCityById(id, city);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/state/{state}")
     public AddressDTO changeAddressState(@PathVariable String newState, @RequestHeader String Authorization) {
     int id = jwtValidator.getUserId(Authorization.substring(7));
     return addressService.updateStateById(id, newState);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/zipCode/{zipCode}")
     public AddressDTO changeZipCode(@RequestHeader String Authorization, @PathVariable String zipCode) {
     int id = jwtValidator.getUserId(Authorization.substring(7));
         return addressService.updateZipCodeById(id, zipCode);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/country/{country}")
     public AddressDTO changeCountry(@RequestHeader String Authorization, @PathVariable String country) {   
     int id = jwtValidator.getUserId(Authorization.substring(7));

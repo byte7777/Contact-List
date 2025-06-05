@@ -28,14 +28,14 @@ public class FriendListManageController {
     @Autowired
     private JwtValidator jwtValidator;
    
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/add-Friend/")
     public FriendListDTO addFriendToFriendList(@RequestHeader String Authorization, @RequestBody UserDTO newFriend) {
       int id = jwtValidator.getUserId(Authorization.substring(7));
       return friendListService.addUserToFriendListFromId(id, newFriend);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/add-Friends/")
     public FriendListDTO addManyFriendsFromFriendList(@RequestHeader String Authorization, @RequestBody List<UserDTO> newFriends) {
       int id = jwtValidator.getUserId(Authorization.substring(7)); 
@@ -44,14 +44,14 @@ public class FriendListManageController {
     
 
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @DeleteMapping("/remove-Friend/")
     public void removeFriendToFrinedList(@RequestHeader String Authorization, @RequestBody UserDTO oldFriend) {
       int id = jwtValidator.getUserId(Authorization.substring(7));
        this.friendListService.deleteUserFromFriendListFromId(id, oldFriend);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @DeleteMapping("/remove-Friends/")
     public void removeManyFriendsFromFriendList(@RequestHeader String Authorization, @RequestBody List<UserDTO> newFriends) {
       int id = jwtValidator.getUserId(Authorization.substring(7));

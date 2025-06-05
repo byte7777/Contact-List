@@ -18,25 +18,25 @@ public class FriendListSearchController {
     
     private GetFriendListService friendListService; 
     
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @GetMapping("/getOneFriend/{idUser}/{idFriend}")
     public UserDTO getOneFriendFromFriendList(@PathVariable int idUser, @PathVariable int idFriend){
         return friendListService.getOneFriendFromFriendListById(idUser, idFriend);
     }
 
-     @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @GetMapping("/getAll/{idUser}")
     public List<UserDTO> getAllFriendFromFriendList(@PathVariable int idUser){
         return friendListService.getAllFriendsById(idUser);
     }
 
-    @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @GetMapping("/isFriends/{idUser}/{idUserFriend}") 
     public boolean isFriend(@PathVariable int idUser, @PathVariable int idUserFriend) {
         return friendListService.checkIfAreFriends(idUser, idUserFriend);
     }
 
-     @PreAuthorize("#id == authentication.principal.id or hasAuthority('ADMIN')" )
+     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @GetMapping("/getAll/{id}/{firstname}/{lastname}") 
     public List<UserDTO> getAllFriendsFromFriendList(@PathVariable int id, @PathVariable String firstname, @PathVariable String lastname) {
         return friendListService.findAllFriendsWithName(id, firstname, lastname);

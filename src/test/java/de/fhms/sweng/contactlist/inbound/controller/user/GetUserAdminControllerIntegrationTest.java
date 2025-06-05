@@ -101,13 +101,75 @@ void createAndLoginUser() throws Exception {
     this.jwt = adminResult.getResponse().getContentAsString(); // JWT für weitere Tests speichern
 }
 
+    //get single User 
 
-    @Test 
+    // @GetMapping("/admin/getOne/{id}")
+    //@RequestMapping("/rest/user/search")
+    //
+
+        @Test
     void testFindUserByIdAdmin() throws Exception {
         mockMvc.perform(get("/rest/user/search/admin/getOne/1")
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.id", notNullValue()));
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.id", notNullValue()));
     }
+
+    @Test
+    void getUserAdressByIdAdmin_shouldReturnAddress() throws Exception {
+        mockMvc.perform(get("/rest/user/search/admin/address/get/1")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.street").value("Musterstraße 1"));
+    }
+
+
+    //search user with attrubites 
+
+    @Test
+    void getAllUsersWithFirstName_shouldReturnUsers() throws Exception {
+        mockMvc.perform(get("/rest/user/search/admin/all/firstname/John")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].firstname").value("John"));
+    }
+
+    @Test
+    void getAllUsersWithLastName_shouldReturnUsers() throws Exception {
+        mockMvc.perform(get("/rest/user/search/admin/all/lastname/Doe")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].lastname").value("Doe"));
+    }
+
+    @Test
+    void getAllUsersWithAge_shouldReturnUsers() throws Exception {
+        mockMvc.perform(get("/rest/user/search/admin/all/age/30")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwt))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].age").value(30));
+    }
+    /*
+     *  user.setNumber("491701234567");
+    user.setBirthday("01.01.1990");
+    user.setAge(30);
+     */
+    @Test
+    void getAllUsersWithBirthday_shouldReturnUsers() throws Exception {
+        mockMvc.perform(get("/rest/user/search/admin/all/birthday/01.01.1990")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].birthday").value("01.01.1990"));
+    }
+
+    @Test
+    void getAllUsersWithNumber_shouldReturnUsers() throws Exception {
+        mockMvc.perform(get("/rest/user/search/admin/all/number/491701234567")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].number").value("491701234567"));
+    }
+
+
 
 }

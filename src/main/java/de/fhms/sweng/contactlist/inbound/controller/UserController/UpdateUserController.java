@@ -23,7 +23,7 @@ public class UpdateUserController {
     @Autowired
     private JwtValidator jwtValidator;
     
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("update/firstname/{newFirstName}")
     public UserDTO updateUserFirstName(Authentication authorization, @PathVariable String newFirstName) {
         CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
@@ -32,7 +32,7 @@ public class UpdateUserController {
         return user;
     }
 
-   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
    @PutMapping("update/lastname/{newLastName}")
     public UserDTO updateUserLastName(Authentication authentication, @PathVariable String newLastName) {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
@@ -47,7 +47,7 @@ public class UpdateUserController {
         return user;
     }*/
      
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("update/age/{newAge}")
     public UserDTO updateUserAge(Authentication authentication, @PathVariable Integer newAge) {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
@@ -56,7 +56,7 @@ public class UpdateUserController {
     }
 
 
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("update/birthday/{birthday:.+}")
     public UserDTO updateUserBirthday(Authentication authentication, @PathVariable String birthday) {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
@@ -65,7 +65,7 @@ public class UpdateUserController {
     }
 
 
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("update/number/{newNumber}")
     public UserDTO updateUserNumber(Authentication authentication, @PathVariable String newNumber) {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
@@ -74,7 +74,7 @@ public class UpdateUserController {
     }
 
     //TODO soll man wirklich immer seine email ändern können?
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("update/email/{newEmail}")
     public UserDTO updateUserEmail(Authentication authentication, @PathVariable String newEmail) {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
@@ -83,7 +83,7 @@ public class UpdateUserController {
     }
 
 
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("update/notes/{newNotes}")
     public UserDTO updateUserNotes(Authentication authentication, @PathVariable String newNotes) {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();

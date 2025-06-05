@@ -25,19 +25,19 @@ public class MangeAddressController {
     @Autowired
     private JwtValidator jwtValidator;
     
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PostMapping("/save/")
     public void saveAddress(@RequestBody AddressDTO addressDTO) {
         this.mangeAddressService.saveAddress(addressDTO);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PostMapping("/delete/")
     public void deleteAddress(@RequestBody AddressDTO addressDTO) {
         this.mangeAddressService.deleteAddress(addressDTO);
     }
 
-    @PreAuthorize("isAuthenticated() or hasAuthority('ADMIN')" )
+   @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @GetMapping("/get/")
     public AddressDTO searchAddress(@RequestHeader String Authorization) {
         int id = jwtValidator.getUserId(Authorization.substring(7));

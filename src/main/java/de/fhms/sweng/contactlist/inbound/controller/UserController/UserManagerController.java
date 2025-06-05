@@ -75,7 +75,7 @@ class UserManagerController {
      * @param pw The new password.
      * @return Success message.
      */
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/change-pw/")
     public String changePW(Authentication authorization, @RequestBody String pw) {
        CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
@@ -92,7 +92,7 @@ class UserManagerController {
      * @param Authorization The JWT token from the request header.
      * @return Updated UserDTO with premium status.
      */
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/premium/")
     public UserDTO addPremium(Authentication authorization) {
         CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
@@ -104,7 +104,7 @@ class UserManagerController {
     }
 
     //TODO GROSSE SICHERHEITSLÜCKE !!!
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ADMIN'))")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/newAdmin")
     public String newAdmin(Authentication authorization) {
         CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();

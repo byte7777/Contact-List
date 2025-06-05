@@ -180,8 +180,7 @@ public class UserGetService {
         //check if the User is inside the db
         List<User> userList = userRepository.findAllByAge(age);
         if (userList.isEmpty()) {
-            throw new NotFoundException("No users found with the age: " + age);
-        }
+           throw new NotFoundException("No users found with the age: " + age); }
 
         LOGGER.info("GET-Request was succesful for every user with the age {}", age);
         return createListUserDTO(userList); //retrun the DTO 

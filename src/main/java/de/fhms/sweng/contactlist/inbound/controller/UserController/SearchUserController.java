@@ -59,7 +59,7 @@ public class SearchUserController {
 
     //admin site //admin site //admin site //admin site //admin site //admin site //admin site 
 
-  //  @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @GetMapping("/admin/getOne/{id}")
     public UserDTO findUserByIdAdmin(@PathVariable int id) { //@RequestHeader String Authorization
         return userGetService.getOneUserById(id);

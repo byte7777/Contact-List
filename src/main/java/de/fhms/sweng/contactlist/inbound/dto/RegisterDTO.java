@@ -39,6 +39,7 @@ public class RegisterDTO {
     private String birthday;
 
     @Min(0)
+    @Max(100)
     private int age;
 
     private String notes; 

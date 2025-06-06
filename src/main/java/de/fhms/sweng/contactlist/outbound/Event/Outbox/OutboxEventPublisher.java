@@ -70,7 +70,7 @@ public class OutboxEventPublisher {
                     logger.error("Event {} failed after 5 retries.", event.getId());
                     DeadLetterEvent deadLetter = new DeadLetterEvent();
                     deadLetter.setAggregateId(event.getAggregateId());
-                    deadLetter.setEventType(event.getEventType().toString());
+                    deadLetter.setEventType(event.getEventType());
                     deadLetter.setPayload(event.getPayload());
                     deadLetter.setFailedAt(Instant.now());
                     deadLetter.setErrorMessage(e.getMessage());

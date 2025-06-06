@@ -22,6 +22,7 @@ import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue.DeadLetterEvent;
 import de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue.DeadLetterService;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
@@ -29,6 +30,7 @@ import de.fhms.sweng.contactlist.outbound.UserRepository;
 import de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue.DeadLetterRepository;
 import jakarta.transaction.Transactional;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import static org.hamcrest.Matchers.*;
@@ -57,29 +59,82 @@ public class DeadLetterEventControllerIntegrationTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private ObjectMapper objectMapper;
+
     private UUID eventId;
 
+    private String token;
+
+
     @BeforeEach
-    void setUp() {
-        // Optional: Einen Admin-User anlegen, falls nötig für Auth
-        // User admin = new User("admin", "password", ...);
-        // admin.addRole("ROLE_ADMIN");
-        // userRepository.save(admin);
+    void setUp() throws JsonProcessingException, Exception {
+        // 0. Alles löschen
+    userRepository.deleteAll();
+
+    // 1. Benutzer anlegen (als User)
+    RegisterDTO user = new RegisterDTO();
+    user.setFirstname("John");
+    user.setLastname("Doe");
+    user.setEmail("testuser@example.com");
+    user.setPassword("passwort123");
+    user.setNumber("491701234567");
+    user.setBirthday("01.01.1990");
+    user.setAge(30);
+    user.setNotes("delete test");
+
+    AddressDTO address = new AddressDTO();
+    address.setId(1)
+        .setStreet("Musterstraße 1")
+        .setCity("Musterstadt")
+        .setState("NRW")
+        .setZipCode("12345")
+        .setCountry("Deutschland");
+    user.setAddressDTO(address);
+
+    mockMvc.perform(post("/rest/users/register")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(user)))
+        .andExpect(status().isOk());
+
+    // 2. Als normaler User einloggen, JWT holen
+    LoginDTO loginDTO = new LoginDTO();
+    loginDTO.setEmail("testuser@example.com");
+    loginDTO.setPassword("passwort123");
+
+    MvcResult loginResult = mockMvc.perform(post("/rest/users/login")
+            .contentType(MediaType.APPLICATION_JSON)
+            .content(objectMapper.writeValueAsString(loginDTO)))
+        .andExpect(status().isOk())
+        .andReturn();
+
+    String userJwt = loginResult.getResponse().getContentAsString();
+
+    // 3. Endpunkt /newAdmin aufrufen, um neuen Admin-JWT zu bekommen
+    MvcResult adminResult = mockMvc.perform(put("/rest/users/newAdmin")
+            .header(HttpHeaders.AUTHORIZATION, "Bearer " + userJwt))
+        .andExpect(status().isOk())
+        .andReturn();
+
+        this.token = adminResult.getResponse().getContentAsString(); // JWT für weitere Tests speichern
 
         // Beispiel-Event anlegen
         DeadLetterEvent event = new DeadLetterEvent();
         event.setResolved(false);
+        event.setEventType(EventType.USER_UPDATED);
         event = deadLetterEventRepository.save(event);
     }
 
     @Test
-    @WithMockUser(authorities = {"ROLE_ADMIN"})
+    @WithMockUser(username = "mockAdmin", roles = {"ADMIN"}) // -> ergibt ROLE_ADMIN
     void listDeadEvents_returnsUnresolvedEvents() throws Exception {
-        mockMvc.perform(get("/api/dead-events/get"))
+
+        mockMvc.perform(get("/rest/dead-events/get"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$[0].message").value("Test event"))
             .andExpect(jsonPath("$[0].resolved").value(false));
     }
+
+
 
     @Test
     @WithMockUser(authorities = {"ROLE_ADMIN"})

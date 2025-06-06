@@ -2,6 +2,9 @@ package de.fhms.sweng.contactlist.inbound.controller.Event.DeadLetterQueue;
 
 import java.time.Instant;
 
+import org.yaml.snakeyaml.events.Event;
+
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
@@ -17,7 +20,7 @@ public class DeadLetterEventDTO {
 
     private String aggregateType;
     private int aggregateId;
-    private String eventType;
+    private EventType eventType;
 
  
     private String payload;
@@ -51,11 +54,11 @@ public class DeadLetterEventDTO {
         this.aggregateId = aggregateId;
     }
 
-    public String getEventType() {
+    public EventType getEventType() {
         return eventType;
     }
 
-    public void setEventType(String eventType) {
+    public void setEventType(EventType eventType) {
         this.eventType = eventType;
     }
 

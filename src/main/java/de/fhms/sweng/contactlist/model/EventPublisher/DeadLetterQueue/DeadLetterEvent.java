@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue;
 
 import java.time.Instant;
 
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
@@ -19,14 +20,13 @@ public class DeadLetterEvent {
     private int id;
 
     private int aggregateId;
-    private String eventType;
+    private EventType eventType;
 
     @Lob
     private String payload;
 
     private Instant failedAt;
     private String errorMessage;
-
     private boolean resolved;
 
     public int getId() {
@@ -45,11 +45,11 @@ public class DeadLetterEvent {
         this.aggregateId = aggregateId;
     }
 
-    public String getEventType() {
+    public EventType getEventType() {
         return eventType;
     }
 
-    public void setEventType(String eventType) {
+    public void setEventType(EventType eventType) {
         this.eventType = eventType;
     }
 

@@ -35,7 +35,8 @@ public class DeadLetterService {
      */
     public List<DeadLetterEventDTO> getUnresolvedEvents() {
         LOGGER.trace("Fetching unresolved dead letter events");
-        return createDTOList(deadLetterRepository.findByResolvedFalse());
+        List<DeadLetterEvent> list = deadLetterRepository.findAll();
+        return createDTOList(list);
     }
 
     /**
@@ -54,7 +55,7 @@ public class DeadLetterService {
         try {
             rabbitTemplate.convertAndSend(
                     "usermanger.events.exchange",
-                    event.getEventType(),
+                    event.getEventType().toString(),
                     event.getPayload()
             );
             LOGGER.trace("Event with ID {} resent successfully", id);

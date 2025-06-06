@@ -8,4 +8,5 @@ import de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue.*;
 
 public interface DeadLetterRepository extends JpaRepository<DeadLetterEvent, UUID> {
     List<DeadLetterEvent> findByResolvedFalse();
+    List<DeadLetterEvent> findAll();
 }

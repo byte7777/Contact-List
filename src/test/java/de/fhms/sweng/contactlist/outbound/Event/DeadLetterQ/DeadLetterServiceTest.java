@@ -35,7 +35,7 @@ import de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue.DeadLetterReposi
 class DeadLetterServiceTest {
 
     @InjectMocks
-    private DeadLetterService service; 
+    private DeadLetterService service;
 
     @Mock
     private DeadLetterRepository deadLetterRepository;
@@ -43,7 +43,7 @@ class DeadLetterServiceTest {
     @Mock
     private RabbitTemplate rabbitTemplate;
 
-    private final UUID testUUID = UUID.randomUUID();
+    private final int testId = 123;
 
     @Test
     void shouldReturnUnresolvedEvents() {
@@ -58,20 +58,20 @@ class DeadLetterServiceTest {
         List<DeadLetterEventDTO> result = service.getUnresolvedEvents();
 
         assertEquals(1, result.size());
-        assertEquals("USER_CREATED", result.get(0).getEventType());
+        assertEquals(EventType.USER_CREATED, result.get(0).getEventType());
     }
 
     @Test
     void shouldResendAndMarkAsResolved() {
         DeadLetterEvent event = new DeadLetterEvent();
-        event.setId(123); // nicht UUID, sondern int!
+        event.setId(testId);
         event.setEventType(EventType.USER_CREATED);
         event.setPayload("{\"resend\":true}");
         event.setResolved(false);
 
-        when(deadLetterRepository.findById(testUUID)).thenReturn(Optional.of(event));
+        when(deadLetterRepository.findById(testId)).thenReturn(Optional.of(event));
 
-        service.resendEvent(testUUID);
+        service.resendEvent(testId);
 
         verify(rabbitTemplate).convertAndSend("usermanger.events.exchange", "USER_CREATED", event.getPayload());
         verify(deadLetterRepository).save(event);
@@ -80,24 +80,24 @@ class DeadLetterServiceTest {
 
     @Test
     void shouldThrowIfEventToResendNotFound() {
-        when(deadLetterRepository.findById(testUUID)).thenReturn(Optional.empty());
+        when(deadLetterRepository.findById(testId)).thenReturn(Optional.empty());
 
-        assertThrows(NotFoundException.class, () -> service.resendEvent(testUUID));
+        assertThrows(NotFoundException.class, () -> service.resendEvent(testId));
     }
 
     @Test
     void shouldThrowRuntimeExceptionIfResendFails() {
         DeadLetterEvent event = new DeadLetterEvent();
-        event.setId(999);
+        event.setId(testId);
         event.setEventType(EventType.USER_CREATED);
         event.setPayload("{\"fail\":true}");
         event.setResolved(false);
 
-        when(deadLetterRepository.findById(testUUID)).thenReturn(Optional.of(event));
+        when(deadLetterRepository.findById(testId)).thenReturn(Optional.of(event));
         doThrow(new AmqpException("Queue unreachable")).when(rabbitTemplate)
                 .convertAndSend(anyString(), anyString(), any(Object.class));
 
-        RuntimeException ex = assertThrows(RuntimeException.class, () -> service.resendEvent(testUUID));
+        RuntimeException ex = assertThrows(RuntimeException.class, () -> service.resendEvent(testId));
 
         assertTrue(ex.getMessage().contains("Retry failed"));
         verify(deadLetterRepository, never()).save(any());
@@ -105,38 +105,38 @@ class DeadLetterServiceTest {
 
     @Test
     void shouldDeleteDeadLetterEvent() {
-        service.deleteEvent(testUUID);
-        verify(deadLetterRepository).deleteById(testUUID);
+        service.deleteEvent(testId);
+        verify(deadLetterRepository).deleteById(testId);
     }
 
     @Test
     void shouldResendEvenIfEventWasAlreadyMarkedResolved() {
         DeadLetterEvent event = new DeadLetterEvent();
-        event.setId(321);
+        event.setId(testId);
         event.setEventType(EventType.USER_CREATED);
         event.setPayload("{\"already\":resolved}");
         event.setResolved(true); // <-- bereits als "resolved" markiert
 
-        when(deadLetterRepository.findById(testUUID)).thenReturn(Optional.of(event));
+        when(deadLetterRepository.findById(testId)).thenReturn(Optional.of(event));
 
-        service.resendEvent(testUUID);
+        service.resendEvent(testId);
 
-        verify(rabbitTemplate).convertAndSend("usermanger.events.exchange", EventType.USER_CREATED.toString(), event.getPayload());
+        verify(rabbitTemplate).convertAndSend("usermanger.events.exchange", "USER_CREATED", event.getPayload());
         verify(deadLetterRepository).save(event);
         assertTrue(event.isResolved());
-    }   
+    }
 
     @Test
     void shouldHandleResendWithEmptyPayload() {
         DeadLetterEvent event = new DeadLetterEvent();
-        event.setId(777);
+        event.setId(testId);
         event.setEventType(EventType.USER_CREATED);
         event.setPayload(""); // leerer Payload
         event.setResolved(false);
 
-        when(deadLetterRepository.findById(testUUID)).thenReturn(Optional.of(event));
+        when(deadLetterRepository.findById(testId)).thenReturn(Optional.of(event));
 
-        service.resendEvent(testUUID);
+        service.resendEvent(testId);
 
         verify(rabbitTemplate).convertAndSend("usermanger.events.exchange", "USER_CREATED", "");
         verify(deadLetterRepository).save(event);
@@ -145,7 +145,7 @@ class DeadLetterServiceTest {
     @Test
     void shouldConvertDeadLetterEntityToDtoCorrectly() {
         DeadLetterEvent event = new DeadLetterEvent();
-        event.setId(1);
+        event.setId(testId);
         event.setAggregateId(99);
         event.setEventType(EventType.USER_CREATED);
         event.setPayload("{\"hello\":\"world\"}");
@@ -164,7 +164,5 @@ class DeadLetterServiceTest {
         assertEquals("oops", dto.getErrorMessage());
         assertFalse(dto.isResolved());
     }
-
-
 }
 

@@ -3,6 +3,7 @@ package de.fhms.sweng.contactlist.inbound.controller.FriendReqeuestController;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,21 +21,22 @@ public class FriendRequestController {
     private FriendRequestService friendRequestService;
     
     //maybe to do add #id == authentication.principal.id ? aber das nicht schlimm ig 
-    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
-    @PutMapping("/add")
-    public FriendRequestDTO sendFriendRequest(@RequestBody UserDTO sender, @RequestBody UserDTO receiver) {
-        return friendRequestService.sendFriendRequest(sender, receiver);
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
+    @PutMapping("/add/senderID/{senderID}/{receiverID}")
+   // public FriendRequestDTO sendFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
+   public FriendRequestDTO sendFriendRequest(@PathVariable int senderID, @PathVariable int receiverID) {
+        return friendRequestService.sendFriendRequest(senderID, receiverID);
     }
 
-    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/cancel")
-    public void cancelFriendRequest(FriendRequestDTO friendRequestDTO) {
+    public void cancelFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
         this.friendRequestService.cancelFriendRequest(friendRequestDTO);
     }
 
-    @PreAuthorize("hasAnyAuthority('USER', 'ADMIN')")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/accept")
-    public void acceptFriendRequest(FriendRequestDTO friendRequestDTO) {
+    public void acceptFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
         this.friendRequestService.acceptFriendRequest(friendRequestDTO);
     }
     

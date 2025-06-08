@@ -68,7 +68,7 @@ class FriendRequestServicePostivTest {
         when(friendListRepository.existsByUserAndFriend(any(), any())).thenReturn(false);
         when(friendRequestRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
-        FriendRequestDTO result = friendRequestService.sendFriendRequest(senderDTO, receiverDTO);
+        FriendRequestDTO result = friendRequestService.sendFriendRequest(senderDTO.getId(), receiverDTO.getId());
 
         assertNotNull(result);
         assertEquals(FriendRequestStatus.PENDING, result.getFriendRequestStatus());
@@ -93,7 +93,7 @@ class FriendRequestServicePostivTest {
         when(friendListRepository.existsByUserAndFriend(any(), any())).thenReturn(true);
 
         assertThrows(AlreadyExisitsException.class, () -> {
-            friendRequestService.sendFriendRequest(senderDTO, receiverDTO);
+            friendRequestService.sendFriendRequest(senderDTO.getId(), receiverDTO.getId());
         });
     }
 

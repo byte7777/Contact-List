@@ -12,7 +12,9 @@ public class FriendRequestDTO {
     private LocalDateTime timeStamp;
     FriendRequestStatus friendRequestStatus;
 
-    public FriendRequestDTO() {}
+    public FriendRequestDTO() {
+        this.timeStamp = LocalDateTime.now();
+    }
 
     public FriendRequestDTO(int senderId, int receiverId, int id) {
         this.id = id;

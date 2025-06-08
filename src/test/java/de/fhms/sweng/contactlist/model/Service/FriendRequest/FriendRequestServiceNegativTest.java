@@ -59,7 +59,7 @@ class FriendRequestServiceNegativTest {
         when(friendListRepository.existsByUserAndFriend(any(), any())).thenReturn(false);
         when(friendRequestRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
 
-        FriendRequestDTO result = friendRequestService.sendFriendRequest(senderDTO, receiverDTO);
+        FriendRequestDTO result = friendRequestService.sendFriendRequest(senderDTO.getId(), receiverDTO.getId());
 
         assertNotNull(result);
         assertEquals(FriendRequestStatus.PENDING, result.getFriendRequestStatus());
@@ -73,7 +73,7 @@ class FriendRequestServiceNegativTest {
         when(userRepository.findById(1)).thenReturn(Optional.of(user));
 
         assertThrows(IllegalArgumentException.class, () ->
-            friendRequestService.sendFriendRequest(dto, dto)
+            friendRequestService.sendFriendRequest(user.getId(), dto.getId())
         );
     }
 
@@ -85,7 +85,7 @@ class FriendRequestServiceNegativTest {
         when(userRepository.findById(1)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () ->
-            friendRequestService.sendFriendRequest(senderDTO, receiverDTO)
+            friendRequestService.sendFriendRequest(senderDTO.getId(), receiverDTO.getId())
         );
     }
 
@@ -99,7 +99,7 @@ class FriendRequestServiceNegativTest {
         when(userRepository.findById(2)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () ->
-            friendRequestService.sendFriendRequest(senderDTO, receiverDTO)
+            friendRequestService.sendFriendRequest(senderDTO.getId(), receiverDTO.getId())
         );
     }
 
@@ -115,7 +115,7 @@ class FriendRequestServiceNegativTest {
         when(friendListRepository.existsByUserAndFriend(any(), any())).thenReturn(true);
 
         assertThrows(AlreadyExisitsException.class, () ->
-            friendRequestService.sendFriendRequest(senderDTO, receiverDTO)
+            friendRequestService.sendFriendRequest(sender.getId(), receiver.getId())
         );
     }
 

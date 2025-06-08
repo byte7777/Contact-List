@@ -25,7 +25,7 @@ import de.fhms.sweng.contactlist.outbound.Event.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/rest/dead-events")
 @RequiredArgsConstructor
-@PreAuthorize("hasAuthority('ADMIN')" ) //only admin should be able to use this 
+@PreAuthorize("hasAuthority('ROLE_ADMIN')") //only admin is allowed to use this api
 public class DeadLetterController {
 
     @Autowired
@@ -36,7 +36,6 @@ public class DeadLetterController {
      *
      * @return List of unresolved DeadLetterEventDTOs.
      */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/get")
     public List<DeadLetterEventDTO> listDeadEvents() {
         return deadLetterService.getUnresolvedEvents();
@@ -48,9 +47,8 @@ public class DeadLetterController {
      * @param id The UUID of the dead letter event to resend.
      * @return Success message.
      */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
-    @PostMapping("/{id}/resend")
-    public String resend(@PathVariable UUID id) {
+    @PostMapping("resend/{id}")
+    public String resend(@PathVariable int id) {
         deadLetterService.resendEvent(id);
         return "Resend was successfully";
     }
@@ -61,9 +59,8 @@ public class DeadLetterController {
      * @param id The UUID of the dead letter event to delete.
      * @return Success message.
      */
-    @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @DeleteMapping("/delete/{id}")
-    public String delete(@PathVariable UUID id) {
+    public String delete(@PathVariable int id) {
         deadLetterService.deleteEvent(id);
         return "Dead Letter was delete";
     }

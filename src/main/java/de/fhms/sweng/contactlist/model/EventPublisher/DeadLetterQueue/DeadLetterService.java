@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.AmqpException;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.controller.Event.DeadLetterQueue.DeadLetterEventDTO;
@@ -25,7 +26,9 @@ public class DeadLetterService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(DeadLetterService.class);
 
+    @Autowired
     private DeadLetterRepository deadLetterRepository;
+    @Autowired
     private RabbitTemplate rabbitTemplate;
 
     /**
@@ -35,7 +38,7 @@ public class DeadLetterService {
      */
     public List<DeadLetterEventDTO> getUnresolvedEvents() {
         LOGGER.trace("Fetching unresolved dead letter events");
-        List<DeadLetterEvent> list = deadLetterRepository.findAll();
+        List<DeadLetterEvent> list = deadLetterRepository.findByResolvedFalse();
         return createDTOList(list);
     }
 
@@ -47,7 +50,7 @@ public class DeadLetterService {
      * @throws NotFoundException If the event is not found.
      * @throws RuntimeException If resending fails due to AMQP issues.
      */
-    public void resendEvent(UUID id) {
+    public void resendEvent(int id) {
         LOGGER.trace("Attempting to resend dead letter event with ID {}", id);
         DeadLetterEvent event = deadLetterRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Event not found"));
@@ -73,9 +76,9 @@ public class DeadLetterService {
     /**
      * Deletes a dead letter event by its UUID.
      *
-     * @param id The UUID of the dead letter event to delete.
+     * @param id The ID of the dead letter event to delete.
      */
-    public void deleteEvent(UUID id) {
+    public void deleteEvent(int id) {
         LOGGER.trace("Deleting dead letter event with ID {}", id);
         deadLetterRepository.deleteById(id);
         LOGGER.trace("Deleted dead letter event with ID {}", id);

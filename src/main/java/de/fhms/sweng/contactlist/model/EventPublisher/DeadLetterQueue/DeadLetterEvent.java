@@ -3,7 +3,10 @@ package de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue;
 import java.time.Instant;
 
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
+import jakarta.annotation.Generated;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
 import jakarta.persistence.Table;
@@ -17,6 +20,7 @@ import lombok.NoArgsConstructor;
 public class DeadLetterEvent {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
     private int aggregateId;

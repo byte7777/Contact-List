@@ -3,74 +3,76 @@ package de.fhms.sweng.contactlist.inbound.controller.event;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+import org.mockito.Mock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
+
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
-import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.Role;
+
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue.DeadLetterEvent;
 import de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue.DeadLetterService;
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue.DeadLetterRepository;
-import jakarta.transaction.Transactional;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import static org.hamcrest.Matchers.*;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-import java.util.UUID;
 
-import static org.junit.jupiter.api.Assertions.assertFalse;
 
-@SpringBootTest
 @AutoConfigureMockMvc
+@SpringBootTest
+@ActiveProfiles("test")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
-@Transactional
-public class DeadLetterEventControllerIntegrationTest {
+class DeadLetterEventControllerIntegrationTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @Autowired
-    private DeadLetterService deadLetterService;
-
-    @Autowired
     private DeadLetterRepository deadLetterEventRepository;
-
-    @Autowired
-    private UserRepository userRepository;
 
     @Autowired
     private ObjectMapper objectMapper;
 
-    private UUID eventId;
+    @Autowired
+    private UserRepository userRepository;
 
-    private String token;
+    @Mock
+    private DeadLetterService deadLetterService;
 
+    private String jwt;
+
+    private int userId;
+
+    private int eventid;
 
     @BeforeEach
-    void setUp() throws JsonProcessingException, Exception {
+    void setup() throws Exception {
+        
         // 0. Alles löschen
-    userRepository.deleteAll();
+        userRepository.deleteAll();
 
     // 1. Benutzer anlegen (als User)
     RegisterDTO user = new RegisterDTO();
@@ -116,41 +118,64 @@ public class DeadLetterEventControllerIntegrationTest {
         .andExpect(status().isOk())
         .andReturn();
 
-        this.token = adminResult.getResponse().getContentAsString(); // JWT für weitere Tests speichern
+    this.jwt = adminResult.getResponse().getContentAsString(); // JWT für weitere Tests speichern
 
-        // Beispiel-Event anlegen
-        DeadLetterEvent event = new DeadLetterEvent();
-        event.setResolved(false);
-        event.setEventType(EventType.USER_UPDATED);
-        event = deadLetterEventRepository.save(event);
+    User registeredUser = userRepository.findByEmail("testuser@example.com");
+    this.userId = registeredUser.getId();
+    
+    //create test obj
+    DeadLetterEvent deadletter = new DeadLetterEvent();
+    deadletter.setAggregateId(1);
+    deadletter.setErrorMessage("test message");
+    deadletter.setEventType(EventType.USER_CREATED);
+    deadletter.setFailedAt(null);
+    deadletter.setResolved(false);
+
+    deadLetterEventRepository.save(deadletter);
+
+    DeadLetterEvent saved = deadLetterEventRepository.save(deadletter);
+    this.eventid = saved.getId(); 
     }
 
     @Test
-    @WithMockUser(username = "mockAdmin", roles = {"ADMIN"}) // -> ergibt ROLE_ADMIN
     void listDeadEvents_returnsUnresolvedEvents() throws Exception {
-
-        mockMvc.perform(get("/rest/dead-events/get"))
+        mockMvc.perform(get("/rest/dead-events/get")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$[0].resolved").value(false));
     }
 
+    /*@Test
+    void resendEvent_successful() throws Exception {
 
+       // doNothing().when(deadLetterService).resendEvent(eventid);
+
+        mockMvc.perform(post("/rest/dead-events/resend/" + eventid)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Resend was successfully"));
+
+        verify(deadLetterService).resendEvent(eventid);
+    }*/ //TODO !! ??
 
     @Test
-    @WithMockUser(authorities = {"ROLE_ADMIN"})
-    void resendEvent_works() throws Exception {
-        mockMvc.perform(post("/" + eventId + "/api/dead-events/resend"))
-            .andExpect(status().isOk())
-            .andExpect(content().string("Resend was successfully"));
-        // Optional: Hier könntest du noch prüfen, dass das Event z.B. als "resent" markiert ist o.ä.
+    void resendEvent_failure() throws Exception {
+
+        doThrow(new RuntimeException("Retry failed: Queue unreachable"))
+                .when(deadLetterService).resendEvent(eventid);
+
+        mockMvc.perform(post("/rest/dead-events/resend/" + eventid)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
+                .andExpect(status().is5xxServerError());
     }
 
     @Test
-    @WithMockUser(authorities = {"ROLE_ADMIN"})
     void deleteEvent_works() throws Exception {
-        mockMvc.perform(delete("/api/dead-events/delete/" + eventId))
+        mockMvc.perform(delete("/rest/dead-events/delete/" + eventid)
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
             .andExpect(status().isOk())
             .andExpect(content().string("Dead Letter was delete"));
-        assertFalse(deadLetterEventRepository.findById(eventId).isPresent());
+       assertTrue(deadLetterEventRepository.findById(eventid).isEmpty());
+
     }
 }

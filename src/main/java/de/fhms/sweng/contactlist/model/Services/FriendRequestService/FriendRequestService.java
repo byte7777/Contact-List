@@ -42,17 +42,17 @@ public class FriendRequestService {
      * @throws IllegalArgumentException If the sender and receiver are the same user.
      * @throws AlreadyExisitsException If a friend request already exists or the users are already friends.
      */
-    public FriendRequestDTO sendFriendRequest(UserDTO senderDTO, UserDTO revciverDTO) {
+    public FriendRequestDTO sendFriendRequest(int senderId, int receiverid) {
         LOGGER.trace("Started sendFriendRequest method");
-        LOGGER.info("Attempting to send a friend request from user ID {} to user ID {}", senderDTO.getId(), revciverDTO.getId());
+        LOGGER.info("Attempting to send a friend request from user ID {} to user ID {}", senderId, receiverid);
 
-        User sender = userRepository.findById(senderDTO.getId())
+        User sender = userRepository.findById(senderId)
             .orElseThrow(() -> new NotFoundException("Sender not found"));
-        LOGGER.debug("Sender with ID {} found in the database", senderDTO.getId());
+        LOGGER.debug("Sender with ID {} found in the database", receiverid);
 
-        User receiver = userRepository.findById(revciverDTO.getId())
+        User receiver = userRepository.findById(senderId)
             .orElseThrow(() -> new NotFoundException("Receiver not found"));
-        LOGGER.debug("Receiver with ID {} found in the database", revciverDTO.getId());
+        LOGGER.debug("Receiver with ID {} found in the database", receiverid);
 
         if (sender.equals(receiver)) {
             LOGGER.warn("Sender and receiver are the same user");
@@ -67,7 +67,7 @@ public class FriendRequestService {
         newRequest.setFriendRequestStatus(FriendRequestStatus.PENDING);
 
         friendRequestRepository.save(newRequest);
-        LOGGER.info("Friend request successfully created from user ID {} to user ID {}", senderDTO.getId(), revciverDTO.getId());
+        LOGGER.info("Friend request successfully created from user ID {} to user ID {}", senderId, receiverid);
         return createDTO(newRequest);
     }
 

@@ -109,7 +109,7 @@ class OutboxEventPublisherTest {
         DeadLetterEvent saved = deadLetterCaptor.getValue();
 
         assertEquals(42, saved.getAggregateId());
-        assertEquals("USER_CREATED", saved.getEventType());
+        assertEquals(EventType.USER_CREATED, saved.getEventType());
         assertEquals("{\"test\":\"payload\"}", saved.getPayload());
         assertEquals("Permanent error", saved.getErrorMessage());
         assertFalse(saved.isResolved());
@@ -235,7 +235,7 @@ class OutboxEventPublisherTest {
         DeadLetterEvent deadLetter = deadLetterCaptor.getValue();
 
         assertEquals(42, deadLetter.getAggregateId());
-        assertEquals("USER_CREATED", deadLetter.getEventType());
+        assertEquals(EventType.USER_CREATED, deadLetter.getEventType());
         assertEquals("{\"test\":\"payload\"}", deadLetter.getPayload());
         assertEquals("Simulated RabbitMQ failure", deadLetter.getErrorMessage());
         assertFalse(deadLetter.isResolved());

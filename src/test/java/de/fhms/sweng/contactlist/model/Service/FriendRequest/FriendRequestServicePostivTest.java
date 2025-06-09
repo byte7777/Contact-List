@@ -148,9 +148,8 @@ class FriendRequestServicePostivTest {
 
         when(userRepository.findById(senderId)).thenReturn(Optional.of(sender));
         when(userRepository.findById(receiverId)).thenReturn(Optional.of(receiver));
-        when(friendRequestRepository.findBetweenUsers(sender, receiver)).thenReturn(null);
+      //  when(friendRequestRepository.findBetweenUsers(sender, receiver)).thenReturn(null);
         when(friendListRepository.existsByUserAndFriend(any(), any())).thenReturn(false);
-        when(friendRequestRepository.save(any())).thenReturn(entity);
 
         FriendRequestDTO result = friendRequestService.acceptFriendRequest(dto);
 

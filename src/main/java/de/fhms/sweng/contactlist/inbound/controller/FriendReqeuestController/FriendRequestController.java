@@ -22,7 +22,7 @@ public class FriendRequestController {
     
     //maybe to do add #id == authentication.principal.id ? aber das nicht schlimm ig 
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
-    @PutMapping("/add/senderID/{senderID}/{receiverID}")
+    @PutMapping("/add/{senderID}/{receiverID}")
    // public FriendRequestDTO sendFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
    public FriendRequestDTO sendFriendRequest(@PathVariable int senderID, @PathVariable int receiverID) {
         return friendRequestService.sendFriendRequest(senderID, receiverID);

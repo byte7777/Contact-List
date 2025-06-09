@@ -50,7 +50,7 @@ public class FriendRequestService {
             .orElseThrow(() -> new NotFoundException("Sender not found"));
         LOGGER.debug("Sender with ID {} found in the database", receiverid);
 
-        User receiver = userRepository.findById(senderId)
+        User receiver = userRepository.findById(receiverid)
             .orElseThrow(() -> new NotFoundException("Receiver not found"));
         LOGGER.debug("Receiver with ID {} found in the database", receiverid);
 
@@ -59,7 +59,7 @@ public class FriendRequestService {
             throw new IllegalArgumentException("Sender and Receiver cannot be the same User");
         }
 
-        checkIfFriendshipExists(sender, receiver);
+       checkIfFriendshipExistsAndRequest(sender, receiver);
 
         FriendRequest newRequest = new FriendRequest();
         newRequest.setSender(sender);
@@ -128,14 +128,14 @@ public class FriendRequestService {
     }
 
     /**
-     * Checks if a friendship or friend request already exists between two users.
+     * Checks if a friendship or friend request already exists between two users and if there is already a Request.
      *
      * @param sender The sender user.
      * @param receiver The receiver user.
      * @throws AlreadyExisitsException If a friend request or friendship already exists between the users.
      */
-    private void checkIfFriendshipExists(User sender, User receiver) {
-        LOGGER.trace("Started checkIfFriendshipExists method for sender ID {} and receiver ID {}", sender.getId(), receiver.getId());
+    private void checkIfFriendshipExistsAndRequest(User sender, User receiver) {
+        LOGGER.trace("Started checkIfFriendshipExistsAndRequest method for sender ID {} and receiver ID {}", sender.getId(), receiver.getId());
 
         FriendRequest existingRequest = friendRequestRepository.findBetweenUsers(sender, receiver);
         if (existingRequest != null) {
@@ -152,6 +152,27 @@ public class FriendRequestService {
 
         LOGGER.info("No existing friendship or friend request found between user ID {} and user ID {}", sender.getId(), receiver.getId());
     }
+
+     /**
+     * Checks if a friendship or friend request already exists between two users.
+     *
+     * @param sender The sender user.
+     * @param receiver The receiver user.
+     * @throws AlreadyExisitsException If a friend request or friendship already exists between the users.
+     */
+    private void checkIfFriendshipExists(User sender, User receiver) {
+        LOGGER.trace("Started checkIfFriendshipExists method for sender ID {} and receiver ID {}", sender.getId(), receiver.getId());
+        
+        boolean alreadyFriends = friendListRepository.existsByUserAndFriend(sender, receiver)
+            || friendListRepository.existsByUserAndFriend(receiver, sender);
+        if (alreadyFriends) {
+            LOGGER.warn("Users with ID {} and ID {} are already friends", sender.getId(), receiver.getId());
+            throw new AlreadyExisitsException("These users are already friends.");
+        }
+
+        LOGGER.info("No existing friendship or friend request found between user ID {} and user ID {}", sender.getId(), receiver.getId());
+    }
+    
 
     /**
      * Maps a FriendRequest entity to a FriendRequestDTO.

@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.env.Environment;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
@@ -40,6 +41,36 @@ public class JwtProvider {
     private PrivateKey privateKey;
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private Environment env;
+    
+    /**
+     * Initializes the JwtProvider by loading the signing key unless the test profile is active.
+     * Throws an IllegalStateException if the key cannot be loaded.
+     */
+    @PostConstruct
+    public void init() {
+        try {
+            // Load key depending on profile
+            if (isTestProfileActive()) {
+                LOGGER.warn("Test profile detected, signing key will NOT be loaded.");
+                return;
+            }
+            loadSigningKeys();
+        } catch (Exception e) {
+            throw new IllegalStateException("Error loading JWT signing key", e);
+        }
+    }
+
+    /**
+     * Checks if the 'test' profile is active.
+     *
+     * @return true if the test profile is active, false otherwise
+     */
+    private boolean isTestProfileActive() {
+        return env.getActiveProfiles() != null &&
+                java.util.Arrays.asList(env.getActiveProfiles()).contains("test");
+    }
     
     /**
      * Loads the RSA private key from the classpath resource 'privateKey'.

@@ -80,7 +80,6 @@ public class JwtProvider {
      * @throws InvalidKeySpecException  if the key specification is invalid
      * @throws java.io.IOException 
      */
-    @PostConstruct
     protected void loadSigningKeys() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException {
         LOGGER.debug("Loading RSA private key from classpath resource 'private_key.pem'");
         //read privateKey

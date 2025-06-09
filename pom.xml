@@ -277,12 +277,6 @@
 			</plugin>
 		</plugins>
 		<resources>
-			<resource>
-			<directory>src/test/resources</directory>
-				<includes>
-					<include>private_key.pem</include>
-				</includes>
-			</resource>
 	</resources>
 	</build>
 

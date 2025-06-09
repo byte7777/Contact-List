@@ -48,8 +48,8 @@ public class JwtProvider {
      * Initializes the JwtProvider by loading the signing key unless the test profile is active.
      * Throws an IllegalStateException if the key cannot be loaded.
      */
-    @PostConstruct
-    public void init() {
+    /*  @PostConstruct
+     public void init() {
         try {
             // Load key depending on profile
             if (isTestProfileActive()) {
@@ -60,17 +60,17 @@ public class JwtProvider {
         } catch (Exception e) {
             throw new IllegalStateException("Error loading JWT signing key", e);
         }
-    }
+    } */
 
     /**
      * Checks if the 'test' profile is active.
      *
      * @return true if the test profile is active, false otherwise
      */
-    private boolean isTestProfileActive() {
+  /*   private boolean isTestProfileActive() {
         return env.getActiveProfiles() != null &&
                 java.util.Arrays.asList(env.getActiveProfiles()).contains("test");
-    }
+    } */
     
     /**
      * Loads the RSA private key from the classpath resource 'privateKey'.
@@ -80,6 +80,7 @@ public class JwtProvider {
      * @throws InvalidKeySpecException  if the key specification is invalid
      * @throws java.io.IOException 
      */
+    @PostConstruct
     protected void loadSigningKeys() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException {
         LOGGER.debug("Loading RSA private key from classpath resource 'private_key.pem'");
         //read privateKey

@@ -4,8 +4,6 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-# Ignoriere private Keys
-**/private_key.pem
 
 ### STS ###
 .apt_generated

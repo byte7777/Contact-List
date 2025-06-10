@@ -18,14 +18,14 @@ spring:
               rabbitmq:
                 host: seal.lmq.cloudamqp.com
                 port: 5672
-                username: feoclhso
-                password: kWheXDN1g6v5HyQNvEkZC3o3i_psPjwE
-                virtual-host: feoclhso
+                username: qdfkkvux
+                password: Qjj708KiGHV8gKBaLjxyDA3mReAf-mfW
+                virtual-host: qdfkkvux
  
   #repeat the rabbitmq credentials as follows when actuator health checks are active:
-  rabbitmq:
-   host: seal.lmq.cloudamqp.com
-   port: 5672
-   username: feoclhso
-   password: kWheXDN1g6v5HyQNvEkZC3o3i_psPjwE
-   virtual-host: feoclhso
+    rabbitmq:
+                host: seal.lmq.cloudamqp.com
+                port: 5672
+                username: qdfkkvux
+                password: Qjj708KiGHV8gKBaLjxyDA3mReAf-mfW
+                virtual-host: qdfkkvux

@@ -42,9 +42,6 @@ class GetUserAdminControllerIntegrationTest {
     @Autowired
     private ObjectMapper objectMapper;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-
     private String jwt;
 
     private int userId;

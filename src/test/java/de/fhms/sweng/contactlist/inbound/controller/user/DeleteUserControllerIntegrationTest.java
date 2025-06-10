@@ -10,8 +10,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import org.springframework.web.bind.annotation.DeleteMapping;
-
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
@@ -22,7 +20,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
-import de.fhms.sweng.contactlist.model.Services.UserServices.UserDeleteService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @SpringBootTest
@@ -34,9 +31,6 @@ public class DeleteUserControllerIntegrationTest {
 
     @Autowired
     private JwtValidator jwtValidator;
-
-    @Autowired
-    private UserDeleteService userDeleteService;
 
     @Autowired
     private UserRepository userRepository;

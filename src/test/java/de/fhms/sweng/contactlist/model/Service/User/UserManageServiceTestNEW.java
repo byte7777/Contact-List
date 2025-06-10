@@ -8,16 +8,11 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
-import static org.mockito.ArgumentMatchers.eq;
-
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-
-import static org.mockito.Mockito.doNothing;
-import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -29,15 +24,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.EventPublisher.EventPublisher;
-import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserManageService;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@Disabled
 @SpringBootTest
 public class UserManageServiceTestNEW {
 

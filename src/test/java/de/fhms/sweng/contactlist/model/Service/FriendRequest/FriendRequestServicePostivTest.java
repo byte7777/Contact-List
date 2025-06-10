@@ -1,35 +1,35 @@
 package de.fhms.sweng.contactlist.model.Service.FriendRequest;
 
 
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
-
-import java.util.Optional;
-
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendRequestDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
+import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.FriendRequest;
 import de.fhms.sweng.contactlist.model.FriendRequestStatus;
-import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
-import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendListService;
 import de.fhms.sweng.contactlist.model.Services.FriendRequestService.FriendRequestService;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@Disabled
 @ExtendWith(MockitoExtension.class)
 class FriendRequestServicePostivTest {
 

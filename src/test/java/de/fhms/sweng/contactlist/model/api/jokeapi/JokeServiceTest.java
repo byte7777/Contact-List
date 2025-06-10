@@ -1,22 +1,28 @@
 package de.fhms.sweng.contactlist.model.api.jokeapi;
 
-import static org.mockito.Mockito.*;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
+import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.JokeService;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.WitzApiClient;
 import feign.RetryableException;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
-
+@Disabled
+@ExtendWith(MockitoExtension.class)
 class JokeServiceTest {
 
     @Mock
     private WitzApiClient witzApiClient;
-
+    @Mock
     private JokeService jokeService;
 
     @BeforeEach

@@ -3,6 +3,7 @@ package de.fhms.sweng.contactlist.model;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,6 +15,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
@@ -41,6 +43,11 @@ public class User {
     @OneToOne(cascade = CascadeType.ALL)
     private Address address;
 
+    @OneToMany( mappedBy = "sender", cascade = CascadeType.ALL)
+    private List<FriendRequest> friendReqeustSender;
+
+    @OneToMany( mappedBy = "receiver", cascade = CascadeType.ALL)
+    private List<FriendRequest> friendReqeustRecv;
     
     //primative attributes
 

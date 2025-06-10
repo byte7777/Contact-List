@@ -15,13 +15,14 @@ public class FriendRequest  {
     @GeneratedValue
     private int id;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     private User sender;
 
-    @ManyToOne(cascade = CascadeType.ALL)
+    @ManyToOne
     private User receiver;
 
     private LocalDateTime timeStamp;
+
     FriendRequestStatus friendRequestStatus;
 
     public FriendRequest() {}

@@ -21,6 +21,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
+import de.fhms.sweng.contactlist.outbound.AddressRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 
@@ -37,11 +38,15 @@ private ObjectMapper objectMapper;
 @Autowired
 private UserRepository userRepository;
 
+@Autowired
+private AddressRepository addressRepo;
+
 private String token;
 
     @BeforeEach
     void createAndLoginUser() throws Exception {
         //Schritt 0: alles löschen
+        addressRepo.deleteAll();
         userRepository.deleteAll();
 
         // Schritt 1: Benutzer anlegen

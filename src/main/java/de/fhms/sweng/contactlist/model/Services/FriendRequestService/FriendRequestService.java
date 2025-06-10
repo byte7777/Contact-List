@@ -128,6 +128,19 @@ public class FriendRequestService {
     }
 
     /**
+     *  //TODO
+     * @param sender
+     * @param receiver
+     */
+    /* public List<User> getAllFriendRequestForOneUser(int id) {
+
+        List<User> list = friendRequestRepository.getAllById(id);
+
+        return list;
+    } */
+
+
+    /**
      * Checks if a friendship or friend request already exists between two users and if there is already a Request.
      *
      * @param sender The sender user.

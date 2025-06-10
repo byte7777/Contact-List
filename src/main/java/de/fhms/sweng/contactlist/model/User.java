@@ -179,6 +179,9 @@ public class User {
         return this;
     }
     public FriendList getFriendList() {
+        if (friendList == null) {
+            friendList = new FriendList();
+        }
         return friendList;
     }
     public User setFriendList(FriendList friendList) {

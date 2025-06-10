@@ -5,14 +5,15 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.FriendList;
-import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.FriendList;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
@@ -21,7 +22,9 @@ import jakarta.annotation.Generated;
 public class ManageFriendListService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ManageFriendListService.class);
+    @Autowired
     private FriendListRepository friendListRepository;
+    @Autowired
     private UserRepository userRepository;
     
 
@@ -48,10 +51,11 @@ public class ManageFriendListService {
 
             //check if the friend is already in FriendList
             FriendList userFriendList = user.getFriendList();
+
             if (userFriendList.contains(newFriendEntity)) {
             throw new AlreadyInFriendListException("User is already in the friend list."); } //if the user is already in the friendList
 
-            //add friends from boths sides to the FriendList
+            //check friends from boths sides to the FriendList
            FriendList userFriendListFromFriend = newFriendEntity.getFriendList();
            if (userFriendListFromFriend.contains(user)) {
                throw new AlreadyInFriendListException("User is already in the friend list."); } //if the user is already in the friendList

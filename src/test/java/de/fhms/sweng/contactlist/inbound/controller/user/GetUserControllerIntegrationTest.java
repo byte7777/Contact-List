@@ -21,6 +21,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
+import de.fhms.sweng.contactlist.outbound.AddressRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @SpringBootTest
@@ -36,6 +37,9 @@ class GetUserControllerIntegrationTest {
     @Autowired
     private ObjectMapper objectMapper;
 
+    @Autowired
+    private AddressRepository addressRepo;
+
     private String jwt;
 
     private Integer userId;
@@ -44,6 +48,7 @@ class GetUserControllerIntegrationTest {
     void createAndLoginUser() throws Exception {
         //Schritt 0: alles sauber machen
         userRepository.deleteAll();
+        addressRepo.deleteAll();
         
         // Schritt 1: Benutzer anlegen
         RegisterDTO user = new RegisterDTO();

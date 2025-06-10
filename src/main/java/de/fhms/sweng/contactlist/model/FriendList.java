@@ -3,19 +3,14 @@ package de.fhms.sweng.contactlist.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import jakarta.annotation.Generated;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
-import jakarta.annotation.Generated;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.ElementCollection;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import org.springframework.data.crossstore.ChangeSetPersister.NotFoundException;
 
 @Entity
 public class FriendList {
@@ -73,6 +68,7 @@ public class FriendList {
     }
 
     public boolean contains(User user) {
+        if (user.getFriendList() == null) return false;
         return friendList.contains(user);
     }
 

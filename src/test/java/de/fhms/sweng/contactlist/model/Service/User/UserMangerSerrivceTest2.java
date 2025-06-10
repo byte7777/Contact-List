@@ -28,7 +28,7 @@ import de.fhms.sweng.contactlist.outbound.UserRepository;
 @SpringBootTest
 @AutoConfigureMockMvc
 //todo sctive profile test @ 
-class UserManagerServiceIntegrationTest {
+class UserMangerSerrivceTest2 {
 
     @Mock
     private UserRepository userRepository;

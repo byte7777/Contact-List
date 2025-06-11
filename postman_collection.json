@@ -1,27 +1,97 @@
 {
-	"info": {
-		"_postman_id": "4340aa4d-ccb2-4022-b5e7-5bfffa78353c",
-		"name": "postman_collection",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-	},
-	"item": [
-		{
-			"name": "DummyTest",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "www.fh-muenster.de",
-					"host": [
-						"www",
-						"fh-muenster",
-						"de"
-					]
-				},
-				"description": "Replace this test by your own test requests"
-			},
-			"response": []
-		}
-	],
-	"protocolProfileBehavior": {}
+  "info": {
+    "_postman_id": "4340aa4d-ccb2-4022-b5e7-5bfffa78353c",
+    "name": "postman_collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "DummyTest",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "www.fh-muenster.de",
+          "host": [
+            "www",
+            "fh-muenster",
+            "de"
+          ]
+        },
+        "description": "Replace this test by your own test requests"
+      },
+      "response": []
+    },
+    {
+      "name": "Register User",
+      "request": {
+        "auth": {
+          "type": "inherit"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\": \"Max\",\r\n    \"lastname\": \"Mustermann\",\r\n    \"email\": \"max.mustermann@example.com\",\r\n    \"password\": \"deinPasswort\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+          "protocol": "http",
+          "host": [
+            "sweng-sweng-team09-contatllist-usermanager",
+            "wi-k8s",
+            "fh-muenster",
+            "de"
+          ],
+          "path": [
+            "rest",
+            "users",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login User",
+      "request": {
+        "auth": {
+          "type": "inherit"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \r\n    \"email\": \"max.mustermann@example.com\",\r\n    \"password\": \"deinPasswort\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+          "protocol": "http",
+          "host": [
+            "sweng-sweng-team09-contatllist-usermanager",
+            "wi-k8s",
+            "fh-muenster",
+            "de"
+          ],
+          "path": [
+            "rest",
+            "users",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "protocolProfileBehavior": {}
 }

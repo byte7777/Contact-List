@@ -130,7 +130,7 @@ public class FriendRequestService {
     }
 
     /**
-     *  //TODO
+     *  //TODO 4 android app
      * @param sender
      * @param receiver
      */

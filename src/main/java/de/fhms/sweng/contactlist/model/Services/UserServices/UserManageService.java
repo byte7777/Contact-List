@@ -1,8 +1,6 @@
 package de.fhms.sweng.contactlist.model.Services.UserServices;
 
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.Map;
 
 import org.slf4j.Logger;
@@ -20,18 +18,18 @@ import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Address;
-import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxRepository;
+import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
-import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
 @Transactional
@@ -259,6 +257,7 @@ public class UserManageService {
     .setNumber(userEnitiy.getNumber())
     .setPassword(userEnitiy.getPassword()) 
     .setEmail(userEnitiy.getEmail())
+    .setRole(userEnitiy.getRole())
     .setNotes(userEnitiy.getNotes())
     .setRole(userEnitiy.getRole())                  
     .setPremiumUser(userEnitiy.isPremiumUser())  

@@ -22,7 +22,7 @@ spring:
                 virtual-host: qdfkkvux
  
   #repeat the rabbitmq credentials as follows when actuator health checks are active:
-    rabbitmq:
+rabbitmq:
     host: hawk.rmq.cloudamqp.com
     port: 5672
     username: qdfkkvux

@@ -17,8 +17,10 @@ import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
+import jakarta.transaction.Transactional;
 
 @Service
+@Transactional
 public class ManageFriendListService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(ManageFriendListService.class);

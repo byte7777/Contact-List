@@ -19,8 +19,10 @@ import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
+import jakarta.transaction.Transactional;
 
 @Service
+@Transactional
 public class UserUpdateService {
 
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());

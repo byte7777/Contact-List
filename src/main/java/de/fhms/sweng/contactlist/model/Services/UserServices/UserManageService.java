@@ -30,9 +30,11 @@ import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxRepository;
 import jakarta.annotation.Generated;
+import jakarta.transaction.Transactional;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @Service
+@Transactional
 public class UserManageService {
     
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());

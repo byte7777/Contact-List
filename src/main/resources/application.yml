@@ -20,9 +20,9 @@ spring:
                 username: qdfkkvux
                 password: Qjj708KiGHV8gKBaLjxyDA3mReAf-mfW
                 virtual-host: qdfkkvux
- 
-  #repeat the rabbitmq credentials as follows when actuator health checks are active:
-rabbitmq:
+
+  # repeat the rabbitmq credentials as follows when actuator health checks are active:
+  rabbitmq:
     host: hawk.rmq.cloudamqp.com
     port: 5672
     username: qdfkkvux

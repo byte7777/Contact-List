@@ -15,3 +15,8 @@ include:
     ref: main
     file: "sweng_ci_pipeline_2025.yml"
 
+postman-tests:
+  image: postman/newman:6.1.0-alpine
+  stage: test
+  script:
+    - for collection in src/test/resources/postman/*.json; do newman run "$collection" --insecure; done

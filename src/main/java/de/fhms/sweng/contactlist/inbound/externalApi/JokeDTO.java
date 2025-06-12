@@ -5,6 +5,8 @@ public class JokeDTO {
     private String text;
     private String language;
 
+    public JokeDTO() {}
+    
     // Standard-Getter & Setter
     public String getText() {
         return text;

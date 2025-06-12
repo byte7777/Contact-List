@@ -5,7 +5,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -57,7 +56,7 @@ public class UpdateUserController {
 
 
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
-    @PutMapping("update/birthday/{birthday:.+}")
+    @PutMapping("update/birthday/{birthday}")
     public UserDTO updateUserBirthday(Authentication authentication, @PathVariable String birthday) {
         CustomUserDetails userDetails = (CustomUserDetails) authentication.getPrincipal();
         int id = userDetails.getId();
@@ -73,7 +72,7 @@ public class UpdateUserController {
         return this.userService.updateNumberById(id, newNumber);
     }
 
-    //TODO soll man wirklich immer seine email ändern können?
+    //TODO soll man wirklich immer seine email ändern können? post man test fehlt auch noch !!
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("update/email/{newEmail}")
     public UserDTO updateUserEmail(Authentication authentication, @PathVariable String newEmail) {

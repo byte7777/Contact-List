@@ -5,93 +5,641 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
-    {
-      "name": "DummyTest",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "www.fh-muenster.de",
-          "host": [
-            "www",
-            "fh-muenster",
-            "de"
-          ]
-        },
-        "description": "Replace this test by your own test requests"
-      },
-      "response": []
-    },
-    {
-      "name": "Register User",
-      "request": {
-        "auth": {
-          "type": "inherit"
-        },
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"firstname\": \"Max\",\r\n    \"lastname\": \"Mustermann\",\r\n    \"email\": \"max.mustermann@example.com\",\r\n    \"password\": \"deinPasswort\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
-          "protocol": "http",
-          "host": [
-            "sweng-sweng-team09-contatllist-usermanager",
-            "wi-k8s",
-            "fh-muenster",
-            "de"
-          ],
-          "path": [
-            "rest",
-            "users",
-            "register"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Login User",
-      "request": {
-        "auth": {
-          "type": "inherit"
-        },
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{ \r\n    \"email\": \"max.mustermann@example.com\",\r\n    \"password\": \"deinPasswort\"\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          }
-        },
-        "url": {
-          "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
-          "protocol": "http",
-          "host": [
-            "sweng-sweng-team09-contatllist-usermanager",
-            "wi-k8s",
-            "fh-muenster",
-            "de"
-          ],
-          "path": [
-            "rest",
-            "users",
-            "login"
-          ]
-        }
-      },
-      "response": []
-    }
-  ],
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"firstname\": \"Max\",\r\n    \"lastname\": \"Mustermann\",\r\n    \"email\": \"max.mustermann@example.com\",\r\n    \"password\": \"deinPasswort\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+			"request": {
+				"auth": {
+					"type": "apikey",
+					"apikey": [
+						{
+							"key": "value",
+							"value": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTU2ODAzNywiZXhwIjoxNzQ5NTcxNjM3fQ.ZiquG3b_-5j1gPk9t38qrpfnZaXYOPm3XRp7DY5Sd2ckFxRvZGxMxQ8jjgmEYZBLdFezGfwNLO3QEaVrSS7sMZPTGeNfTFeIJvqHTPAKmQtiqVeQO3Mc4Ekh--xXRH9PehOwfAEJY-vV67KqyELVdKrnZY_3DNkFitQys-p_troVlAdLkQx23YAbxw6M8brr2Y3gKdBJhq33qIO6Y0CN_IFhUZmZTGjqZaFen9d748pvYyZ1qO57pJiGb4KaxeW7sbqc5sIyTeKbKxFZcEfj7m9LzXzGOHo8UDnjnPVlMQ-BEJvKscw4o4yAlme1AAt2zFLkoFRl-WlHCpRYX53mzQ",
+							"type": "string"
+						},
+						{
+							"key": "key",
+							"value": "Authentication",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authentication",
+						"value": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTU2ODAzNywiZXhwIjoxNzQ5NTcxNjM3fQ.ZiquG3b_-5j1gPk9t38qrpfnZaXYOPm3XRp7DY5Sd2ckFxRvZGxMxQ8jjgmEYZBLdFezGfwNLO3QEaVrSS7sMZPTGeNfTFeIJvqHTPAKmQtiqVeQO3Mc4Ekh--xXRH9PehOwfAEJY-vV67KqyELVdKrnZY_3DNkFitQys-p_troVlAdLkQx23YAbxw6M8brr2Y3gKdBJhq33qIO6Y0CN_IFhUZmZTGjqZaFen9d748pvYyZ1qO57pJiGb4KaxeW7sbqc5sIyTeKbKxFZcEfj7m9LzXzGOHo8UDnjnPVlMQ-BEJvKscw4o4yAlme1AAt2zFLkoFRl-WlHCpRYX53mzQ",
+						"name": "authentication",
+						"type": "text"
+					},
+					{
+						"key": "Cache-Control",
+						"value": "no-cache",
+						"name": "cache-control",
+						"type": "text"
+					},
+					{
+						"key": "Postman-Token",
+						"value": "<calculated when request is sent>",
+						"name": "postman-token",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"name": "content-type",
+						"type": "text"
+					},
+					{
+						"key": "Content-Length",
+						"value": "<calculated when request is sent>",
+						"name": "content-length",
+						"type": "text"
+					},
+					{
+						"key": "Host",
+						"value": "<calculated when request is sent>",
+						"name": "host",
+						"type": "text"
+					},
+					{
+						"key": "User-Agent",
+						"value": "PostmanRuntime/7.39.1",
+						"name": "user-agent",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "*/*",
+						"name": "accept",
+						"type": "text"
+					},
+					{
+						"key": "Accept-Encoding",
+						"value": "gzip, deflate, br",
+						"name": "accept-encoding",
+						"type": "text"
+					},
+					{
+						"key": "Connection",
+						"value": "keep-alive",
+						"name": "connection",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTY2MTU0NywiZXhwIjoxNzQ5NjY1MTQ3fQ.WTJaOMNBChqB2F14OSP9mxFSZX7TK7Tqsi5alVI1aDv9Nf9YcK3SPe8u9Jit8U11SL3UzClHVn_IIyz-9F89h0y-O33Ru56E7_wV49gViMWve1SwYnPEw8DwcaM1yhYxo6KuL_Ds6qZzpojbj7lMChmwj48sjzcOaxfr1UQ-oJALJLXGev61VkTyglmGlsMlRuZn-IqdD-ZB1sf4S72sK7DXgXoljA8NGTjTET1mljJ7Y6man9edrbC6bL95giu7t_fu5mSW9rFqiB4nxcTYmpO4veqBDpFtvku58GpEyhCKr4shz7U-Elz80cVQjgl14grDSU_TEkETkdDAIxNnfw",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"pw\": \"deinPasswort\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"change-pw",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{ \r\n    \"email\": \"max.mustermann@example.com\",\r\n    \"password\": \"deinPasswort\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+			"request": {
+				"auth": {
+					"type": "apikey"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Cache-Control",
+						"value": "no-cache",
+						"name": "cache-control",
+						"type": "text"
+					},
+					{
+						"key": "Postman-Token",
+						"value": "<calculated when request is sent>",
+						"name": "postman-token",
+						"type": "text"
+					},
+					{
+						"key": "Host",
+						"value": "<calculated when request is sent>",
+						"name": "host",
+						"type": "text"
+					},
+					{
+						"key": "User-Agent",
+						"value": "PostmanRuntime/7.39.1",
+						"name": "user-agent",
+						"type": "text"
+					},
+					{
+						"key": "Accept",
+						"value": "*/*",
+						"name": "accept",
+						"type": "text"
+					},
+					{
+						"key": "Accept-Encoding",
+						"value": "gzip, deflate, br",
+						"name": "accept-encoding",
+						"type": "text"
+					},
+					{
+						"key": "Connection",
+						"value": "keep-alive",
+						"name": "connection",
+						"type": "text"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTY2MTU0NywiZXhwIjoxNzQ5NjY1MTQ3fQ.WTJaOMNBChqB2F14OSP9mxFSZX7TK7Tqsi5alVI1aDv9Nf9YcK3SPe8u9Jit8U11SL3UzClHVn_IIyz-9F89h0y-O33Ru56E7_wV49gViMWve1SwYnPEw8DwcaM1yhYxo6KuL_Ds6qZzpojbj7lMChmwj48sjzcOaxfr1UQ-oJALJLXGev61VkTyglmGlsMlRuZn-IqdD-ZB1sf4S72sK7DXgXoljA8NGTjTET1mljJ7Y6man9edrbC6bL95giu7t_fu5mSW9rFqiB4nxcTYmpO4veqBDpFtvku58GpEyhCKr4shz7U-Elz80cVQjgl14grDSU_TEkETkdDAIxNnfw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"user",
+						"search",
+						"getOne",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/premium/",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTY2MTU0NywiZXhwIjoxNzQ5NjY1MTQ3fQ.WTJaOMNBChqB2F14OSP9mxFSZX7TK7Tqsi5alVI1aDv9Nf9YcK3SPe8u9Jit8U11SL3UzClHVn_IIyz-9F89h0y-O33Ru56E7_wV49gViMWve1SwYnPEw8DwcaM1yhYxo6KuL_Ds6qZzpojbj7lMChmwj48sjzcOaxfr1UQ-oJALJLXGev61VkTyglmGlsMlRuZn-IqdD-ZB1sf4S72sK7DXgXoljA8NGTjTET1mljJ7Y6man9edrbC6bL95giu7t_fu5mSW9rFqiB4nxcTYmpO4veqBDpFtvku58GpEyhCKr4shz7U-Elz80cVQjgl14grDSU_TEkETkdDAIxNnfw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/premium/",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"premium",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/firstname/neuer Name",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTczNDA5MywiZXhwIjoxNzQ5NzM3NjkzfQ.mMShgxImhtKlgPZFRb81NC2ewlVaYkHBwudRT-gZEUwET9krVDJgewvQb-EHYRxjSj2o0wFRPV-EhPwZRqUs-swq66GAJt1e8VSrLp8Z19cfdHMcssYRz_ut1t60-rCTTsasLkPo9cmefO0oKpU7Nc085VLXpvnpuXyGY-eAT6kOEQzMKCCZbVDxWE45x56htvh5m6FSqMY1-9vDwlNp9C3oDBHsjZsKYVqXFCoo8fw8cdDy-D219Pzx-j0NSNOwBcpxHrx9oxHLhc2sQvVjM9rdfgnbfdtUAiFtBoRfig3V2FxnUbP50524_RAmr7N3h0Wbv09BCnEmi_8e8PsD_w",
+						"type": "text"
+					},
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/firstname/neuer Name",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"update",
+						"firstname",
+						"neuer Name"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/lastname/neuer name",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTczNDA5MywiZXhwIjoxNzQ5NzM3NjkzfQ.mMShgxImhtKlgPZFRb81NC2ewlVaYkHBwudRT-gZEUwET9krVDJgewvQb-EHYRxjSj2o0wFRPV-EhPwZRqUs-swq66GAJt1e8VSrLp8Z19cfdHMcssYRz_ut1t60-rCTTsasLkPo9cmefO0oKpU7Nc085VLXpvnpuXyGY-eAT6kOEQzMKCCZbVDxWE45x56htvh5m6FSqMY1-9vDwlNp9C3oDBHsjZsKYVqXFCoo8fw8cdDy-D219Pzx-j0NSNOwBcpxHrx9oxHLhc2sQvVjM9rdfgnbfdtUAiFtBoRfig3V2FxnUbP50524_RAmr7N3h0Wbv09BCnEmi_8e8PsD_w",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/lastname/neuer name",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"update",
+						"lastname",
+						"neuer name"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/birthday/16.06.2003",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTczNDA5MywiZXhwIjoxNzQ5NzM3NjkzfQ.mMShgxImhtKlgPZFRb81NC2ewlVaYkHBwudRT-gZEUwET9krVDJgewvQb-EHYRxjSj2o0wFRPV-EhPwZRqUs-swq66GAJt1e8VSrLp8Z19cfdHMcssYRz_ut1t60-rCTTsasLkPo9cmefO0oKpU7Nc085VLXpvnpuXyGY-eAT6kOEQzMKCCZbVDxWE45x56htvh5m6FSqMY1-9vDwlNp9C3oDBHsjZsKYVqXFCoo8fw8cdDy-D219Pzx-j0NSNOwBcpxHrx9oxHLhc2sQvVjM9rdfgnbfdtUAiFtBoRfig3V2FxnUbP50524_RAmr7N3h0Wbv09BCnEmi_8e8PsD_w",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/birthday/16.06.2003",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"update",
+						"birthday",
+						"16.06.2003"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/age/21",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTczNDA5MywiZXhwIjoxNzQ5NzM3NjkzfQ.mMShgxImhtKlgPZFRb81NC2ewlVaYkHBwudRT-gZEUwET9krVDJgewvQb-EHYRxjSj2o0wFRPV-EhPwZRqUs-swq66GAJt1e8VSrLp8Z19cfdHMcssYRz_ut1t60-rCTTsasLkPo9cmefO0oKpU7Nc085VLXpvnpuXyGY-eAT6kOEQzMKCCZbVDxWE45x56htvh5m6FSqMY1-9vDwlNp9C3oDBHsjZsKYVqXFCoo8fw8cdDy-D219Pzx-j0NSNOwBcpxHrx9oxHLhc2sQvVjM9rdfgnbfdtUAiFtBoRfig3V2FxnUbP50524_RAmr7N3h0Wbv09BCnEmi_8e8PsD_w",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/age/21",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"update",
+						"age",
+						"21"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/number/869586274",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTczNDA5MywiZXhwIjoxNzQ5NzM3NjkzfQ.mMShgxImhtKlgPZFRb81NC2ewlVaYkHBwudRT-gZEUwET9krVDJgewvQb-EHYRxjSj2o0wFRPV-EhPwZRqUs-swq66GAJt1e8VSrLp8Z19cfdHMcssYRz_ut1t60-rCTTsasLkPo9cmefO0oKpU7Nc085VLXpvnpuXyGY-eAT6kOEQzMKCCZbVDxWE45x56htvh5m6FSqMY1-9vDwlNp9C3oDBHsjZsKYVqXFCoo8fw8cdDy-D219Pzx-j0NSNOwBcpxHrx9oxHLhc2sQvVjM9rdfgnbfdtUAiFtBoRfig3V2FxnUbP50524_RAmr7N3h0Wbv09BCnEmi_8e8PsD_w",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/number/869586274",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"update",
+						"number",
+						"869586274"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/notes/neue notes ",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTczNDA5MywiZXhwIjoxNzQ5NzM3NjkzfQ.mMShgxImhtKlgPZFRb81NC2ewlVaYkHBwudRT-gZEUwET9krVDJgewvQb-EHYRxjSj2o0wFRPV-EhPwZRqUs-swq66GAJt1e8VSrLp8Z19cfdHMcssYRz_ut1t60-rCTTsasLkPo9cmefO0oKpU7Nc085VLXpvnpuXyGY-eAT6kOEQzMKCCZbVDxWE45x56htvh5m6FSqMY1-9vDwlNp9C3oDBHsjZsKYVqXFCoo8fw8cdDy-D219Pzx-j0NSNOwBcpxHrx9oxHLhc2sQvVjM9rdfgnbfdtUAiFtBoRfig3V2FxnUbP50524_RAmr7N3h0Wbv09BCnEmi_8e8PsD_w",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/notes/neue notes ",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"users",
+						"update",
+						"notes",
+						"neue notes "
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTczNTg2NCwiZXhwIjoxNzQ5NzM5NDY0fQ.Ibuilwfk8dS23UPp-ySnr-U5_oB2MqlyxvarD9QVURQHxm-GM5LKDxpKRcNTj1zVz_6xQnbiLoJ1LaVLIhXrySIEdlEUOok593-z2-BWHviUFcbLDOlgkUqC1rOBN5i0WME3bnLsXopKfSfJ9akpluiVDeiqeKIQCGs0TSrSQhVOH_NEg12EpKBX_HnjD92aTxxyJLuOuDww7783fVJaF53VP4NTk3tGvLcuvDuboiAGo_mbvKau7RVfzp1kXFElBxByNuK-xajSm2aH5gs4jeYvQ3PGmOHxqJg9Xi-aI7E7a_p-AGAKTmpB1h8IlKS_-9YeYPSocL_3UJ4LOLmpQg",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"user",
+						"search",
+						"getOne",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTczNTg2NCwiZXhwIjoxNzQ5NzM5NDY0fQ.Ibuilwfk8dS23UPp-ySnr-U5_oB2MqlyxvarD9QVURQHxm-GM5LKDxpKRcNTj1zVz_6xQnbiLoJ1LaVLIhXrySIEdlEUOok593-z2-BWHviUFcbLDOlgkUqC1rOBN5i0WME3bnLsXopKfSfJ9akpluiVDeiqeKIQCGs0TSrSQhVOH_NEg12EpKBX_HnjD92aTxxyJLuOuDww7783fVJaF53VP4NTk3tGvLcuvDuboiAGo_mbvKau7RVfzp1kXFElBxByNuK-xajSm2aH5gs4jeYvQ3PGmOHxqJg9Xi-aI7E7a_p-AGAKTmpB1h8IlKS_-9YeYPSocL_3UJ4LOLmpQg",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"user",
+						"search",
+						"get",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress?=",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTczNTg2NCwiZXhwIjoxNzQ5NzM5NDY0fQ.Ibuilwfk8dS23UPp-ySnr-U5_oB2MqlyxvarD9QVURQHxm-GM5LKDxpKRcNTj1zVz_6xQnbiLoJ1LaVLIhXrySIEdlEUOok593-z2-BWHviUFcbLDOlgkUqC1rOBN5i0WME3bnLsXopKfSfJ9akpluiVDeiqeKIQCGs0TSrSQhVOH_NEg12EpKBX_HnjD92aTxxyJLuOuDww7783fVJaF53VP4NTk3tGvLcuvDuboiAGo_mbvKau7RVfzp1kXFElBxByNuK-xajSm2aH5gs4jeYvQ3PGmOHxqJg9Xi-aI7E7a_p-AGAKTmpB1h8IlKS_-9YeYPSocL_3UJ4LOLmpQg",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress?=",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"user",
+						"search",
+						"adress"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": ""
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/1",
+			"request": {
+				"auth": {
+					"type": "inherit"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/1",
+					"protocol": "http",
+					"host": [
+						"sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"user",
+						"search",
+						"getSimpleUser",
+						"1"
+					]
+				}
+			},
+			"response": []
+		}
+	],
   "protocolProfileBehavior": {}
 }

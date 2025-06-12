@@ -35,8 +35,8 @@ public class WitzApiClientFallbackImpl implements WitzApiClient {
     public JokeDTO getRandomJoke() {
         logger.warn("Fallback triggered for getRandomJoke due to: {}", cause != null ? cause.getMessage() : "Unknown error");
         JokeDTO fallbackJoke = new JokeDTO();
-        fallbackJoke.setFact("Chuck Norris kann eine NullPointerException dereferenzieren.");
-        logger.info("Returning fallback joke: {}", fallbackJoke.getFact());
+        fallbackJoke.setText("Chuck Norris kann eine NullPointerException dereferenzieren.");
+        logger.info("Returning fallback joke: {}", fallbackJoke.getText());
         return fallbackJoke;
     }
 }

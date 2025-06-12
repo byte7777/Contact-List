@@ -47,7 +47,7 @@ public class JokeService {
             logger.error("Failed to fetch a joke from the API: {}", e.getMessage());
             throw e;
         }
-        String result = joke != null ? joke.getFact() : "Kein Witz gefunden!";
+        String result = joke != null ? joke.getText() : "Kein Witz gefunden!";
         logger.info("Fetched joke: {}", result);
         return result;
     }

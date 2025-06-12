@@ -4,7 +4,7 @@ public class JokeDTO {
     
     
         private int id;
-        private String fact;
+        private String text	;
         private String created_at;
     
         // Getter & Setter
@@ -16,12 +16,12 @@ public class JokeDTO {
             this.id = id; 
         }
     
-        public String getFact(){ 
-        return fact; 
+        public String getText(){ 
+        return text	; 
         }
 
-        public void setFact(String fact){ 
-        this.fact = fact; 
+        public void setText(String fact){ 
+        this.text = fact; 
         }
     
         public String getCreated_at() { 

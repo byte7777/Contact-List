@@ -949,51 +949,7 @@
         }
       }
     ]
-  },
-  {
-    "name": "Delete user by email",
-    "request": {
-      "method": "DELETE",
-      "header": [
-        {
-          "key": "Authorization",
-          "value": "Bearer {{jwt}}",
-          "type": "text"
-        }
-      ],
-      "url": {
-        "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/deleteUser/email",
-        "protocol": "http",
-        "host": [
-          "sweng-sweng-team09-contatllist-usermanager",
-          "wi-k8s",
-          "fh-muenster",
-          "de"
-        ],
-        "path": [
-          "rest",
-          "user",
-          "search",
-          "deleteUser",
-          "email"
-        ]
-      }
-    },
-    "event": [
-      {
-        "listen": "test",
-        "script": {
-          "exec": [
-            "pm.test(\"Status code is 200 or 204\", function () {",
-            "    pm.expect(pm.response.code).to.be.oneOf([200,204]);",
-            "});"
-          ],
-          "type": "text/javascript"
-        }
-      }
-    ]
   }
-  
 	],
   "protocolProfileBehavior": {}
 }

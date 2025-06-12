@@ -639,7 +639,230 @@
 				}
 			},
 			"response": []
-		}
+		},
+		{
+    "name": "Admin - Get User by ID",
+    "request": {
+      "method": "GET",
+      "header": [
+        {
+          "key": "Authorization",
+          "value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlkIjoxLCJpYXQiOjE3NDk3Mzc2MDYsImV4cCI6MTc0OTc0MTIwNn0.oJKX3tYYXdj5ffa91RQCrgjqJhrysDfiqc72K321w5b9PBzYuUvjh-MNWtmMXw7CvBzn6YT-ImMyRoChQNO9GvXRK4dwmxkNw0jxncWDA5EvfrAK1L0ttrbDO7F7JI6YUTOHozixa96kUB0fwCbnLyZOrE2Vz_xmxUORKtLtdk42YzCOq_a3qOjlJg8nQU0fkaKDPYcVi3E-5HnMjoneB-bUwn3ufy2X2jK5PKodcLuiCK40EhenGGGaYEbhWjlupeHQrCeNGxdeF4xSwB3Jk6JPpsEXuxWuWZYvWE8yHhQndxcKYfIsvCTKUIgnEV18j9pFp3tv9ZkPnftOxwSBUg",
+          "type": "text"
+        }
+      ],
+      "url": {
+        "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/getOne/1",
+        "protocol": "http",
+        "host": [
+          "sweng-sweng-team09-contatllist-usermanager",
+          "wi-k8s",
+          "fh-muenster",
+          "de"
+        ],
+        "path": [
+          "rest",
+          "user",
+          "search",
+          "admin",
+          "getOne",
+          "1"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Admin - Get Address by User ID",
+    "request": {
+      "method": "GET",
+      "header": [
+        {
+          "key": "Authorization",
+          "value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlkIjoxLCJpYXQiOjE3NDk3Mzc2MDYsImV4cCI6MTc0OTc0MTIwNn0.oJKX3tYYXdj5ffa91RQCrgjqJhrysDfiqc72K321w5b9PBzYuUvjh-MNWtmMXw7CvBzn6YT-ImMyRoChQNO9GvXRK4dwmxkNw0jxncWDA5EvfrAK1L0ttrbDO7F7JI6YUTOHozixa96kUB0fwCbnLyZOrE2Vz_xmxUORKtLtdk42YzCOq_a3qOjlJg8nQU0fkaKDPYcVi3E-5HnMjoneB-bUwn3ufy2X2jK5PKodcLuiCK40EhenGGGaYEbhWjlupeHQrCeNGxdeF4xSwB3Jk6JPpsEXuxWuWZYvWE8yHhQndxcKYfIsvCTKUIgnEV18j9pFp3tv9ZkPnftOxwSBUg",
+          "type": "text"
+        }
+      ],
+      "url": {
+        "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/address/get/1",
+        "protocol": "http",
+        "host": [
+          "sweng-sweng-team09-contatllist-usermanager",
+          "wi-k8s",
+          "fh-muenster",
+          "de"
+        ],
+        "path": [
+          "rest",
+          "user",
+          "search",
+          "admin",
+          "address",
+          "get",
+          "1"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Admin - Get Users by First Name",
+    "request": {
+      "method": "GET",
+      "header": [
+        {
+          "key": "Authorization",
+          "value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlkIjoxLCJpYXQiOjE3NDk3Mzc2MDYsImV4cCI6MTc0OTc0MTIwNn0.oJKX3tYYXdj5ffa91RQCrgjqJhrysDfiqc72K321w5b9PBzYuUvjh-MNWtmMXw7CvBzn6YT-ImMyRoChQNO9GvXRK4dwmxkNw0jxncWDA5EvfrAK1L0ttrbDO7F7JI6YUTOHozixa96kUB0fwCbnLyZOrE2Vz_xmxUORKtLtdk42YzCOq_a3qOjlJg8nQU0fkaKDPYcVi3E-5HnMjoneB-bUwn3ufy2X2jK5PKodcLuiCK40EhenGGGaYEbhWjlupeHQrCeNGxdeF4xSwB3Jk6JPpsEXuxWuWZYvWE8yHhQndxcKYfIsvCTKUIgnEV18j9pFp3tv9ZkPnftOxwSBUg",
+          "type": "text"
+        }
+      ],
+      "url": {
+        "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/firstname/Max",
+        "protocol": "http",
+        "host": [
+          "sweng-sweng-team09-contatllist-usermanager",
+          "wi-k8s",
+          "fh-muenster",
+          "de"
+        ],
+        "path": [
+          "rest",
+          "user",
+          "search",
+          "admin",
+          "all",
+          "firstname",
+          "Max"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Admin - Get Users by Last Name",
+    "request": {
+      "method": "GET",
+      "header": [
+        {
+          "key": "Authorization",
+          "value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlkIjoxLCJpYXQiOjE3NDk3Mzc2MDYsImV4cCI6MTc0OTc0MTIwNn0.oJKX3tYYXdj5ffa91RQCrgjqJhrysDfiqc72K321w5b9PBzYuUvjh-MNWtmMXw7CvBzn6YT-ImMyRoChQNO9GvXRK4dwmxkNw0jxncWDA5EvfrAK1L0ttrbDO7F7JI6YUTOHozixa96kUB0fwCbnLyZOrE2Vz_xmxUORKtLtdk42YzCOq_a3qOjlJg8nQU0fkaKDPYcVi3E-5HnMjoneB-bUwn3ufy2X2jK5PKodcLuiCK40EhenGGGaYEbhWjlupeHQrCeNGxdeF4xSwB3Jk6JPpsEXuxWuWZYvWE8yHhQndxcKYfIsvCTKUIgnEV18j9pFp3tv9ZkPnftOxwSBUg",
+          "type": "text"
+        }
+      ],
+      "url": {
+        "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/lastname/Mustermann",
+        "protocol": "http",
+        "host": [
+          "sweng-sweng-team09-contatllist-usermanager",
+          "wi-k8s",
+          "fh-muenster",
+          "de"
+        ],
+        "path": [
+          "rest",
+          "user",
+          "search",
+          "admin",
+          "all",
+          "lastname",
+          "Mustermann"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Admin - Get Users by Age",
+    "request": {
+      "method": "GET",
+      "header": [
+        {
+          "key": "Authorization",
+          "value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlkIjoxLCJpYXQiOjE3NDk3Mzc2MDYsImV4cCI6MTc0OTc0MTIwNn0.oJKX3tYYXdj5ffa91RQCrgjqJhrysDfiqc72K321w5b9PBzYuUvjh-MNWtmMXw7CvBzn6YT-ImMyRoChQNO9GvXRK4dwmxkNw0jxncWDA5EvfrAK1L0ttrbDO7F7JI6YUTOHozixa96kUB0fwCbnLyZOrE2Vz_xmxUORKtLtdk42YzCOq_a3qOjlJg8nQU0fkaKDPYcVi3E-5HnMjoneB-bUwn3ufy2X2jK5PKodcLuiCK40EhenGGGaYEbhWjlupeHQrCeNGxdeF4xSwB3Jk6JPpsEXuxWuWZYvWE8yHhQndxcKYfIsvCTKUIgnEV18j9pFp3tv9ZkPnftOxwSBUg",
+          "type": "text"
+        }
+      ],
+      "url": {
+        "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/age/22",
+        "protocol": "http",
+        "host": [
+          "sweng-sweng-team09-contatllist-usermanager",
+          "wi-k8s",
+          "fh-muenster",
+          "de"
+        ],
+        "path": [
+          "rest",
+          "user",
+          "search",
+          "admin",
+          "all",
+          "age",
+          "22"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Admin - Get Users by Birthday",
+    "request": {
+      "method": "GET",
+      "header": [
+        {
+          "key": "Authorization",
+          "value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlkIjoxLCJpYXQiOjE3NDk3Mzc2MDYsImV4cCI6MTc0OTc0MTIwNn0.oJKX3tYYXdj5ffa91RQCrgjqJhrysDfiqc72K321w5b9PBzYuUvjh-MNWtmMXw7CvBzn6YT-ImMyRoChQNO9GvXRK4dwmxkNw0jxncWDA5EvfrAK1L0ttrbDO7F7JI6YUTOHozixa96kUB0fwCbnLyZOrE2Vz_xmxUORKtLtdk42YzCOq_a3qOjlJg8nQU0fkaKDPYcVi3E-5HnMjoneB-bUwn3ufy2X2jK5PKodcLuiCK40EhenGGGaYEbhWjlupeHQrCeNGxdeF4xSwB3Jk6JPpsEXuxWuWZYvWE8yHhQndxcKYfIsvCTKUIgnEV18j9pFp3tv9ZkPnftOxwSBUg",
+          "type": "text"
+        }
+      ],
+      "url": {
+        "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/birthday/2000-01-01",
+        "protocol": "http",
+        "host": [
+          "sweng-sweng-team09-contatllist-usermanager",
+          "wi-k8s",
+          "fh-muenster",
+          "de"
+        ],
+        "path": [
+          "rest",
+          "user",
+          "search",
+          "admin",
+          "all",
+          "birthday",
+          "2000-01-01"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Admin - Get Users by Number",
+    "request": {
+      "method": "GET",
+      "header": [
+        {
+          "key": "Authorization",
+          "value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJBRE1JTiIsImlkIjoxLCJpYXQiOjE3NDk3Mzc2MDYsImV4cCI6MTc0OTc0MTIwNn0.oJKX3tYYXdj5ffa91RQCrgjqJhrysDfiqc72K321w5b9PBzYuUvjh-MNWtmMXw7CvBzn6YT-ImMyRoChQNO9GvXRK4dwmxkNw0jxncWDA5EvfrAK1L0ttrbDO7F7JI6YUTOHozixa96kUB0fwCbnLyZOrE2Vz_xmxUORKtLtdk42YzCOq_a3qOjlJg8nQU0fkaKDPYcVi3E-5HnMjoneB-bUwn3ufy2X2jK5PKodcLuiCK40EhenGGGaYEbhWjlupeHQrCeNGxdeF4xSwB3Jk6JPpsEXuxWuWZYvWE8yHhQndxcKYfIsvCTKUIgnEV18j9pFp3tv9ZkPnftOxwSBUg",
+          "type": "text"
+        }
+      ],
+      "url": {
+        "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/number/015123456789",
+        "protocol": "http",
+        "host": [
+          "sweng-sweng-team09-contatllist-usermanager",
+          "wi-k8s",
+          "fh-muenster",
+          "de"
+        ],
+        "path": [
+          "rest",
+          "user",
+          "search",
+          "admin",
+          "all",
+          "number",
+          "015123456789"
+        ]
+      }
+    }
+  }
 	],
   "protocolProfileBehavior": {}
 }

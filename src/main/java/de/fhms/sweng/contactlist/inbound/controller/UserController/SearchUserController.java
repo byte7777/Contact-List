@@ -34,7 +34,7 @@ public class SearchUserController {
 
     //single User 
     
-    @PreAuthorize("((hasAuthority('ROLE_USER')  isAuthenticated()) or hasAuthority('ROLE_ADMIN'))") //or hasAuthority('ADMIN')")
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))") //or hasAuthority('ADMIN')")
     @GetMapping("/getOne/")
     public UserDTO findUserById(Authentication authorization) { //@RequestHeader String Authorization
        CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();

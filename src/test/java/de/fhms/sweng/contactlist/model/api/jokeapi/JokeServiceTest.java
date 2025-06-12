@@ -35,7 +35,7 @@ class JokeServiceTest {
     void testGetRandomJokeSuccess() {
         // Arrange
         JokeDTO mockJoke = new JokeDTO();
-        mockJoke.setFact("Warum können Geister so schlecht lügen? Weil man durch sie hindurchsieht!");
+        mockJoke.setText("Warum können Geister so schlecht lügen? Weil man durch sie hindurchsieht!");
         when(witzApiClient.getRandomJoke()).thenReturn(mockJoke);
 
         // Act

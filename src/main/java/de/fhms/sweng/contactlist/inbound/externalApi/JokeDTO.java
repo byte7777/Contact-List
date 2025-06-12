@@ -1,35 +1,25 @@
 package de.fhms.sweng.contactlist.inbound.externalApi;
 
 public class JokeDTO {
-    
-    
-        private int id;
-        private String text	;
-        private String created_at;
-    
-        // Getter & Setter
-        public int getId(){ 
-            return id; 
-        }
 
-        public void setId(int id){ 
-            this.id = id; 
-        }
-    
-        public String getText(){ 
-        return text	; 
-        }
+    private String text;
+    private String language;
 
-        public void setText(String fact){ 
-        this.text = fact; 
-        }
-    
-        public String getCreated_at() { 
-        return created_at; 
-        }
+    // Standard-Getter & Setter
+    public String getText() {
+        return text;
+    }
 
-        public void setCreated_at(String created_at){ 
-        this.created_at = created_at; 
-        }
+    public void setText(String text) {
+        this.text = text;
+    }
 
+    public String getLanguage() {
+        return language;
+    }
+
+    public void setLanguage(String language) {
+        this.language = language;
+    }
 }
+

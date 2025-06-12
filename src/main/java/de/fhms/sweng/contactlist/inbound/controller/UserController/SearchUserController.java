@@ -58,8 +58,8 @@ public class SearchUserController {
         return addressService.getAddressById(id);
     }
 
-    @GetMapping("/getSimpleUser")
-     public SimpleUserDTO findSimpleUserById(int id) { //@RequestHeader String Authorization
+    @GetMapping("/getSimpleUser/{id}")
+     public SimpleUserDTO findSimpleUserById(@PathVariable int id) { //@RequestHeader String Authorization
         return userGetService.getSimpleUserById(id);
     }
 

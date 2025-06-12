@@ -25,6 +25,6 @@ public interface WitzApiClient {
      *
      * @return a {@link JokeDTO} containing the joke details
      */
-    @GetMapping("/api/fact")
+    @GetMapping("/api/joke")
     JokeDTO getRandomJoke();
 }

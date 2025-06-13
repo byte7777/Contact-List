@@ -13,7 +13,8 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 public class JwtFilter extends OncePerRequestFilter {
-
+    
+    @Autowired
     private final JwtValidator jwtValidator;
 
     public JwtFilter(JwtValidator jwtValidator) {

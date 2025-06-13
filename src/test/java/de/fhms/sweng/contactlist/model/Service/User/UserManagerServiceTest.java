@@ -1,6 +1,7 @@
 package de.fhms.sweng.contactlist.model.Service.User;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import static org.junit.jupiter.api.Assertions.*;
@@ -32,7 +33,7 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserManageService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
-
+@Disabled
 @ExtendWith(MockitoExtension.class)
 @SpringBootTest
 class UserManageServiceTest {

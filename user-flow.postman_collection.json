@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "abcd1234-1234-5678-90ab-abcdef123456",
+    "name": "User Registration & Login Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register User",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "const rand = Math.floor(Math.random() * 100000);",
+              "pm.environment.set(\"reg_email\", `testuser${rand}@mail.de`);",
+              "pm.environment.set(\"reg_password\", \"Geheim123!\");"
+            ],
+            "type": "text/javascript"
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Speichere das JWT direkt aus der Response (ist einfach nur der Token-String)",
+              "pm.environment.set(\"jwt_token\", pm.response.text());"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "register"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"Max\",\n  \"lastname\": \"Mustermann\",\n  \"email\": \"{{reg_email}}\",\n  \"password\": \"{{reg_password}}\",\n  \"number\": \"+49123456789\",\n  \"birthday\": \"01.01.1990\",\n  \"age\": 25\n}"
+        }
+      }
+    },
+    {
+      "name": "Login User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "// Speichere das JWT aus Login erneut (sollte identisch sein, aber gut als Test)",
+              "pm.environment.set(\"jwt_token\", pm.response.text());"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de//rest/users/login",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{reg_email}}\",\n  \"password\": \"{{reg_password}}\"\n}"
+        }
+      }
+    }
+  ],
+  "event": []
+}

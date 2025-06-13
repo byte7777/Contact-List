@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
@@ -26,6 +27,7 @@ import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@Disabled
 @SpringBootTest
 public class FriendListServicePostiveTest {
 

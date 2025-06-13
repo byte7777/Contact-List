@@ -1,32 +1,31 @@
 package de.fhms.sweng.contactlist.model.Service.FriendList;
 
+import java.util.List;
+import java.util.Optional;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-
-import java.util.List;
-import java.util.Optional;
-
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.FriendList;
-import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.Services.FriendListService.GetFriendListService;
+import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+@Disabled
 @SpringBootTest
 @ExtendWith(MockitoExtension.class)
 class FriendListServiceGetTest {

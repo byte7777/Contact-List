@@ -9,13 +9,16 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import de.fhms.sweng.contactlist.inbound.dto.SimpleUserDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
+import jakarta.transaction.Transactional;
 
 @Service
+@Transactional
 public class UserGetService {
 
      private final Logger LOGGER = LoggerFactory.getLogger(getClass());
@@ -76,7 +79,24 @@ public class UserGetService {
        
        return createUserDTO(user);
     }
+
+    /**
+     * 
+     */
+    public SimpleUserDTO getSimpleUserById(int id) {
+         LOGGER.trace("Started getBrithdayById for user ID {}", id);
+
+        LOGGER.info("Attempting to search user with ID {} inside the db", id);        
+        User user = userRepository.findById(id)
+        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: " + id));
     
+        String email = user.getEmail();
+        if (email == null) throw new NotFoundException("Email was not found inside the DB");
+        LOGGER.info("GET-Request of email of the User successful with ID {}", id);
+        return createSimpleUserDTO(user);
+    }
+
+
     /**
      * Retrieves the Email of a user by their ID.
      *
@@ -270,6 +290,19 @@ public class UserGetService {
         .setPassword(userEnitiy.getPassword()) 
         .setEmail(userEnitiy.getEmail())
         .setNotes(userEnitiy.getNotes()); 
+    }
+
+    private SimpleUserDTO createSimpleUserDTO(User user) {
+        SimpleUserDTO dto = new SimpleUserDTO();
+        dto.setId(user.getId());
+        dto.setFirstname(user.getFirstname());
+        dto.setLastname(user.getLastname());
+        dto.setAge(user.getAge());
+        dto.setBirthday(user.getBirthday());
+        dto.setNumber(user.getNumber());
+        dto.setEmail(user.getEmail());
+        dto.setNotes(user.getNotes()); 
+        return dto;
     }
 
 

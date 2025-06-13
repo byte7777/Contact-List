@@ -10,8 +10,10 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
 import jakarta.annotation.Generated;
+import jakarta.transaction.Transactional;
 
 @Service
+@Transactional
 public class UpdateAddressService {
     
      private final Logger LOGGER = LoggerFactory.getLogger(getClass());

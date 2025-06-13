@@ -1,8 +1,10 @@
 package de.fhms.sweng.contactlist.inbound.controller.user;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import static org.mockito.Mockito.when;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -15,15 +17,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.print;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
-import de.fhms.sweng.contactlist.model.Services.UserServices.UserUpdateService;
+import de.fhms.sweng.contactlist.outbound.AddressRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 
@@ -35,22 +33,20 @@ public class UpdateUserControllerIntegrationTest {
 private MockMvc mockMvc;
 
 @Autowired
-private JwtValidator jwtValidator;
-
-@Autowired
-private UserUpdateService userService;
-
-@Autowired
 private ObjectMapper objectMapper;
 
 @Autowired
 private UserRepository userRepository;
+
+@Autowired
+private AddressRepository addressRepo;
 
 private String token;
 
     @BeforeEach
     void createAndLoginUser() throws Exception {
         //Schritt 0: alles löschen
+        addressRepo.deleteAll();
         userRepository.deleteAll();
 
         // Schritt 1: Benutzer anlegen

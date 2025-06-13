@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 import de.fhms.sweng.contactlist.inbound.Security.CustomUserDetails;
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
+import de.fhms.sweng.contactlist.inbound.dto.SimpleUserDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.AddressService.ManageAddressService;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
@@ -57,6 +58,11 @@ public class SearchUserController {
         return addressService.getAddressById(id);
     }
 
+    @GetMapping("/getSimpleUser/{id}")
+     public SimpleUserDTO findSimpleUserById(@PathVariable int id) { //@RequestHeader String Authorization
+        return userGetService.getSimpleUserById(id);
+    }
+
     //admin site //admin site //admin site //admin site //admin site //admin site //admin site 
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
@@ -64,6 +70,7 @@ public class SearchUserController {
     public UserDTO findUserByIdAdmin(@PathVariable int id) { //@RequestHeader String Authorization
       return userGetService.getOneUserById(id);
     }
+            //TODO FÜG 2 ENDPUNKTE hinzu wo man eine versimplete DTO bekommt mit allen user infos nur ohne dtos und einen weiteren wo man wenn man die admin rolle hat auch dann den kompellten user bekommt
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/admin/address/get/{id}")

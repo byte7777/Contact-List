@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.model;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
@@ -21,6 +22,7 @@ public class FriendRequest  {
     private User receiver;
 
     private LocalDateTime timeStamp;
+
     FriendRequestStatus friendRequestStatus;
 
     public FriendRequest() {}

@@ -1,18 +1,6 @@
 package de.fhms.sweng.contactlist.inbound.controller.FriendReq;
 
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
-import de.fhms.sweng.contactlist.inbound.dto.FriendRequestDTO;
-import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
-import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
-import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.FriendRequest;
-import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Services.FriendRequestService.FriendRequestService;
-import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
-import de.fhms.sweng.contactlist.outbound.UserRepository;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,10 +10,21 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import de.fhms.sweng.contactlist.inbound.dto.FriendRequestDTO;
+import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
+import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
+import de.fhms.sweng.contactlist.model.Services.FriendRequestService.FriendRequestService;
+import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.outbound.FriendListRepository;
+import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
+import de.fhms.sweng.contactlist.outbound.UserRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -46,6 +45,9 @@ class FriendRequestControllerIntegrationTest {
     @Autowired
     private FriendRequestRepository friendRequestRepo;
 
+    @Autowired
+    private FriendListRepository friendListRepository;
+
     private User senderUser;
     private User receiverUser;
     private String userJwt;
@@ -53,6 +55,7 @@ class FriendRequestControllerIntegrationTest {
     @BeforeEach
     void setUp() throws Exception {
     friendRequestRepo.deleteAll();
+    friendListRepository.deleteAll();
     userRepository.deleteAll();
 
     // Sender registrieren
@@ -130,7 +133,7 @@ class FriendRequestControllerIntegrationTest {
         // Ggf. im Repo prüfen, ob gelöscht etc.
     }
 
-   /*  @Test //TODO //TODO !!
+  @Test //TODO //TODO !!
     void acceptFriendRequest_shouldWork() throws Exception {
         //zuerst Anfrage senden
         FriendRequestDTO friendRequestDTO = friendRequestService.sendFriendRequest(senderUser.getId(), receiverUser.getId());
@@ -139,26 +142,8 @@ class FriendRequestControllerIntegrationTest {
                     .header(HttpHeaders.AUTHORIZATION, "Bearer " + userJwt)
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(friendRequestDTO)))
-                .andExpect(status().isOk());
-              //  .andExpect(jsonPath("$.friendRequestStatus").value("ACCEPTED"));
-    }*/
-
-  /*   private FriendRequestDTO sendFriendRequest() throws Exception {
-        UserDTO senderDTO = new UserDTO(senderUser.getId(), senderUser.getFirstname(), null);
-        UserDTO receiverDTO = new UserDTO(receiverUser.getId(), receiverUser.getFirstname(), null);
-
-        var requestBody = new Object() {
-            public UserDTO sender = senderDTO;
-            public UserDTO receiver = receiverDTO;
-        };
-
-        var mvcResult = mockMvc.perform(put("/friendrequest/add")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(requestBody)))
                 .andExpect(status().isOk())
-                .andReturn();
+                .andExpect(jsonPath("$.friendRequestStatus").value("ACCEPTED"));
+    }
 
-        String json = mvcResult.getResponse().getContentAsString();
-        return objectMapper.readValue(json, FriendRequestDTO.class);
-    } */ //TODO
 }

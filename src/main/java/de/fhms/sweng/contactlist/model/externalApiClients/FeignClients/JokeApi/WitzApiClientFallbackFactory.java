@@ -46,8 +46,8 @@ public class WitzApiClientFallbackFactory implements FallbackFactory<WitzApiClie
 
                 logger.info("Returning fallback joke due to non-critical error.");
                 JokeDTO fallback = new JokeDTO();
-                fallback.setFact("Fallback-Witz: Warum können Java-Entwickler keine Witze erzählen? Weil sie keinen Sinn für Syntax haben.");
-                logger.info("Fallback joke: {}", fallback.getFact());
+                fallback.setText("Fallback-Witz: Warum können Java-Entwickler keine Witze erzählen? Weil sie keinen Sinn für Syntax haben.");
+                logger.info("Fallback joke: {}", fallback.getText());
                 return fallback;
             }
         };

@@ -15,8 +15,10 @@ import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
+import jakarta.transaction.Transactional;
 
 @Service
+@Transactional
 public class UserDeleteService {
 
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());

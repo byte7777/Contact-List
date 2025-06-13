@@ -17,8 +17,10 @@ import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
+import jakarta.transaction.Transactional;
 
 @Service
+@Transactional
 public class FriendRequestService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(FriendRequestService.class);
@@ -126,6 +128,19 @@ public class FriendRequestService {
         LOGGER.info("Friend request with ID {} has been marked as ACCEPTED", friendRequestDTO.getId());
         return createDTO(friendRequestEntity);
     }
+
+    /**
+     *  //TODO 4 android app
+     * @param sender
+     * @param receiver
+     */
+    /* public List<User> getAllFriendRequestForOneUser(int id) {
+
+        List<User> list = friendRequestRepository.getAllById(id);
+
+        return list;
+    } */
+
 
     /**
      * Checks if a friendship or friend request already exists between two users and if there is already a Request.

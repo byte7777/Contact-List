@@ -34,7 +34,7 @@ public class JwtProvider {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(JwtProvider.class);
 
-    @Value("${security.jwt.token.expire-length:3600000000000}") //3600000 TODO CHANGE
+    @Value("${security.jwt.token.expire-length:3600000}") //3600000 TODO CHANGE
     private long validityTime;
 
    //TODO change 

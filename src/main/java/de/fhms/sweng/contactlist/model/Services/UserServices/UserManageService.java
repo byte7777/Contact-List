@@ -183,7 +183,7 @@ public class UserManageService {
         userRepository.save(user);
         return createUserDTO(user);
     }
-
+    //TODO JAVADOC AND LOGGING
     public UserDTO newAdmin(int id) {
         User user = userRepository.findById(id)
         .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the db")); 

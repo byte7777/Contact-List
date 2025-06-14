@@ -11,6 +11,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import jakarta.annotation.Generated;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -63,6 +65,7 @@ public class User {
     private String password; 
     @Lob //bigger size 
     private String notes; //TODO IMPLEMENT
+    @Enumerated(EnumType.STRING)
     private Role role = Role.USER; 
     private boolean isPremiumUser = false; //for better methoden implemention 
     private LocalDate premiumUntil = null;

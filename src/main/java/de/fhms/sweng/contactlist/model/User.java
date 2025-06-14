@@ -270,21 +270,27 @@ public class User {
     }
 
     private boolean isValidNumber(String number) {
+    if (number == null || number.isBlank()) return true; // ← wichtig!
     String phoneRegex = "^(\\+)?[0-9]{8,15}$";
-    return number != null && number.matches(phoneRegex);
-    }
+    return number.matches(phoneRegex);
+}
 
     
-    private boolean isValidBirthday(String birthday) {
+   private boolean isValidBirthday(String birthday) {
+    if (birthday == null || birthday.isBlank()) return true; // ← das hier ist entscheidend!
+
     String birthdayRegex = "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
     if (!birthday.matches(birthdayRegex)) return false;
+
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
     try {
         LocalDate.parse(birthday, formatter);
         return true;
     } catch (DateTimeParseException ex) {
-        return false; }
+        return false;
     }
+}
+
 
 
     private boolean isValidAge(int age) {

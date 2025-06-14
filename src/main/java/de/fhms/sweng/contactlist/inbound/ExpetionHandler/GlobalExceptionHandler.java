@@ -10,11 +10,13 @@ import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.handler.annotation.support.MethodArgumentNotValidException;
 import org.springframework.orm.jpa.JpaObjectRetrievalFailureException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -78,6 +80,17 @@ public class GlobalExceptionHandler {
     //TODO validate the methods 
      //TODO validate the methods 
 
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ErrorResponse> handleValidationException(MethodArgumentNotValidException ex) {
+         ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(), 
+            HttpStatus.BAD_REQUEST.value(),
+            "Validation failed:" + ex.getMessage());
+    
+       return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+    }
+
+
      /**
      * Handles IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException which can caused by the loding the SigningKeys for JWT
      * retuern a 500 HTTP Status response
@@ -93,7 +106,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> handleLodingSiginKeysExp(RuntimeException e) {
         ErrorResponse error = new ErrorResponse(
             LocalDateTime.now(), 
-            0, 
+            HttpStatus.INTERNAL_SERVER_ERROR.value(), 
             e.getMessage());
 
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);

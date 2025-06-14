@@ -1,5 +1,6 @@
 package de.fhms.sweng.contactlist.inbound.dto;
 
+import jakarta.annotation.Nullable;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -25,18 +26,18 @@ public class RegisterDTO {
     @NotBlank
     private String password;
 
-       @Pattern(
-        regexp = "^(\\+)?[0-9]{8,15}$",
+        @Pattern(
+        regexp = "^$|^\\+?[0-9]{8,15}$",
         message = "Invalid phone-number"
     )
     private String number;
 
-     //String birthdayRegex = "^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
     @Pattern(
-        regexp = "^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$",
+        regexp = "^$|^([0-2][0-9]|3[0-1])\\.(0[1-9]|1[0-2])\\.\\d{4}$",
         message = "Invalid birthday"
     )
     private String birthday;
+
 
     @Min(0)
     @Max(100)
@@ -87,7 +88,7 @@ public class RegisterDTO {
         this.password = password;
     }
 
-    public String getNumber() {
+   public String getNumber() {
         return number;
     }
 

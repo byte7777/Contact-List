@@ -21,27 +21,39 @@ public class JwtFilter extends OncePerRequestFilter {
         this.jwtValidator = jwtValidator;
     }
 
-    @Override
-    protected void doFilterInternal(HttpServletRequest httpServletRequest,
-                                    HttpServletResponse httpServletResponse,
-                                    FilterChain filterChain) throws ServletException, IOException {
-        String token = jwtValidator.resolveToken(httpServletRequest);
+  @Override
+protected void doFilterInternal(HttpServletRequest request,
+                                HttpServletResponse response,
+                                FilterChain filterChain) throws ServletException, IOException {
+    String path = request.getRequestURI();
+
     
-        try {
-            // Check if JWT is valid
-            if (token != null && jwtValidator.isValidJWT(token)) {
-                // Valid
-                Authentication auth = jwtValidator.getAuthentication(token);
-                SecurityContextHolder.getContext().setAuthentication(auth);
-            }
-        } catch (Exception e) {
-            // Return forbidden
-            SecurityContextHolder.clearContext();
-            httpServletResponse.sendError(HttpServletResponse.SC_UNAUTHORIZED);
-            return;
-        }
-    
-        filterChain.doFilter(httpServletRequest, httpServletResponse);
+    if (path.equals("/rest/users/register") ||
+        path.equals("/rest/users/login") ||
+        path.equals("/users/register") ||
+        path.equals("/users/login")) {
+        filterChain.doFilter(request, response);
+        return;
     }
+
+    String token = jwtValidator.resolveToken(request);
+
+    try {
+        if (token != null && jwtValidator.isValidJWT(token)) {
+            Authentication auth = jwtValidator.getAuthentication(token);
+            SecurityContextHolder.getContext().setAuthentication(auth);
+        } else {
+            // Optional: log only in debug mode, or skip this entirely
+            // log.debug("No Bearer token found or token invalid");
+        }
+    } catch (Exception e) {
+        SecurityContextHolder.clearContext();
+        response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
+        return;
+    }
+
+    filterChain.doFilter(request, response);
+}
+
     
 }

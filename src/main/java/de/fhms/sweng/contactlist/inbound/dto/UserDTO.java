@@ -31,17 +31,6 @@ public class UserDTO {
     private LocalDate premiumUntil = null; 
     private int messageCount = 0; //TODO: Implement message count into the createDTO methods
    
-    /* 
-    public userDTO(User user) {
-        this.id = user.getId();
-        this.firstname = user.getFirstname();
-        this.lastname = user.getLastname();
-        this.age = user.getAge();
-        this.birthday = user.getBirthday();
-        this.number = user.getNumber();
-        this.email = user.getEmail();
-        this.notes = user.getNotes();
-    }*/
 
     // Parameterized constructor
     public UserDTO(int id, String firstname, String lastname, int age, String birthday, String number, String email, String password, String notes) {

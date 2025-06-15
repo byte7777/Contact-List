@@ -4,17 +4,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class FriendListDTO extends ArrayList<UserDTO> {
+public class FriendListDTO  {
 
     private int id;
     private int userId;
     private List<UserDTO> friends;
+
+     // das ist die Notfall-Liste, falls das Backend nur ein Array liefert!
+    private List<UserDTO> fallbackList;
 
     public FriendListDTO() {
         this.friends = new ArrayList<>();
     }
 
     public List<UserDTO> getFriends() {
+        // Falls friends leer, aber fallbackList da: gib die zurück!
+        if ((friends == null || friends.isEmpty()) && fallbackList != null && !fallbackList.isEmpty()) {
+            return fallbackList;
+        }
         return friends;
     }
 

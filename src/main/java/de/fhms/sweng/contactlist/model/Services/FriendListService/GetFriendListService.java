@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
@@ -25,7 +26,9 @@ import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 public class GetFriendListService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(GetFriendListService.class);
+    @Autowired
     private FriendListRepository friendListRepository;
+    @Autowired
     private UserRepository userRepository;
 
     /**

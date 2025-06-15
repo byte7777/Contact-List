@@ -29,8 +29,8 @@ public class FriendList {
     @ManyToMany
     @JoinTable(
         name = "user_friends",
-        joinColumns = @JoinColumn(name = "friendlist_id"),
-        inverseJoinColumns = @JoinColumn(name = "user_id"))
+        joinColumns = @JoinColumn(name = "friend_list_id"),
+        inverseJoinColumns = @JoinColumn(name = "friend_id"))
     private List<User> friendList = new ArrayList<>();
 
     /* 

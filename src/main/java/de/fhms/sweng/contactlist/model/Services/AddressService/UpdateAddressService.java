@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.model.Services.AddressService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
@@ -18,6 +19,7 @@ public class UpdateAddressService {
     
      private final Logger LOGGER = LoggerFactory.getLogger(getClass());
 
+     @Autowired
      private AddressRepository addressRepository;
     
    /**
@@ -34,6 +36,10 @@ public AddressDTO updateAddressById(int id, AddressDTO newAddressDTO) throws Not
     LOGGER.debug("Creating new Address entity from DTO: {}", newAddressDTO);
     Address newAddressEntity = creatAddressEntity(newAddressDTO);
     
+    if (!isValidZipCode(newAddressEntity.getZipCode())) {
+        throw new IllegalArgumentException("ZipCode is not valid");
+    }
+
     LOGGER.info("Attempting to search Address with ID {} inside the db", id);   
     Address oldadress = addressRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("Address was not found"));
@@ -166,6 +172,18 @@ public AddressDTO updateCountryById(int id, String newCountry) throws NotUpdated
     addressRepository.save(UpdatedAdress);
     return createAddressDTO(UpdatedAdress);
 }
+
+
+    /**
+     * Validates whether the provided zip code is consisting of exactly 5 digits. A Null Object is allowed
+     *
+     * @param zipCode the zip code string to validate
+     * @return {@code true} if the zip code is non-null and matches exactly 5 digits, {@code false} otherwise
+     */
+    private static boolean isValidZipCode(String zipCode) {
+    // Prüfe auf genau 5 Ziffern
+    return zipCode.matches("^$|\\d{5}");
+    }
 
 
       /**

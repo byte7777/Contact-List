@@ -22,7 +22,7 @@ import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendLi
 @RestController
 @RequestMapping("/rest/friendList")
 public class FriendListManageController {
-
+    
     @Autowired
     private ManageFriendListService friendListService;
     @Autowired

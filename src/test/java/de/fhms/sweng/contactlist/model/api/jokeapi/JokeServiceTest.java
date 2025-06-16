@@ -16,7 +16,7 @@ import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.JokeService;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.WitzApiClient;
 import feign.RetryableException;
-@Disabled
+
 @ExtendWith(MockitoExtension.class)
 class JokeServiceTest {
 

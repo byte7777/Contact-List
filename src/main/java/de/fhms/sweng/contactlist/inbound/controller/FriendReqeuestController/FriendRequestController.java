@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.inbound.controller.FriendReqeuestController;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -22,7 +23,7 @@ public class FriendRequestController {
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/add/{senderID}/{receiverID}")
    // public FriendRequestDTO sendFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
-   public FriendRequestDTO sendFriendRequest(@PathVariable int senderID, @PathVariable int receiverID) {
+   public FriendRequestDTO sendFriendRequest(Authentication authorization, @PathVariable int senderID, @PathVariable int receiverID) {
         return friendRequestService.sendFriendRequest(senderID, receiverID);
     }
 

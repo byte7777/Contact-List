@@ -10,6 +10,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -17,6 +19,7 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
@@ -27,8 +30,8 @@ import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
-@Disabled
 @SpringBootTest
+@ExtendWith(MockitoExtension.class)
 public class FriendListServicePostiveTest {
 
     @Mock

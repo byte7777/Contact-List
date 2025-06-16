@@ -9,9 +9,13 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -24,9 +28,9 @@ import de.fhms.sweng.contactlist.model.Services.UserServices.UserGetService;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
-@Disabled
-@SpringBootTest
+
 @AutoConfigureMockMvc
+@ExtendWith(MockitoExtension.class)
 //todo sctive profile test @ 
 class UserMangerSerrivceTest2 {
 

@@ -9,18 +9,18 @@ public class FriendRequestDTO {
     private int id;
     private int senderId;
     private int receiverId;
-    private LocalDateTime timeStamp;
+    private String timeStamp;
     FriendRequestStatus friendRequestStatus;
 
     public FriendRequestDTO() {
-        this.timeStamp = LocalDateTime.now();
+        this.timeStamp = LocalDateTime.now().toString();
     }
 
     public FriendRequestDTO(int senderId, int receiverId, int id) {
         this.id = id;
         this.senderId = senderId;
         this.receiverId = receiverId;
-        this.timeStamp = LocalDateTime.now();
+        this.timeStamp = LocalDateTime.now().toString();
     }
     
     public int getSenderId() {
@@ -37,10 +37,10 @@ public class FriendRequestDTO {
         this.receiverId = receiver;
         return this;
     }
-    public LocalDateTime getTimeStamp() {
+    public String getTimeStamp() {
         return timeStamp;
     }
-    public FriendRequestDTO setTimeStamp(LocalDateTime timeStamp) {
+    public FriendRequestDTO setTimeStamp(String timeStamp) {
         this.timeStamp = timeStamp;
         return this;
     }

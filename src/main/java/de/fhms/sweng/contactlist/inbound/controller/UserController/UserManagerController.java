@@ -17,6 +17,7 @@ import de.fhms.sweng.contactlist.inbound.Security.CustomUserDetails;
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
+import de.fhms.sweng.contactlist.inbound.dto.PasswordChangeRequest;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Role;

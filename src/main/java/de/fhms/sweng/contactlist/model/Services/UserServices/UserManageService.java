@@ -15,6 +15,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
+import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Address;
@@ -140,20 +141,24 @@ public class UserManageService {
      */
     public void changePw(String pw, int id) { 
         LOGGER.trace("Started changePw method for user ID {}", id);
+        LOGGER.debug("Encoding new password for user ID {}", id);
         String newPw = passwordEncoder.encode(pw);
 
+        LOGGER.debug("Fetching user with ID {} from repository", id);
         User user = userRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("User was not found"));
 
         String oldpw = user.getPassword();
 
+        LOGGER.debug("Comparing new password with the old password for user ID {}", id);
         if(newPw.equals(oldpw)) {
-            LOGGER.error("Password change fail because user tryed to use the same password again ");
-            throw new AlreadyExisitsException("New password is not alwoed to be the same as the old one");
+            LOGGER.error("Password change fail because user tried to use the same password again for user ID {}", id);
+            throw new AlreadyExisitsException("New password is not allowed to be the same as the old one");
         }
+        LOGGER.debug("Setting new password for user ID {}", id);
         user.setPassword(newPw);
         userRepository.save(user);
-        LOGGER.info("User has changed new Password successfully");
+        LOGGER.info("User with ID {} has changed password successfully", id);
     }
 
     /**
@@ -217,12 +222,14 @@ public class UserManageService {
         Address address;
         if (registerDTO.getAddressDTO() != null) {
             LOGGER.debug("Mapping AddressDTO to Address entity");
-            address = new Address()
-                .setStreet(registerDTO.getAddressDTO().getStreet())
-                .setCity(registerDTO.getAddressDTO().getCity())
-                .setZipCode(registerDTO.getAddressDTO().getZipCode())
-                .setState(registerDTO.getAddressDTO().getState())
-                .setCountry(registerDTO.getAddressDTO().getCountry());
+            AddressDTO dto = registerDTO.getAddressDTO();
+
+            address = new Address();
+            address.setStreet(dto.getStreet());
+            address.setCity(dto.getCity());
+            address.setZipCode(dto.getZipCode());
+            address.setState(dto.getState());
+            address.setCountry(dto.getCountry());
         } 
         else {
             LOGGER.debug("No AddressDTO provided, creating an empty Address entity");

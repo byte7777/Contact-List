@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
 import static org.mockito.ArgumentMatchers.any;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -14,13 +16,15 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
+import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.fhms.sweng.contactlist.inbound.externalApi.Consumer.MessageCounterEventDTO;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.ChatApi.CounterService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
-@Disabled
+
+@ExtendWith(MockitoExtension.class)
 class CounterServiceTest {
 
     @Mock

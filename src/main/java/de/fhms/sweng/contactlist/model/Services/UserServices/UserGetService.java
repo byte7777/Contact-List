@@ -9,13 +9,16 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.SimpleUserDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
+import jakarta.validation.constraints.Email;
 
 @Service
 @Transactional
@@ -81,21 +84,54 @@ public class UserGetService {
     }
 
     /**
-     * 
+     * Retrieves a simplified user (SimpleUserDTO) by their ID.
+     *
+     * @param id The ID of the user.
+     * @return A SimpleUserDTO containing basic user information.
+     * @throws NotFoundException If the user or their email is not found in the database.
      */
     public SimpleUserDTO getSimpleUserById(int id) {
-         LOGGER.trace("Started getBrithdayById for user ID {}", id);
+        LOGGER.trace("Started getSimpleUserById for user ID {}", id);
 
         LOGGER.info("Attempting to search user with ID {} inside the db", id);        
         User user = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: " + id));
-    
+            .orElseThrow(() -> new NotFoundException("User was not found inside the DB with Id: " + id));
+
         String email = user.getEmail();
-        if (email == null) throw new NotFoundException("Email was not found inside the DB");
+        if (email == null) {
+            LOGGER.warn("Email was not found for user with ID {}", id);
+            throw new NotFoundException("Email was not found inside the DB");
+        }
         LOGGER.info("GET-Request of email of the User successful with ID {}", id);
         return createSimpleUserDTO(user);
     }
 
+    /**
+     * Retrieves a simplified user (SimpleUserDTO) by their email.
+     *
+     * @param email The email of the user.
+     * @return A SimpleUserDTO containing basic user information.
+     * @throws NotFoundException If the user or their email is not found in the database.
+     * @throws IllegalArgumentException If the email format is invalid.
+     */
+    public SimpleUserDTO getSimpleUserByEmail(String email) {
+        LOGGER.trace("Started getSimpleUserByEmail for email {}", email);
+
+        if (!isValidEmail(email)) {
+            LOGGER.warn("Invalid email format provided: {}", email);
+            throw new IllegalArgumentException("Invalid email format");
+        }
+
+        LOGGER.info("Attempting to search user with email {} inside the db", email);        
+        User user = userRepository.findByEmail(email);
+
+        if (user == null || user.getEmail() == null) {
+            LOGGER.warn("User or email was not found for email {}", email);
+            throw new NotFoundException("Email was not found inside the DB");
+        }
+        LOGGER.info("GET-Request of email of the User successful with email {}", email);
+        return createSimpleUserDTO(user);
+    }
 
     /**
      * Retrieves the Email of a user by their ID.
@@ -277,10 +313,9 @@ public class UserGetService {
         return createUserDTO(user);
     }
 
-     //mapping from DTO TO USER for DB 
      @Generated("jacoco-exclude")
-     public UserDTO createUserDTO(User userEnitiy) {
-        return new UserDTO()
+public UserDTO createUserDTO(User userEnitiy) {
+    return new UserDTO()
         .setId(userEnitiy.getId())
         .setFirstname(userEnitiy.getFirstname())
         .setLastname(userEnitiy.getLastname())
@@ -289,8 +324,30 @@ public class UserGetService {
         .setNumber(userEnitiy.getNumber())
         .setPassword(userEnitiy.getPassword()) 
         .setEmail(userEnitiy.getEmail())
-        .setNotes(userEnitiy.getNotes()); 
-    }
+        .setNotes(userEnitiy.getNotes())
+        .setAddressDTO(userEnitiy.getAddress() != null
+            ? createAddressDTO(userEnitiy.getAddress())
+            : null
+        );
+}
+
+        /**
+         * Maps an Address entity to an AddressDTO.
+         *
+         * @param address The Address entity to be mapped.
+         * @return The mapped AddressDTO object.
+         */
+        @Generated("jacoco-exclude")
+        public AddressDTO createAddressDTO(Address address) {
+            LOGGER.debug("Mapping Address entity to AddressDTO");
+            return new AddressDTO()
+                .setId(address.getId())
+                .setStreet(address.getStreet())
+                .setCity(address.getCity())
+                .setState(address.getState())
+                .setZipCode(address.getZipCode())
+                .setCountry(address.getCountry());
+        }
 
     private SimpleUserDTO createSimpleUserDTO(User user) {
         SimpleUserDTO dto = new SimpleUserDTO();

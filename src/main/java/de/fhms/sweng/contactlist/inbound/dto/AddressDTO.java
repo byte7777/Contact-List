@@ -2,6 +2,9 @@ package de.fhms.sweng.contactlist.inbound.dto;
 
 import org.aspectj.internal.lang.annotation.ajcDeclareAnnotation;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Pattern;
+
 public class AddressDTO {
     
     
@@ -9,6 +12,8 @@ public class AddressDTO {
     private String street;
     private String city;
     private String state;
+
+    @Pattern(regexp = "^$|\\d{5}", message = "Die Postleitzahl muss genau 5 Ziffern enthalten oder leer sein")
     private String zipCode;
     private String country;
 

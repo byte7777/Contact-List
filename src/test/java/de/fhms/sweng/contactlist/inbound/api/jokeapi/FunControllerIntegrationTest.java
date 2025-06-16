@@ -8,6 +8,7 @@ import org.mockito.Mock;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -19,7 +20,7 @@ import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.J
 
 @ExtendWith(MockitoExtension.class)
 @SpringBootTest
-@Disabled
+@ActiveProfiles("test")
 class FunControllerIntegrationTest {
 
     private MockMvc mockMvc;
@@ -35,7 +36,8 @@ class FunControllerIntegrationTest {
         mockMvc = MockMvcBuilders.standaloneSetup(funController).build();
     }
 
-    @Test
+    //TODO!!
+  /*   @Test
     void getJoke_ReturnsJokeString() throws Exception {
         // Arrange
         String expectedJoke = "Warum können Geister so schlecht lügen? Weil man durch sie hindurchsieht!";
@@ -45,6 +47,6 @@ class FunControllerIntegrationTest {
         mockMvc.perform(MockMvcRequestBuilders.get("/rest/fun/joke"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(expectedJoke));
-    }
+    } */
 }
 

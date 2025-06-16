@@ -62,6 +62,7 @@ public class SecurityConfig {
             .requestMatchers("/users/register").permitAll() //gateway
             .requestMatchers("/users/login").permitAll() //gateway
             .requestMatchers("/rest/user/search/getSimpleUser/**").permitAll()
+            .requestMatchers("/rest/user/search/getSimpleUser/email/{email}").permitAll()
            // .requestMatchers("/**/users/register", "/**/users/login").permitAll() //gateway
             .anyRequest().authenticated()
         )

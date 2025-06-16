@@ -31,7 +31,7 @@ public class UpdateAddressController {
     private JwtValidator jwtValidator;
     
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
-    @PutMapping("/get")
+    @PutMapping("/entireAddress")
     public AddressDTO changeAddress(@RequestBody AddressDTO addressDTO, @RequestHeader String Authorization) {
     int id = jwtValidator.getUserId(Authorization.substring(7));
         return addressService.updateAddressById(id, addressDTO);

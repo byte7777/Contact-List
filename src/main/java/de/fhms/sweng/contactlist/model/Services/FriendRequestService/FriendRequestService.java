@@ -1,5 +1,7 @@
 package de.fhms.sweng.contactlist.model.Services.FriendRequestService;
 
+import java.time.LocalDateTime;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -192,13 +194,14 @@ public class FriendRequestService {
     /**
      * Maps a FriendRequest entity to a FriendRequestDTO.
      *
-     * @param entity The FriendRequest entity to map.
+     * @param entity The FriendRequest entity to map. 
      * @return The mapped FriendRequestDTO.
      */
     @Generated("jacoco-exclude")
     private FriendRequestDTO createDTO(FriendRequest entity) {
         LOGGER.debug("Mapping FriendRequest entity to FriendRequestDTO");
         FriendRequestDTO dto = new FriendRequestDTO();
+        dto.setTimeStamp(LocalDateTime.now().toString());
         dto.setId(entity.getId());
         dto.setSenderId(entity.getSender().getId());
         dto.setReceiverId(entity.getReceiver().getId());

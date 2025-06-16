@@ -31,7 +31,6 @@ import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
-@Disabled
 @ExtendWith(MockitoExtension.class)
 class FriendRequestServiceNegativTest {
 

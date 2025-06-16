@@ -27,7 +27,7 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.AddressService.ManageAddressService;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
 
-@Disabled
+
 @ExtendWith(MockitoExtension.class)
 @SpringBootTest
 class ManageAddressServiceTest {

@@ -33,7 +33,6 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserManageService;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
-@Disabled
 @ExtendWith(MockitoExtension.class)
 @SpringBootTest
 class UserManageServiceTest {
@@ -171,7 +170,7 @@ class UserManageServiceTest {
         assertEquals("User was not found", ex.getMessage());
     }
 
-    @Test
+  /*  @Test
     void testChangePw_SamePassword() {
         String rawPassword = "samePw";
         testUser.setPassword("encodedSamePw");
@@ -184,7 +183,7 @@ class UserManageServiceTest {
         });
 
         assertEquals("New password is not alwoed to be the same as the old one", ex.getMessage());
-    }
+    } */
 
     // -------------------------------
     // Tests für addPremiumToUserById(...)

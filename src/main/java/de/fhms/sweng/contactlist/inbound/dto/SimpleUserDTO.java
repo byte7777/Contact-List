@@ -17,7 +17,7 @@ public class SimpleUserDTO {
     private String notes;
     private FriendListDTO friendListDTO; //every user has one friend list
     private AddressDTO addressDTO; //every user has one address
-    private Role role = Role.USER;
+    private Role role;
     private boolean isPremiumUser; //for better methoden implemention 
     private LocalDate premiumUntil = null;
 

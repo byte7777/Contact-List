@@ -75,7 +75,6 @@ public class UserManageService {
             throw new IllegalArgumentException("User was null");
         }
 
-        //TODO Validierung !
 
         if (isEmailExisting(registerDTO.getEmail())) {
             LOGGER.warn("User with email {} already exists", registerDTO.getEmail());
@@ -92,7 +91,7 @@ public class UserManageService {
         if (userEntity == null) {
             LOGGER.error("User with email {} was not found in the database after registration", registerDTO.getEmail());
             throw new NotFoundException("User was not found inside the DB after creating");
-        } //TODO: Muss sowas angepasst werden 
+        } 
 
         //message 4 asy kommunciation
         PayloadInformationEvent payload = new PayloadInformationEvent();
@@ -188,14 +187,24 @@ public class UserManageService {
         userRepository.save(user);
         return createUserDTO(user);
     }
-    //TODO JAVADOC AND LOGGING
-    public UserDTO newAdmin(int id) {
-        User user = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the db")); 
 
+    /**
+     * Promotes a user to admin by setting their role to ADMIN.
+     *
+     * @param id The ID of the user to promote.
+     * @return The updated UserDTO with admin role.
+     * @throws NotFoundException If the user with the given ID is not found.
+     */
+    public UserDTO newAdmin(int id) {
+        LOGGER.trace("Started newAdmin method for user ID {}", id);
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the db"));
+
+        LOGGER.info("Promoting user with ID {} to ADMIN", id);
         user.setRole(Role.ADMIN);
         userRepository.save(user);
 
+        LOGGER.info("User with ID {} has been promoted to ADMIN successfully", id);
         return createUserDTO(user);
     }
 

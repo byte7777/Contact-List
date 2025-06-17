@@ -1,57 +1,51 @@
-package de.fhms.sweng.contactlist.model.api.chatapi;
+package de.fhms.sweng.contactlist.model.Event;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-
 import static org.mockito.ArgumentMatchers.any;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
-import org.mockito.MockitoAnnotations;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.fhms.sweng.contactlist.inbound.externalApi.Consumer.MessageCounterEventDTO;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.ChatApi.CounterService;
+import de.fhms.sweng.contactlist.model.EventConsumer.ChatApi.MessageCounterEventConsumer;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
-@ExtendWith(MockitoExtension.class)
-class CounterServiceTest {
+class MessageCounterEventConsumerTest {
 
-    @Mock
     private UserRepository userRepository;
-    @InjectMocks
-    private CounterService counterService;
+    private MessageCounterEventConsumer consumerClass;
+    private Consumer<MessageCounterEventDTO> consumer;
 
     @BeforeEach
     void setUp() {
-        MockitoAnnotations.openMocks(this);
+        userRepository = mock(UserRepository.class);
+        consumerClass = new MessageCounterEventConsumer(userRepository);
+        consumer = consumerClass.eventPublisher();
     }
-    
-    @Test
-    void testProcess_SuccessfulUpdate() {
-        // Arrange
-        MessageCounterEventDTO event = new MessageCounterEventDTO();
-        event.setId(1);
-        event.setMessageCounter(42);
 
+    @Test
+    void shouldUpdateMessageCounterWhenUserExists() {
+        // Arrange
         User mockUser = new User();
         mockUser.setId(1);
         mockUser.setMessageCounter(0);
 
         when(userRepository.findById(1)).thenReturn(Optional.of(mockUser));
+        when(userRepository.save(mockUser)).thenReturn(mockUser);
+
+        MessageCounterEventDTO event = new MessageCounterEventDTO(1, 42);
 
         // Act
-        counterService.process(event);
+        consumer.accept(event);
 
         // Assert
         assertEquals(42, mockUser.getMessageCounter());
@@ -59,16 +53,13 @@ class CounterServiceTest {
     }
 
     @Test
-    void testProcess_UserNotFound_ThrowsException() {
+    void shouldThrowNotFoundExceptionWhenUserDoesNotExist() {
         // Arrange
-        MessageCounterEventDTO event = new MessageCounterEventDTO();
-        event.setId(999);
-        event.setMessageCounter(100);
+        when(userRepository.findById(99)).thenReturn(Optional.empty());
+        MessageCounterEventDTO event = new MessageCounterEventDTO(99, 5);
 
-        when(userRepository.findById(999)).thenReturn(Optional.empty());
-
-        // Act & Assert
-        assertThrows(NotFoundException.class, () -> counterService.process(event));
+        // Act + Assert
+        assertThrows(NotFoundException.class, () -> consumer.accept(event));
         verify(userRepository, never()).save(any());
     }
 }

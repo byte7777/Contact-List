@@ -45,7 +45,6 @@ public class ManageAddressService {
         LOGGER.info("Address with ID {} has been saved successfully", address.getId());
     }
 
-    // TODO: Delete address from notifications asynchronously and communicate with other classes
     /**
      * Deletes the given address from the database by ID.
      * @param id The ID of the address to be deleted.

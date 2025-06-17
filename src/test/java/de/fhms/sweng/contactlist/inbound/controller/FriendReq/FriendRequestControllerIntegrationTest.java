@@ -135,7 +135,7 @@ class FriendRequestControllerIntegrationTest {
         // Ggf. im Repo prüfen, ob gelöscht etc.
     }
 
-  @Test //TODO //TODO !!
+  @Test 
     void acceptFriendRequest_shouldWork() throws Exception {
         //zuerst Anfrage senden
         FriendRequestDTO friendRequestDTO = friendRequestService.sendFriendRequest(senderUser.getId(), receiverUser.getId());

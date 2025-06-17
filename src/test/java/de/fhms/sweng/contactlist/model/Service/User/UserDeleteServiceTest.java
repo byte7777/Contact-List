@@ -7,11 +7,10 @@ import java.util.Collections;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import static org.mockito.Mockito.doNothing;
@@ -22,6 +21,7 @@ import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.test.context.SpringBootTest;
 
+import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.FriendList;
@@ -112,8 +112,9 @@ public class UserDeleteServiceTest {
         // Assert
         verify(userRepository, times(1)).deleteByEmail(email);
         verify(friendListRepo, times(1)).save(any(FriendList.class));
-       // verify(eventPublisher, times(1)).publish(eq("User"), eq(testUser.getId()), eq(EventType.USER_DELETED), eq(null));
-    }  //TODO
+        verify(eventPublisher, times(1)).publish(eq(testUser.getId()), eq(EventType.USER_DELETED), eq(null));
+
+    } 
 
     @Test
     void testDeleteUserByEmail_NotFound() {

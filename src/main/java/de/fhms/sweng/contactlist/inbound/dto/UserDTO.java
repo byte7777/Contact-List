@@ -26,7 +26,7 @@ public class UserDTO {
 
     private FriendListDTO friendListDTO; //every user has one friend list
     private AddressDTO addressDTO; //every user has one address
-    private Role role = Role.USER; 
+    private Role role;
     private boolean isPremiumUser; //for better methoden implemention 
     private LocalDate premiumUntil = null; 
     private int messageCount = 0; //TODO: Implement message count into the createDTO methods
@@ -44,7 +44,7 @@ public class UserDTO {
         this.password = password;
         this.notes = notes;
         this.friendListDTO = new FriendListDTO(); // Initialize with an empty FriendListDTO
-    } //TODO NOCH CON ANAPPSEN
+    } 
 
 
     public UserDTO() {

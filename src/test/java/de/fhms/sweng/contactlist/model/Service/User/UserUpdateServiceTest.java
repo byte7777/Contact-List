@@ -6,10 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import org.mockito.InjectMocks;
@@ -19,7 +17,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.boot.test.context.SpringBootTest;
 
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
@@ -113,8 +110,8 @@ public class UserUpdateServiceTest {
         assertNotNull(updatedUser);
         assertEquals("Smith", updatedUser.getLastname());
         verify(userRepository, times(1)).save(testUser);
-        //verify(eventPublisher, times(1)).publish(eq("User"), eq(testUser.getId()), eq(EventType.USER_UPDATE_LASTNAME), any());
-    } //TODO
+        verify(eventPublisher, times(1)).publish(eq(testUser.getId()), eq(EventType.USER_UPDATED), any());
+    } 
 
     @Test
     void testUpdateLastNameById_SameName() {

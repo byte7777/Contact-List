@@ -31,8 +31,8 @@ public class FriendRequestController {
 
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/cancel")
-    public void cancelFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
-        this.friendRequestService.cancelFriendRequest(friendRequestDTO);
+    public String cancelFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
+        return friendRequestService.cancelFriendRequest(friendRequestDTO);
     }
 
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")

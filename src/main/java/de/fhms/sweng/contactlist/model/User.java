@@ -127,6 +127,7 @@ public class User {
     public String getBirthday() {
         return birthday;
     }
+    
     public User setBirthday(String birthday) {
 
         if (birthday == null) {
@@ -267,20 +268,19 @@ public class User {
     }
 
     private boolean isValidEmail(String email) {
-        // Regex erlaubt Umlaute im lokalen Teil
         String emailRegex = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
         return email.matches(emailRegex);
     }
 
     private boolean isValidNumber(String number) {
-    if (number == null || number.isBlank()) return true; // ← wichtig!
+    if (number == null || number.isBlank()) return true; 
     String phoneRegex = "^(\\+)?[0-9]{8,15}$";
     return number.matches(phoneRegex);
 }
 
     
    private boolean isValidBirthday(String birthday) {
-    if (birthday == null || birthday.isBlank()) return true; // ← das hier ist entscheidend!
+    if (birthday == null || birthday.isBlank()) return true;
 
     String birthdayRegex = "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
     if (!birthday.matches(birthdayRegex)) return false;

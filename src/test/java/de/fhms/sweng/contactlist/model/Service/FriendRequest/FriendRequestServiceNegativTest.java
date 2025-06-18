@@ -141,9 +141,9 @@ class FriendRequestServiceNegativTest {
 
         when(friendRequestRepository.findById(123)).thenReturn(Optional.of(request));
 
-        FriendRequestDTO result = friendRequestService.cancelFriendRequest(dto);
+        String result = friendRequestService.cancelFriendRequest(dto);
 
-        assertEquals(FriendRequestStatus.DECLIEND, result.getFriendRequestStatus());
+       assertEquals("FriendRequest was successfully decliended.", result);
         verify(friendListRepository).deleteById(123);
     }
 

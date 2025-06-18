@@ -80,11 +80,11 @@ public class FriendRequestService {
     /**
      * Cancels a friend request.
      *
-     * @param friendRequestDTO The FriendRequestDTO representing the friend request to cancel.
+     * @param String the status 
      * @return The updated FriendRequestDTO with the status set to DECLINED.
      * @throws NotFoundException If the friend request is not found in the database.
      */
-    public FriendRequestDTO cancelFriendRequest(FriendRequestDTO friendRequestDTO) {
+    public String cancelFriendRequest(FriendRequestDTO friendRequestDTO) {
         LOGGER.trace("Started cancelFriendRequest method for friend request ID {}", friendRequestDTO.getId());
         FriendRequest friendRequest = friendRequestRepository.findById(friendRequestDTO.getId())
             .orElseThrow(() -> new NotFoundException("Friend request was not found"));
@@ -93,8 +93,12 @@ public class FriendRequestService {
         LOGGER.info("Friend request with ID {} has been deleted", friendRequest.getId());
 
         friendRequest.setFriendRequestStatus(FriendRequestStatus.DECLIEND);
-        LOGGER.info("Friend request with ID {} has been marked as DECLINED", friendRequest.getId());
-        return createDTO(friendRequest);
+        LOGGER.debug("Friend request with ID {} has been marked as DECLINED", friendRequest.getId());
+
+        friendRequestRepository.deleteById(friendRequest.getId());
+        LOGGER.debug("Friend request has been deleted");
+
+        return "FriendRequest was successfully decliended.";
     }
 
     /**
@@ -108,28 +112,36 @@ public class FriendRequestService {
         LOGGER.trace("Started acceptFriendRequest method for friend request ID {}", friendRequestDTO.getId());
         User sender = userRepository.findById(friendRequestDTO.getSenderId())
             .orElseThrow(() -> new NotFoundException("Sender was not found"));
-        LOGGER.debug("Sender with ID {} found in the database", friendRequestDTO.getSenderId());
+        LOGGER.debug("Sender with ID {} found in the database", sender.getId());
 
         User receiver = userRepository.findById(friendRequestDTO.getReceiverId())
             .orElseThrow(() -> new NotFoundException("Receiver was not found"));
-        LOGGER.debug("Receiver with ID {} found in the database", friendRequestDTO.getReceiverId());
+        LOGGER.debug("Receiver with ID {} found in the database", receiver.getId());
 
         checkIfFriendshipExists(sender, receiver);
 
         FriendRequest friendRequestEntity = createEntity(friendRequestDTO, sender, receiver);
 
-        User newFriend = userRepository.findById(friendRequestDTO.getReceiverId())
+        User newFriendSender = userRepository.findById(friendRequestDTO.getReceiverId())
             .orElseThrow(() -> new NotFoundException("User was not found"));
-        LOGGER.debug("New friend with ID {} found in the database", friendRequestDTO.getReceiverId());
+        LOGGER.debug("New friend with ID {} found in the database", receiver.getId());
 
-        UserDTO tmp = createUserDTO(newFriend);
+        User newFriendReciver = userRepository.findById(friendRequestDTO.getReceiverId())
+            .orElseThrow(() -> new NotFoundException("User was not found"));
+        LOGGER.debug("New friend with ID {} found in the database", receiver.getId());
 
-        friendListService.addUserToFriendListFromId(friendRequestDTO.getSenderId(), tmp);
-        LOGGER.info("User with ID {} added to the friend list of user ID {}", friendRequestDTO.getReceiverId(), friendRequestDTO.getSenderId());
+        UserDTO senderdto = createUserDTO(newFriendSender);
+        UserDTO receiverdto = createUserDTO(newFriendReciver);
+
+        friendListService.addUserToFriendListFromId(sender.getId(), senderdto);
+
+        friendListService.addUserToFriendListFromId(receiver.getId(), receiverdto);
+
+        LOGGER.info("User with ID {} added to the friend list of user ID {}", receiver.getId(), sender.getId());
 
         friendRequestEntity.setFriendRequestStatus(FriendRequestStatus.ACCEPTED);
         friendRequestRepository.save(friendRequestEntity);
-        LOGGER.info("Friend request with ID {} has been marked as ACCEPTED", friendRequestDTO.getId());
+        LOGGER.info("Friend request with ID {} has been marked as ACCEPTED", receiver.getId());
         return createDTO(friendRequestEntity);
     }
 

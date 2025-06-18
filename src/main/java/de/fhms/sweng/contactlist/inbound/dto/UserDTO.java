@@ -10,16 +10,20 @@ public class UserDTO {
     private String firstname;
     private String lastname;
     private int age; 
+    @Pattern(
+        regexp = "\"^(0[1-9]|[12][0-9]|3[01])\\\\.(0[1-9]|1[0-2])\\\\.\\\\d{4}$\";",
+        message = "Invalid Birthday"
+    )
     private String birthday;
     @Pattern(
         regexp = "^(\\+49|0)[1-9][0-9]{8,14}$",
-        message = "Ungültige Handynummer"
+        message = "Invalid Phonenumber"
     )
     private String number;
 
     @Pattern(
         regexp = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$",
-        message = "Ungültige E-Mail-Adresse")
+        message = "Invalid Email-Address")
     private String email;
     private String password;
     private String notes;

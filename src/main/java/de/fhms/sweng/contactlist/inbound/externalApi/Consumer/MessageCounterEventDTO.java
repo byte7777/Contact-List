@@ -1,10 +1,17 @@
 package de.fhms.sweng.contactlist.inbound.externalApi.Consumer;
 
 public class MessageCounterEventDTO {
+
+    public MessageCounterEventDTO() {
+    }
     
     private int id;
     private int messageCounter;
 
+    public MessageCounterEventDTO(int id, int messageCounter) {
+        this.id = id;
+        this.messageCounter = messageCounter;
+    }
 
     @Override
     public String toString() {

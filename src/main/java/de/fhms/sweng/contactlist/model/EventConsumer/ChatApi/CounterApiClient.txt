@@ -1,4 +1,4 @@
-package de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.ChatApi;
+package de.fhms.sweng.contactlist.model.EventConsumer.ChatApi;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

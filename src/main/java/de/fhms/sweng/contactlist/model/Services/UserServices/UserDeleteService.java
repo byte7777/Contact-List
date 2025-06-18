@@ -37,7 +37,6 @@ public class UserDeleteService {
      * @throws NotFoundException when the user is not found in the db
      * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ...
      */ 
-    //TODO ADD JWT 
     public void deleteUserById(int id) throws NotFoundException {
         LOGGER.trace("Started deleteUserById for user ID {}", id);
 

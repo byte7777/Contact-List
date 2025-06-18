@@ -37,7 +37,6 @@ public class JwtProvider {
     @Value("${security.jwt.token.expire-length:3600000}") //3600000 TODO CHANGE
     private long validityTime;
 
-   //TODO change 
     private PrivateKey privateKey;
     @Autowired
     private UserRepository userRepository;
@@ -141,32 +140,5 @@ public class JwtProvider {
                 .compact();
     }
 
-/* 
-    /**
-     * Creates a JWT token containing only the user's email. I guess this is dead code ?? //TODO
-     *
-     * @param email the user's email address
-     * @return the signed JWT as a string
-     */
-    /*
-    public String createJwt(String email, Role role) {
-        LOGGER.debug("Creating JWT for user with email: {}, role: {}", email, role);
-        final Claims claims = (Claims) Jwts.claims();  //new claim obj has to be cast see docu from jjwt (!)
-        User user = userRepository.findByEmail(email);
-        int id = user.getId();
 
-        claims.put("id", id);
-        claims.put("role", role);
-
-        Date now = new Date();
-        Date validity = new Date(now.getTime() + validityTime);
-
-        return Jwts.builder()
-                .subject(email)
-                .claims(claims)
-                .issuedAt(now)
-                .expiration(validity)
-                .signWith(privateKey)
-                .compact();
-    }*/
 }

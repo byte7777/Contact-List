@@ -1,10 +1,8 @@
 package de.fhms.sweng.contactlist.inbound.controller.Event.DeadLetterQueue;
 
 import java.util.List;
-import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -21,7 +19,6 @@ import de.fhms.sweng.contactlist.outbound.Event.RequiredArgsConstructor;
  * Provides endpoints for listing, resending, and deleting dead letter events.
  * Intended for administrative use.
  */
-//TODO ADD THESE API TO AN ADMIN CONTROLLER 
 @RestController
 @RequestMapping("/rest/dead-events")
 @RequiredArgsConstructor

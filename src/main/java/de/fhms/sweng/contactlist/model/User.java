@@ -64,7 +64,7 @@ public class User {
     private String email;
     private String password; 
     @Lob //bigger size 
-    private String notes; //TODO IMPLEMENT
+    private String notes; 
     @Enumerated(EnumType.STRING)
     private Role role = Role.USER; 
     private boolean isPremiumUser = false; //for better methoden implemention 

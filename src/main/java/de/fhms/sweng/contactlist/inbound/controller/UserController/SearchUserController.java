@@ -76,8 +76,7 @@ public class SearchUserController {
     public UserDTO findUserByIdAdmin(@PathVariable int id) { //@RequestHeader String Authorization
       return userGetService.getOneUserById(id);
     }
-            //TODO FÜG 2 ENDPUNKTE hinzu wo man eine versimplete DTO bekommt mit allen user infos nur ohne dtos und einen weiteren wo man wenn man die admin rolle hat auch dann den kompellten user bekommt
-
+    
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @GetMapping("/admin/address/get/{id}")
     public AddressDTO getUserAdressByIdAdmin(@PathVariable int id) {

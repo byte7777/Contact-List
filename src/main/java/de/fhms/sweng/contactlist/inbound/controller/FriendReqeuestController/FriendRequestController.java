@@ -1,5 +1,7 @@
 package de.fhms.sweng.contactlist.inbound.controller.FriendReqeuestController;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -37,6 +39,12 @@ public class FriendRequestController {
     @PutMapping("/accept")
     public FriendRequestDTO acceptFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
         return friendRequestService.acceptFriendRequest(friendRequestDTO);
+    }
+
+    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
+    @PutMapping("/get/{id}")
+    public List<FriendRequestDTO> getAllFriendRequestForOneUser(@PathVariable int id) {
+        return friendRequestService.getAllFriendRequestForOneUser(id);
     }
     
 }

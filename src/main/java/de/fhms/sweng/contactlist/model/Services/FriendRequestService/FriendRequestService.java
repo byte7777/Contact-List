@@ -1,6 +1,8 @@
 package de.fhms.sweng.contactlist.model.Services.FriendRequestService;
 
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -132,17 +134,22 @@ public class FriendRequestService {
     }
 
     /**
-     *  //TODO 4 android app
-     * @param sender
-     * @param receiver
+     * Retrieves all pending friend requests for a specific user.
+     *
+     * @param id The ID of the user for whom to retrieve pending friend requests.
+     * @return A list of FriendRequestDTOs representing the pending friend requests.
      */
-    /* public List<User> getAllFriendRequestForOneUser(int id) {
+    public List<FriendRequestDTO> getAllFriendRequestForOneUser(int id) {
+        LOGGER.debug("Started getAllFriendRequestForOneUser method for user ID {}", id);
 
-        List<User> list = friendRequestRepository.getAllById(id);
+        List<FriendRequest> frReqList = friendRequestRepository.findAllByReceiverIdAndFriendRequestStatus(id, FriendRequestStatus.PENDING);
 
-        return list;
-    } */
+        if (frReqList == null) {
+            LOGGER.debug("No pending friend requests found for user ID {}", id);
+        }
 
+        return createFriendRequestListDTO(frReqList);
+    }
 
     /**
      * Checks if a friendship or friend request already exists between two users and if there is already a Request.
@@ -190,6 +197,19 @@ public class FriendRequestService {
         LOGGER.info("No existing friendship or friend request found between user ID {} and user ID {}", sender.getId(), receiver.getId());
     }
     
+   /**
+     * Maps a list of FriendRequest entities to a list of FriendRequestDTOs.
+     *
+     * @param frReqList The list of FriendRequest entities to map.
+     * @return A list of FriendRequestDTOs.
+     */
+    private List<FriendRequestDTO> createFriendRequestListDTO(List<FriendRequest> frReqList) {
+        LOGGER.debug("Mapping list of FriendRequest entities to FriendRequestDTOs. List size: {}", 
+            frReqList != null ? frReqList.size() : 0);
+        return frReqList == null ? List.of() : frReqList.stream()
+            .map(this::createDTO)
+            .collect(Collectors.toList());
+    }
 
     /**
      * Maps a FriendRequest entity to a FriendRequestDTO.

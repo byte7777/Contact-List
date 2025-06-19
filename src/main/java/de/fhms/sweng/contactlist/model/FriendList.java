@@ -21,9 +21,10 @@ public class FriendList {
     private int id;
 
     // Ein User besitzt genau eine FriendList
-    @OneToOne
-    @JoinColumn(name = "user_id")
+    @OneToOne(orphanRemoval = true)
+    @JoinColumn(name = "user_id", unique = true)
     private User user;
+
 
     // Liste der Freunde dieses Users
     @ManyToMany

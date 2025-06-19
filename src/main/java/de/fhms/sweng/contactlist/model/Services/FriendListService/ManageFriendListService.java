@@ -82,24 +82,30 @@ public class ManageFriendListService {
      * @throws IllegalArgumentException If the friend is null.
      */
     public void deleteUserFromFriendListFromId(int id, UserDTO oldFriend) throws NotFoundException, AlreadyInFriendListException, IllegalArgumentException {
-        LOGGER.trace("Attempting to remove a friend from the friend list of user with ID {}", id);
-            //Check if user or friend is null 
-            if ( oldFriend == null) throw new IllegalArgumentException("newFriend is null");
-        
-            User oldFriendEntity = createUser(oldFriend);
+    LOGGER.trace("Attempting to remove a friend from the friend list of user with ID {}", id);
+        if (oldFriend == null) throw new IllegalArgumentException("oldFriend is null");
 
-            User user = userRepository.findById(id) //returns the new FriendList from db 
-            .orElseThrow(() -> new NotFoundException("User with id" + id + " was not found inside the DB"));
+        User user = userRepository.findById(id)
+            .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the DB"));
 
-            //check if the friend is not in FriendList
-            FriendList userFriendList = user.getFriendList();
-            if (!userFriendList.contains(oldFriendEntity)) {
-            throw new AlreadyInFriendListException("User is not in the friend list."); } //if the user is already in the friendList
-            
-            userFriendList.remove(oldFriendEntity); //remove the friend to the friendlist
-            friendListRepository.save(userFriendList); 
+        User oldFriendEntity = userRepository.findById(oldFriend.getId())
+            .orElseThrow(() -> new NotFoundException("Friend not found in DB"));
 
-            LOGGER.info("Successfully removed a friend with the ID {} from the friend list of user with ID {}", id, oldFriend.getId());
+        FriendList userFriendList = user.getFriendList();
+        FriendList oldFriendList = oldFriendEntity.getFriendList();
+
+        if (!userFriendList.getFriendList().contains(oldFriendEntity)) {
+            throw new AlreadyInFriendListException("User is not in the friend list.");
+        }
+
+        // Entferne beidseitig
+        userFriendList.getFriendList().remove(oldFriendEntity);
+        oldFriendList.getFriendList().remove(user);
+
+        friendListRepository.save(userFriendList);
+        friendListRepository.save(oldFriendList);
+
+        LOGGER.info("Successfully removed a friend with the ID {} from the friend list of user with ID {}", id, oldFriend.getId());
     }
 
         /**

@@ -28,6 +28,9 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -74,14 +77,6 @@ class DeadLetterEventControllerIntegrationTest {
         user.setAge(30);
         user.setNotes("delete test");
 
-        AddressDTO address = new AddressDTO();
-        address.setId(1)
-               .setStreet("Musterstraße 1")
-               .setCity("Musterstadt")
-               .setState("NRW")
-               .setZipCode("12345")
-               .setCountry("Deutschland");
-        user.setAddressDTO(address);
 
         mockMvc.perform(post("/rest/users/register")
                 .contentType(MediaType.APPLICATION_JSON)

@@ -9,6 +9,7 @@ import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
+import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.AddressValidationService;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
@@ -21,42 +22,56 @@ public class UpdateAddressService {
 
      @Autowired
      private AddressRepository addressRepository;
+
+     @Autowired
+     private AddressValidationService addressValidationService;
+
     
-   /**
- * Updates an existing address with the data from the given AddressDTO.
- *
- * @param id             the ID of the address to update
- * @param newAddressDTO  the new address data
- * @return the updated address as an AddressDTO
- * @throws NotUpdatedExpetion if the update fails
- * @throws NotFoundException if the address with the given ID is not found
- */
-public AddressDTO updateAddressById(int id, AddressDTO newAddressDTO) throws NotUpdatedExpetion, NotFoundException {
-    LOGGER.trace("Attempting to update address for ID {} to {}", id, newAddressDTO);
-    LOGGER.debug("Creating new Address entity from DTO: {}", newAddressDTO);
-    Address newAddressEntity = creatAddressEntity(newAddressDTO);
-    
-    if (!isValidZipCode(newAddressEntity.getZipCode())) {
-        throw new IllegalArgumentException("ZipCode is not valid");
+    /**
+     * Updates an existing address with the data from the given AddressDTO.
+     *
+     * @param id             the ID of the address to update
+     * @param newAddressDTO  the new address data
+     * @return the updated address as an AddressDTO
+     * @throws NotUpdatedExpetion if the update fails
+     * @throws NotFoundException if the address with the given ID is not found
+     */
+    public AddressDTO updateAddressById(int id, AddressDTO newAddressDTO)
+            throws NotUpdatedExpetion, NotFoundException {
+
+        LOGGER.trace("Attempting to update address for ID {} to {}", id, newAddressDTO);
+        LOGGER.debug("Creating new Address entity from DTO: {}", newAddressDTO);
+
+        Address newAddressEntity = creatAddressEntity(newAddressDTO);
+
+        if (!isValidZipCode(newAddressEntity.getZipCode())) {
+            throw new IllegalArgumentException("ZipCode is not valid");
+        }
+
+        boolean isValid = addressValidationService.isValid(newAddressDTO);
+        if (!isValid) {
+            throw new IllegalArgumentException("Address does not match ZIP code, state, city and country.");
+        }
+
+        LOGGER.info("Attempting to search Address with ID {} inside the db", id);
+        Address oldadress = addressRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Address was not found"));
+
+        LOGGER.debug("Found Address: {}", oldadress);
+        oldadress
+                .setId(id)
+                .setCity(newAddressEntity.getCity())
+                .setCountry(newAddressEntity.getCountry())
+                .setState(newAddressEntity.getState())
+                .setStreet(newAddressEntity.getStreet())
+                .setZipCode(newAddressEntity.getZipCode());
+
+        LOGGER.debug("Saving updated address: {}", oldadress);
+        addressRepository.save(oldadress);
+
+        return createAddressDTO(oldadress);
     }
 
-    LOGGER.info("Attempting to search Address with ID {} inside the db", id);   
-    Address oldadress = addressRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("Address was not found"));
-    
-    LOGGER.debug("Found Address: {}", oldadress);
-    oldadress
-        .setId(id)
-        .setCity(newAddressEntity.getCity())
-        .setCountry(newAddressEntity.getCountry())
-        .setState(newAddressEntity.getState())
-        .setStreet(newAddressEntity.getStreet())
-        .setZipCode(newAddressEntity.getZipCode());
-
-    LOGGER.debug("Saving updated address: {}", oldadress);
-    addressRepository.save(oldadress);
-    return createAddressDTO(oldadress);
-}
 
 /**
  * Updates the street of an address by ID.

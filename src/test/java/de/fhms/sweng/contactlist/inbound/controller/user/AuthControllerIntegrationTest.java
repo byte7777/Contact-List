@@ -86,12 +86,6 @@ void registerUser_shouldReturnValidJwt() {
         registerDTO.setAge(34);
         registerDTO.setNotes("Test user");
 
-        AddressDTO address = new AddressDTO();
-        address.setStreet("Musterstraße");
-        address.setCity("Musterstadt");
-        address.setZipCode("12345");
-        address.setCountry("Deutschland");
-        registerDTO.setAddressDTO(address);
 
         MvcResult result = mockMvc.perform(post("/rest/users/register")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -128,12 +122,6 @@ void registerUser_shouldReturnValidJwt() {
         registerDTO.setAge(29);
         registerDTO.setNotes("Zweiter Testuser");
 
-        AddressDTO address = new AddressDTO();
-        address.setStreet("Testweg");
-        address.setCity("Beispielstadt");
-        address.setZipCode("54321");
-        address.setCountry("Deutschland");
-        registerDTO.setAddressDTO(address);
 
         mockMvc.perform(post("/rest/users/register")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -172,13 +160,6 @@ void registerUser_shouldReturnValidJwt() {
         registerDTO.setBirthday("01.01.1990");
         registerDTO.setAge(30);
         registerDTO.setNotes("Change test");
-
-        AddressDTO address = new AddressDTO();
-        address.setStreet("Altstraße");
-        address.setCity("Altstadt");
-        address.setZipCode("12345");
-        address.setCountry("DE");
-        registerDTO.setAddressDTO(address);
 
         mockMvc.perform(post("/rest/users/register")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -219,13 +200,6 @@ void registerUser_shouldReturnValidJwt() {
         registerDTO.setBirthday("01.01.1995");
         registerDTO.setAge(28);
         registerDTO.setNotes("Premium test");
-
-        AddressDTO address = new AddressDTO();
-        address.setStreet("Teststraße");
-        address.setCity("Teststadt");
-        address.setZipCode("54321");
-        address.setCountry("DE");
-        registerDTO.setAddressDTO(address);
 
         mockMvc.perform(post("/rest/users/register")
                 .contentType(MediaType.APPLICATION_JSON)

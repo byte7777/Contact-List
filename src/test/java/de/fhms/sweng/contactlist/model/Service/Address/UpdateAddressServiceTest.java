@@ -10,6 +10,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -22,6 +24,7 @@ import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
 import de.fhms.sweng.contactlist.model.Services.AddressService.UpdateAddressService;
+import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.AddressValidationService;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
 
 @ExtendWith(MockitoExtension.class)
@@ -35,6 +38,9 @@ class UpdateAddressServiceTest {
     @InjectMocks
     private UpdateAddressService addressService;
 
+     @Mock
+    private AddressValidationService addressValidationService;
+
     // ====== updateAddressById ======
 
     @Test
@@ -43,6 +49,9 @@ class UpdateAddressServiceTest {
         AddressDTO dto = createAddressDTO(id);
         Address newEntity = createAddress(id);
         Address existing = new Address().setId(id);
+
+        when(addressValidationService.isValid(any(AddressDTO.class))).thenReturn(true);
+
 
         doReturn(newEntity).when(addressService).creatAddressEntity(dto);
         when(addressRepository.findById(id)).thenReturn(Optional.of(existing));
@@ -72,6 +81,8 @@ class UpdateAddressServiceTest {
         int id = 1;
         Address existing = new Address().setId(id).setStreet("Altstraße");
         AddressDTO resultDTO = new AddressDTO().setId(id).setStreet("Neu");
+
+       // when(addressValidationService.isValid(any(AddressDTO.class))).thenReturn(true);
 
         when(addressRepository.findById(id)).thenReturn(Optional.of(existing));
         doReturn(resultDTO).when(addressService).createAddressDTO(existing);

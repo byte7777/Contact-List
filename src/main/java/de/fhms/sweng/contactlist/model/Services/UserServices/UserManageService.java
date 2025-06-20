@@ -24,6 +24,7 @@ import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEventService;
 import de.fhms.sweng.contactlist.model.EventPublisher.PayloadInformationEvent;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
+import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.AddressValidationService;
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
@@ -55,7 +56,10 @@ public class UserManageService {
 
     @Autowired
     private OutboxEventService eventPublisher;
-    
+
+    @Autowired
+    private AddressValidationService addressValidationService;
+
 
     /**
      * Registers a new user in the system.
@@ -232,6 +236,11 @@ public class UserManageService {
         if (registerDTO.getAddressDTO() != null) {
             LOGGER.debug("Mapping AddressDTO to Address entity");
             AddressDTO dto = registerDTO.getAddressDTO();
+
+            boolean isValid = addressValidationService.isValid(dto);
+        if (!isValid) {
+            throw new IllegalArgumentException("Adresse ist ungültig – Kombination aus PLZ, Ort, Bundesland und Land stimmt nicht.");
+        }
 
             address = new Address();
             address.setStreet(dto.getStreet());

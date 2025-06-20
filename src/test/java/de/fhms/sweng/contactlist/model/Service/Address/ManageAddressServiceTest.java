@@ -25,6 +25,7 @@ import de.fhms.sweng.contactlist.model.Address;
 import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Services.AddressService.ManageAddressService;
+import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.AddressValidationService;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;
 
 
@@ -39,12 +40,17 @@ class ManageAddressServiceTest {
     @InjectMocks
     private ManageAddressService addressService;
 
+    @Mock
+    private AddressValidationService addressValidationService;
+
+
     // ========== saveAddress ==========
 
     @Test
     void testSaveAddress_Success() throws AlreadyExisitsException {
         AddressDTO dto = createAddressDTO(1);
         Address entity = createAddress(1);
+
 
         // simulate mapping
         doReturn(entity).when(addressService).creatAddressEntity(dto);
@@ -71,6 +77,8 @@ class ManageAddressServiceTest {
         AddressDTO dto = createAddressDTO(1);
         Address entity = createAddress(1);
 
+
+
         doReturn(entity).when(addressService).creatAddressEntity(dto);
         when(addressRepository.existsById(1)).thenReturn(true);
         when(addressRepository.save(any())).thenReturn(entity);
@@ -91,6 +99,7 @@ class ManageAddressServiceTest {
         doReturn(new Address()).when(addressService).creatAddressEntity(dto);
         when(addressRepository.existsById(1)).thenReturn(false);
 
+
         assertThrows(NotFoundException.class, () -> addressService.deleteAddress(dto));
     }
 
@@ -106,6 +115,7 @@ class ManageAddressServiceTest {
         Address entity = createAddress(1);
         AddressDTO dto = createAddressDTO(1);
 
+
         when(addressRepository.findById(1)).thenReturn(Optional.of(entity));
         doReturn(dto).when(addressService).createAddressDTO(entity);
 
@@ -118,77 +128,79 @@ class ManageAddressServiceTest {
     void testGetAddressById_NotFound() {
         when(addressRepository.findById(1)).thenReturn(Optional.empty());
 
+
         assertThrows(NotFoundException.class, () -> addressService.getAddressById(1));
     }
 
     // ========== DTO <--> Entity ==========
     
+  @Test
+void testCreateAddressDTO() {
+    Address address = new Address()
+        .setId(1)
+        .setStreet("Königstraße 1")
+        .setCity("Stuttgart")
+        .setState("Baden-Württemberg")
+        .setZipCode("70173")
+        .setCountry("de"); // für Zippopotam.us = "de"
+
+    AddressDTO dto = addressService.createAddressDTO(address);
+
+    assertNotNull(dto);
+    assertEquals(1, dto.getId());
+    assertEquals("Königstraße 1", dto.getStreet());
+    assertEquals("Stuttgart", dto.getCity());
+    assertEquals("Baden-Württemberg", dto.getState());
+    assertEquals("70173", dto.getZipCode());
+    assertEquals("de", dto.getCountry());
+}
+
+
     @Test
-    void testCreateAddressDTO() {
-        Address address = new Address()
-            .setId(1)
-            .setStreet("Musterstraße 1")
-            .setCity("Musterstadt")
-            .setState("NRW")
-            .setZipCode("12345")
-            .setCountry("Deutschland");
+void testCreatAddressEntity() {
+    AddressDTO dto = new AddressDTO()
+        .setId(2)
+        .setStreet("Stephansplatz 1")
+        .setCity("Wien")
+        .setState("Wien")
+        .setZipCode("1010")
+        .setCountry("at"); // für Zippopotam.us = "at"
 
-        AddressDTO dto = addressService.createAddressDTO(address);
+    Address entity = addressService.creatAddressEntity(dto);
 
-        assertNotNull(dto);
-        assertEquals(1, dto.getId());
-        assertEquals("Musterstraße 1", dto.getStreet());
-        assertEquals("Musterstadt", dto.getCity());
-        assertEquals("NRW", dto.getState());
-        assertEquals("12345", dto.getZipCode());
-        assertEquals("Deutschland", dto.getCountry());
-    }
+    assertNotNull(entity);
+    assertEquals(2, entity.getId());
+    assertEquals("Stephansplatz 1", entity.getStreet());
+    assertEquals("Wien", entity.getCity());
+    assertEquals("Wien", entity.getState());
+    assertEquals("1010", entity.getZipCode());
+    assertEquals("at", entity.getCountry());
+}
 
-    @Test
-    void testCreatAddressEntity() {
-        AddressDTO dto = new AddressDTO()
-            .setId(2)
-            .setStreet("Testweg 99")
-            .setCity("Testhausen")
-            .setState("BW")
-            .setZipCode("54321")
-            .setCountry("Österreich");
-
-        Address entity = addressService.creatAddressEntity(dto);
-
-        assertNotNull(entity);
-        assertEquals(2, entity.getId());
-        assertEquals("Testweg 99", entity.getStreet());
-        assertEquals("Testhausen", entity.getCity());
-        assertEquals("BW", entity.getState());
-        assertEquals("54321", entity.getZipCode());
-        assertEquals("Österreich", entity.getCountry());
-    }
 
 
 
     // ========== Helper ==========
 
-    private AddressDTO createAddressDTO(int id) {
-        AddressDTO dto = new AddressDTO();
-        dto.setId(id);
-        dto.setStreet("Teststr.");
-        dto.setCity("Teststadt");
-        dto.setZipCode("12345");
-        dto.setState("Testbundesland");
-        dto.setCountry("Testland");
-        return dto;
-    }
+ private AddressDTO createAddressDTO(int id) {
+    return new AddressDTO()
+        .setId(id)
+        .setStreet("Königstraße 1")
+        .setCity("Stuttgart")
+        .setZipCode("70173")
+        .setState("Baden-Württemberg")
+        .setCountry("de");
+}
 
-    private Address createAddress(int id) {
-        Address addr = new Address();
-        addr.setId(id);
-        addr.setStreet("Teststr.");
-        addr.setCity("Teststadt");
-        addr.setZipCode("12345");
-        addr.setState("Testbundesland");
-        addr.setCountry("Testland");
-        return addr;
-    }
+private Address createAddress(int id) {
+    return new Address()
+        .setId(id)
+        .setStreet("Königstraße 1")
+        .setCity("Stuttgart")
+        .setZipCode("70173")
+        .setState("Baden-Württemberg")
+        .setCountry("de");
+}
+
 }
 

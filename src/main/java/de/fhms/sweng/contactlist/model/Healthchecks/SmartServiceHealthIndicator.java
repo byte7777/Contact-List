@@ -7,7 +7,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 //TODO ANPASSEN
 
-@Component
+/*@Component
 public class SmartServiceHealthIndicator implements HealthIndicator {
 
     private final WebClient webClient;
@@ -52,6 +52,5 @@ public class SmartServiceHealthIndicator implements HealthIndicator {
         } catch (Exception e) {
             return Health.down(e).withDetail("message", "Exception during health check").build();
         }
-    }
-}
+    }*/
 //TODO noch hinzu !! 

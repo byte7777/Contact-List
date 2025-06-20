@@ -14,7 +14,7 @@ import feign.RetryableException;
  * Fallback factory for the {@link WitzApiClient}.
  * Provides a fallback implementation for handling errors when the Witz API is unavailable.
  */
-@Component
+//@Component
 public class WitzApiClientFallbackFactory implements FallbackFactory<WitzApiClient> {
 
     private static final Logger logger = LoggerFactory.getLogger(WitzApiClientFallbackFactory.class);

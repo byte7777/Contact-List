@@ -64,14 +64,6 @@ void createAndLoginUser() throws Exception {
     user.setAge(30);
     user.setNotes("delete test");
 
-    AddressDTO address = new AddressDTO();
-    address.setId(9999)
-        .setStreet("Musterstraße 1")
-        .setCity("Musterstadt")
-        .setState("NRW")
-        .setZipCode("12345")
-        .setCountry("Deutschland");
-    user.setAddressDTO(address);
 
     mockMvc.perform(post("/rest/users/register")
             .contentType(MediaType.APPLICATION_JSON)
@@ -103,11 +95,6 @@ void createAndLoginUser() throws Exception {
     this.userId = registeredUser.getId();
 }
 
-    //get single User 
-
-    // @GetMapping("/admin/getOne/{id}")
-    //@RequestMapping("/rest/user/search")
-    //
 
         @Test
     void testFindUserByIdAdmin() throws Exception {

@@ -359,6 +359,7 @@ public UserDTO createUserDTO(User userEnitiy) {
         dto.setNumber(user.getNumber());
         dto.setEmail(user.getEmail());
         dto.setNotes(user.getNotes()); 
+        dto.setAddressDTO(user.getAddress() != null ? createAddressDTO(user.getAddress()) : null);
         return dto;
     }
 

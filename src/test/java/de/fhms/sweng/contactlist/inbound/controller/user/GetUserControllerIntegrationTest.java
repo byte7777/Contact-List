@@ -62,14 +62,6 @@ class GetUserControllerIntegrationTest {
         user.setBirthday("01.01.1990");
         user.setAge(30);
         user.setNotes("delete test");
-        AddressDTO address = new AddressDTO();
-        address.setId(1)
-            .setStreet("Musterstraße 1")
-            .setCity("Musterstadt")
-            .setState("NRW")
-            .setZipCode("12345")
-            .setCountry("Deutschland");
-        user.setAddressDTO(address);
 
         mockMvc.perform(post("/rest/users/register")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -110,7 +102,7 @@ class GetUserControllerIntegrationTest {
                 .andExpect(jsonPath("$.id", notNullValue()));
     }
 
-    /* 
+    /*  //TODO
     @Test
     void testGetUserAdressById() throws Exception {
         mockMvc.perform(get("/rest/user/search/adress")

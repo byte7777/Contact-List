@@ -1167,9 +1167,6 @@
 				}
 			],
 			"request": {
-				"auth": {
-					"type": "inherit"
-				},
 				"method": "POST",
 				"header": [],
 				"body": {

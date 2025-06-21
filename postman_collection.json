@@ -7,7 +7,7 @@
 	},
 	"item": [
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
 			"event": [
 				{
 					"listen": "prerequest",
@@ -84,7 +84,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
 			"request": {
 				"auth": {
 					"type": "apikey",
@@ -138,7 +138,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -173,7 +173,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
 			"request": {
 				"auth": {
 					"type": "apikey"
@@ -207,7 +207,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/premium/",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/premium/",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -240,7 +240,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/firstname/neuer Name",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/firstname/neuer Name",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -280,7 +280,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/lastname/neuer name",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/lastname/neuer name",
 			"request": {
 				"method": "PUT",
 				"header": [
@@ -311,7 +311,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/birthday/16.06.2003",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/birthday/16.06.2003",
 			"request": {
 				"method": "PUT",
 				"header": [
@@ -351,7 +351,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/age/21",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/age/21",
 			"request": {
 				"method": "PUT",
 				"header": [
@@ -391,7 +391,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/number/869586274",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/number/869586274",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -425,7 +425,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/notes/neue notes ",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/notes/neue notes ",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -459,7 +459,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -493,7 +493,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -527,7 +527,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress?=",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress?=",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -566,7 +566,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/1",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/1",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -595,7 +595,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/newAdmin",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/newAdmin",
 			"event": [
 				{
 					"listen": "test",
@@ -670,7 +670,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/email/test@example.de",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/email/test@example.de",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -804,7 +804,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/newAdmin",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/newAdmin",
 			"event": [
 				{
 					"listen": "test",
@@ -851,7 +851,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
 			"event": [
 				{
 					"listen": "test",
@@ -925,7 +925,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
 			"event": [
 				{
 					"listen": "test",
@@ -999,7 +999,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress",
 			"event": [
 				{
 					"listen": "test",
@@ -1075,7 +1075,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/id/1",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/id/1",
 			"event": [
 				{
 					"listen": "test",
@@ -1144,7 +1144,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/email/deinname@example.com",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/email/deinname@example.com",
 			"event": [
 				{
 					"listen": "test",
@@ -1213,7 +1213,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/getOne/1",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/getOne/1",
 			"event": [
 				{
 					"listen": "test",
@@ -1288,7 +1288,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/address/get/1",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/address/get/1",
 			"event": [
 				{
 					"listen": "test",
@@ -1367,7 +1367,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/firstname/Max",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/firstname/Max",
 			"event": [
 				{
 					"listen": "test",
@@ -1450,7 +1450,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/lastname/Mustermann",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/lastname/Mustermann",
 			"event": [
 				{
 					"listen": "test",
@@ -1526,7 +1526,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/age/25",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/age/25",
 			"event": [
 				{
 					"listen": "test",
@@ -1602,7 +1602,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/birthday/01.01.1999",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/birthday/01.01.1999",
 			"event": [
 				{
 					"listen": "test",
@@ -1678,7 +1678,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/number/+491234567890",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/number/+491234567890",
 			"event": [
 				{
 					"listen": "test",
@@ -1754,7 +1754,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/add/1/101",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/add/1/101",
 			"event": [
 				{
 					"listen": "test",
@@ -1828,7 +1828,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getOneFriend/101/102",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getOneFriend/101/102",
 			"event": [
 				{
 					"listen": "test",
@@ -1914,7 +1914,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101",
 			"event": [
 				{
 					"listen": "test",
@@ -1987,7 +1987,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/isFriends/101/102",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/isFriends/101/102",
 			"event": [
 				{
 					"listen": "test",
@@ -2048,7 +2048,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101/Max/Mustermann",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101/Max/Mustermann",
 			"event": [
 				{
 					"listen": "test",
@@ -2123,7 +2123,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/address/change/entireAddress",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/address/change/entireAddress",
 			"event": [
 				{
 					"listen": "test",
@@ -2205,7 +2205,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/dead-events/get",
+			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/dead-events/get",
 			"event": [
 				{
 					"listen": "test",

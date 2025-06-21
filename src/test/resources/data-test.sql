@@ -10,7 +10,8 @@ INSERT INTO address (id) VALUES (103); -- Admin, nur id
 -- ================================
 -- Benutzer 
 -- ================================
-
+ 
+ 
 -- anna 
 INSERT INTO users (
     id, firstname, lastname, age, birthday, number, email, password, notes, role,
@@ -18,7 +19,7 @@ INSERT INTO users (
 ) VALUES (
     101, 'Anna', 'Mustermann', 25, '01.01.1999', '+491234567890', 'anna@example.com',
     '{bcrypt}$2a$10$PFuT.IAbU7xp5.cs3kfu.Ojqlla24draRk9We0brSV2i4j3chL80C',
-    'pass123.', 'USER', false, NULL, 0, 101
+    'pass123 Das ist das Password vom User', 'USER', false, NULL, 0, 101
 );
 
 -- max 

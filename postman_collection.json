@@ -66,10 +66,10 @@
 					}
 				},
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -119,10 +119,10 @@
 					}
 				},
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -155,10 +155,10 @@
 					}
 				},
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -187,10 +187,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -221,10 +221,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/premium/",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/premium/",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -260,10 +260,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/firstname/neuer Name",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/firstname/neuer Name",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -291,10 +291,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/lastname/neuer name",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/lastname/neuer name",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -331,10 +331,10 @@
 					}
 				},
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/birthday/16.06.2003",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/birthday/16.06.2003",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -371,10 +371,10 @@
 					}
 				},
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/age/21",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/age/21",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -405,10 +405,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/number/869586274",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/number/869586274",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -439,10 +439,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/notes/neue notes ",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/notes/neue notes ",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -473,10 +473,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -507,10 +507,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -541,10 +541,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress?=",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress?=",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -574,10 +574,10 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/id/103",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/id/103",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -652,10 +652,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/newAdmin",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/newAdmin",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -693,10 +693,10 @@
 					}
 				},
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/email/test@example.de",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/email/test@example.de",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -783,10 +783,10 @@
 					}
 				},
 				"url": {
-					"raw": "http://sweng-sweng-team09-gateway.wi-k8s.fh-muenster.de/rest/user/search/admin/getOne/1",
+					"raw": "http://test-sweng-sweng-team09-gateway.wi-k8s.fh-muenster.de/rest/user/search/admin/getOne/1",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-gateway",
+						"test-sweng-sweng-team09-gateway",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -833,10 +833,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/newAdmin",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/newAdmin",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -905,10 +905,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -979,10 +979,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1056,10 +1056,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1123,10 +1123,10 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/id/1",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/id/1",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1192,10 +1192,10 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/email/deinname@example.com",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/email/deinname@example.com",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1267,10 +1267,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/getOne/1",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/getOne/1",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1345,10 +1345,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/address/get/1",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/address/get/1",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1421,10 +1421,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/firstname/Max",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/firstname/Max",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1504,10 +1504,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/lastname/Mustermann",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/lastname/Mustermann",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1580,10 +1580,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/age/25",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/age/25",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1656,10 +1656,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/birthday/01.01.1999",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/birthday/01.01.1999",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1732,10 +1732,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/number/+491234567890",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/number/+491234567890",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1808,10 +1808,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/add/1/102",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/add/1/102",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1894,10 +1894,10 @@
 					}
 				},
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getOneFriend/101/102",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getOneFriend/101/102",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -1968,10 +1968,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -2022,10 +2022,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/isFriends/101/102?",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/isFriends/101/102?",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -2102,10 +2102,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101/Max/Mustermann",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101/Max/Mustermann",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -2186,10 +2186,10 @@
 					}
 				},
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/address/change/entireAddress",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/address/change/entireAddress",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"
@@ -2259,10 +2259,10 @@
 					}
 				],
 				"url": {
-					"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/dead-events/get",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/dead-events/get",
 					"protocol": "http",
 					"host": [
-						"sweng-sweng-team09-contatllist-usermanager",
+						"test-sweng-sweng-team09-contatllist-usermanager",
 						"wi-k8s",
 						"fh-muenster",
 						"de"

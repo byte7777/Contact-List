@@ -22,6 +22,7 @@ public class FriendRequestController {
     private FriendRequestService friendRequestService;
     
     //maybe to do add #id == authentication.principal.id ? aber das nicht schlimm ig 
+    //TODO ADD POSTMAN
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/add/{senderID}/{receiverID}")
    // public FriendRequestDTO sendFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {

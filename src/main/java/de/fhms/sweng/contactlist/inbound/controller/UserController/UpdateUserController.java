@@ -72,6 +72,8 @@ public class UpdateUserController {
         return this.userService.updateNumberById(id, newNumber);
     }
 
+
+    //TODO UPDATE !!
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("update/email/{newEmail}")
     public UserDTO updateUserEmail(Authentication authentication, @PathVariable String newEmail) {

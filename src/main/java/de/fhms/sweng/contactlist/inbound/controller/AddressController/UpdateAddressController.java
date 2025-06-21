@@ -30,6 +30,7 @@ public class UpdateAddressController {
     @Autowired
     private JwtValidator jwtValidator;
     
+    //TODO ADD POSTMANTEST !!
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/entireAddress")
     public AddressDTO changeAddress(@RequestBody AddressDTO addressDTO, @RequestHeader String Authorization) {

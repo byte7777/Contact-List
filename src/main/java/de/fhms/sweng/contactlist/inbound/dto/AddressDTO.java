@@ -2,14 +2,39 @@ package de.fhms.sweng.contactlist.inbound.dto;
 
 
 import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
 
+/**
+ * Data Transfer Object (DTO) representing an address.
+ * <p>
+ * This class is used to transfer address data between different layers of the application.
+ * It includes fields for street, city, state, zip code, and country.
+ * </p>
+ *
+ * <p>
+ * Validation constraints:
+ * <ul>
+ *   <li>{@code zipCode}: Must be exactly 5 digits or empty.</li>
+ *   <li>{@code country}: (Note: @Max(2) is present, but typically used for numeric values. Consider revising if country is a string.)</li>
+ * </ul>
+ * </p>
+ *
+ */
 public class AddressDTO {
     
-    
     private int id;
+    
+    @Min(3)
+    @Max(30)
     private String street;
+    
+    @Min(3)
+    @Max(30)
     private String city;
+    
+    @Min(3)
+    @Max(30)
     private String state;
 
     @Pattern(regexp = "^$|\\d{5}", message = "Die Postleitzahl muss genau 5 Ziffern enthalten oder leer sein")

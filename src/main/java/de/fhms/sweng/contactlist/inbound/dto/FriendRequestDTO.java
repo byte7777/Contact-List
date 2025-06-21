@@ -4,6 +4,15 @@ import java.time.LocalDateTime;
 
 import de.fhms.sweng.contactlist.model.FriendRequestStatus;
 
+
+/**
+ * Data Transfer Object (DTO) representing a friend request.
+ * <p>
+ * This class is used to transfer friend request data between different layers of the application.
+ * It contains information about the sender, receiver, timestamp, status, and unique identifier of the friend request.
+ * </p>
+ *
+ */
 public class FriendRequestDTO {
 
     private int id;

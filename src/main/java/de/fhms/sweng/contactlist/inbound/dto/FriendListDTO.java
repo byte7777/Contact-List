@@ -3,7 +3,21 @@ package de.fhms.sweng.contactlist.inbound.dto;
 import java.util.ArrayList;
 import java.util.List;
 
-
+/**
+ * Data Transfer Object (DTO) representing a list of friends for a user.
+ * <p>
+ * This class encapsulates the list of friends associated with a user, along with
+ * the user's ID and the list's ID. It also provides a fallback list in case the backend
+ * only supplies an array of friends instead of the expected structure.
+ * </p>
+ *
+ * <p>
+ * The {@code getFriends()} method will return the fallback list if the main friends list
+ * is empty or null and the fallback list is available.
+ * </p>
+ *
+ * @author michi
+ */
 public class FriendListDTO  {
 
     private int id;

@@ -1,5 +1,13 @@
+
 package de.fhms.sweng.contactlist.inbound.dto;
 
+
+/**
+ * Data Transfer Object (DTO) for user login information.
+ * <p>
+ * This class encapsulates the user's email and password
+ * required for authentication purposes.
+ */
 public class LoginDTO {
     private String email;
     private String password;

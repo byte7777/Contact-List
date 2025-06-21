@@ -296,6 +296,8 @@ public class UserUpdateService {
         LOGGER.trace("Attempting to update email for user ID {} to {}", id, newEmail);
         if (!isValidEmail(newEmail)) throw  new IllegalArgumentException("Email is not vaild"); 
 
+        if(userRepository.existsByEmail(newEmail)) throw new IllegalArgumentException("Email is not alivalble");
+
         User user = userRepository.findById(id)
             .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
     

@@ -19,7 +19,7 @@ public class AddressDTO {
     @Max(2)
     private String country;
 
-    private boolean isValid;
+   // private boolean isValid;
 
     public AddressDTO(String street, String city, String state, String zipCode, String country) {
         this.street = street;

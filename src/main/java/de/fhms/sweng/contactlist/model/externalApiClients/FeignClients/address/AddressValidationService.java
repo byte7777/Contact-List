@@ -14,7 +14,7 @@ import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;
 import feign.RetryableException;
 
-@Service
+@Service //NOCH IN DEN KLASSEN DIE DAS VERWENDEN ISVALID MITÜBERGEBEN VON ENTITY <-> DTO
 public class AddressValidationService {
 
     private static final Logger logger = LoggerFactory.getLogger(AddressValidationService.class);

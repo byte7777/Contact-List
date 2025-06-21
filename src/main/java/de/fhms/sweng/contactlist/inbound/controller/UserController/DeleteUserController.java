@@ -23,6 +23,8 @@ public class DeleteUserController {
     private UserDeleteService userService;
     @Autowired
     private JwtValidator jwtValidator;
+
+    //TODO ADD CUSTOM USER ONLY FOR A POSTMAN TEST THAT IS MISSING FOR THIS API !!!
     
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))") 
     @DeleteMapping("/deleteUser")

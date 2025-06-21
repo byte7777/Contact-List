@@ -15,7 +15,11 @@ public class AddressDTO {
 
     @Pattern(regexp = "^$|\\d{5}", message = "Die Postleitzahl muss genau 5 Ziffern enthalten oder leer sein")
     private String zipCode;
+    
+    @Max(2)
     private String country;
+
+    private boolean isValid;
 
     public AddressDTO(String street, String city, String state, String zipCode, String country) {
         this.street = street;

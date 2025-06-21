@@ -28,6 +28,8 @@ public class DeadLetterController {
     @Autowired
     private DeadLetterService deadLetterService;
 
+
+    //TODO ADD POSTMAN TEST
     /**
      * Lists all unresolved dead letter events.
      *
@@ -38,6 +40,7 @@ public class DeadLetterController {
         return deadLetterService.getUnresolvedEvents();
     }
 
+    //TODO ADD POSTMAN TEST
     /**
      * Resends a dead letter event by its UUID.
      *
@@ -50,6 +53,7 @@ public class DeadLetterController {
         return "Resend was successfully";
     }
 
+    //TODO ADD POSTMAN TEST
     /**
      * Deletes a dead letter event by its UUID.
      *

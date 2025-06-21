@@ -37,6 +37,8 @@ public class UpdateAddressController {
         return addressService.updateAddressById(id, addressDTO);
     }
 
+
+    //TODO MAYPE REMOVE ? NEVER USED
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/street/{street}")
     public AddressDTO changeAddressStreet(@PathVariable String street, @RequestHeader String Authorization) {
@@ -44,6 +46,7 @@ public class UpdateAddressController {
         return addressService.updateStreetById(id, street);
     }
 
+    //TODO MAYPE REMOVE ? NEVER USED
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/city/{city}")
     public AddressDTO changeCity(@RequestHeader String Authorization, @PathVariable String city) {
@@ -51,6 +54,7 @@ public class UpdateAddressController {
         return addressService.updateCityById(id, city);
     }
 
+    //TODO MAYPE REMOVE ? NEVER USED
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/state/{state}")
     public AddressDTO changeAddressState(@PathVariable String newState, @RequestHeader String Authorization) {
@@ -58,6 +62,7 @@ public class UpdateAddressController {
     return addressService.updateStateById(id, newState);
     }
 
+    //TODO MAYPE REMOVE ? NEVER USED
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/zipCode/{zipCode}")
     public AddressDTO changeZipCode(@RequestHeader String Authorization, @PathVariable String zipCode) {
@@ -65,6 +70,7 @@ public class UpdateAddressController {
         return addressService.updateZipCodeById(id, zipCode);
     }
 
+    //TODO MAYPE REMOVE ? NEVER USED
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/{id}/country/{country}")
     public AddressDTO changeCountry(@RequestHeader String Authorization, @PathVariable String country) {   

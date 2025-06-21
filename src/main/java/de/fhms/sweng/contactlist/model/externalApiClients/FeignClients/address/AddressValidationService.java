@@ -18,9 +18,10 @@ import feign.RetryableException;
 public class AddressValidationService {
 
     private static final Logger logger = LoggerFactory.getLogger(AddressValidationService.class);
-    @Autowired
-    private ZippopotamusClient client;
 
+    private final ZippopotamusClient client;
+
+    @Autowired
     public AddressValidationService(ZippopotamusClient client) {
         this.client = client;
     }
@@ -28,7 +29,12 @@ public class AddressValidationService {
     @Retryable(include = RetryableException.class, maxAttempts = 3, backoff = @Backoff(delay = 200, maxDelay = 1000))
     public boolean isValid(AddressDTO address) {
         try {
-            Map<String, Object> cityResponse = client.getZipsForCity(address.getCountry(), address.getState(), address.getCity());
+            Map<String, Object> cityResponse = client.getZipsForCity(
+                address.getCountry(),
+                address.getState(),
+                address.getCity()
+            );
+
             List<Map<String, String>> zipPlaces = (List<Map<String, String>>) cityResponse.get("places");
 
             boolean zipMatch = zipPlaces.stream().anyMatch(p ->
@@ -42,8 +48,9 @@ public class AddressValidationService {
             return zipMatch;
 
         } catch (Exception e) {
-            logger.error("Validierung fehlgeschlagen: {}", e.getMessage(), e);
-            throw new ExternalApiRuntimeException("Zippopotamus API nicht verfügbar", e);
+            logger.error("Fehler bei der Zippopotamus-Validierung (Adresse wird trotzdem akzeptiert): {}", e.getMessage());
+            return false; // oder true, wenn du lieber immer positiv validieren willst
         }
     }
 }
+

@@ -35,6 +35,7 @@ public class FriendListManageController {
       return friendListService.addUserToFriendListFromId(id, newFriend);
     }
 
+    //TODO POSTMANTEST
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/add-Friends/")
     public FriendListDTO addManyFriendsFromFriendList(@RequestHeader String Authorization, @RequestBody List<UserDTO> newFriends) {
@@ -43,7 +44,7 @@ public class FriendListManageController {
     }
     
 
-
+     //TODO POSTMANTEST
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @DeleteMapping("/remove-Friend/")
     public void removeFriendToFrinedList(@RequestHeader String Authorization, @RequestBody UserDTO oldFriend) {
@@ -51,6 +52,7 @@ public class FriendListManageController {
        this.friendListService.deleteUserFromFriendListFromId(id, oldFriend);
     }
 
+     //TODO POSTMANTEST
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @DeleteMapping("/remove-Friends/")
     public void removeManyFriendsFromFriendList(@RequestHeader String Authorization, @RequestBody List<UserDTO> newFriends) {

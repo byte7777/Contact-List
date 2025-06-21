@@ -325,6 +325,7 @@ public UserDTO createUserDTO(User userEnitiy) {
         .setPassword(userEnitiy.getPassword()) 
         .setEmail(userEnitiy.getEmail())
         .setNotes(userEnitiy.getNotes())
+        .setRole(userEnitiy.getRole())
         .setAddressDTO(userEnitiy.getAddress() != null
             ? createAddressDTO(userEnitiy.getAddress())
             : null
@@ -358,7 +359,8 @@ public UserDTO createUserDTO(User userEnitiy) {
         dto.setBirthday(user.getBirthday());
         dto.setNumber(user.getNumber());
         dto.setEmail(user.getEmail());
-        dto.setNotes(user.getNotes()); 
+        dto.setNotes(user.getNotes());
+        dto.setRole(user.getRole());
         dto.setAddressDTO(user.getAddress() != null ? createAddressDTO(user.getAddress()) : null);
         return dto;
     }

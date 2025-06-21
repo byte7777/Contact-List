@@ -110,7 +110,7 @@ class UserManagerController {
         CustomUserDetails userDetails = (CustomUserDetails) authorization.getPrincipal();
         int id = userDetails.getId();
        UserDTO userdto = this.userService.newAdmin(id);
-        return jwtProvider.createJwt(id, userdto.getEmail(), userdto.getRole());
+        return jwtProvider.createJwt(id, userdto.getEmail(), Role.ADMIN);
     }
 
 }

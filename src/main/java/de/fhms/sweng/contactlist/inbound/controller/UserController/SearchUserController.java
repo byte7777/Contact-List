@@ -86,25 +86,25 @@ public class SearchUserController {
     //More User //More User ////More User ////More User ////More User ////More User ////More User ////More User ////More User ////More User //
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')") 
-    @GetMapping("admin/all/firstname/{firstname}")
+    @GetMapping("/admin/all/firstname/{firstname}")
     public List<UserDTO> getAllUsersWithFirstName(@PathVariable String firstname) {
         return this.userGetService.getAllUsersWithFirstName(firstname);
     }
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')") 
-    @GetMapping("admin/all/lastname/{lastname}")
+    @GetMapping("/admin/all/lastname/{lastname}")
     public List<UserDTO> getAllUsersWithLastName(@PathVariable String lastname) {
         return this.userGetService.getAllUsersWithLastName(lastname);
     }
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
-    @GetMapping("admin/all/age/{age}")
+    @GetMapping("/admin/all/age/{age}")
     public List<UserDTO> getAllUsersWithAge(@PathVariable int age) {
         return this.userGetService.getAllUsersWithAge(age);
     }
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
-    @GetMapping("admin/all/birthday/{birthday}")
+    @GetMapping("/admin/all/birthday/{birthday}")
     public List<UserDTO> getAllUsersWithBirthday(@PathVariable String birthday) {
         return this.userGetService.getAllUsersWithBrithday(birthday);
     }
@@ -116,7 +116,7 @@ public class SearchUserController {
     }*/ //TODO UNNÖTIGE METHODE ??
 
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
-    @GetMapping("admin/all/number/{number}")
+    @GetMapping("/admin/all/number/{number}")
     public List<UserDTO> getAllUsersWithNumber(@PathVariable String number) {
         return this.userGetService.getAllUsersWithNumber(number);
     }

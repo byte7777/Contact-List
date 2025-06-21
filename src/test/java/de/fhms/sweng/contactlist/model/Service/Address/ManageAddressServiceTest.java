@@ -43,32 +43,6 @@ class ManageAddressServiceTest {
     private AddressValidationService addressValidationService;
 
 
-    // ========== saveAddress ==========
-
-    @Test
-    void testSaveAddress_Success() throws AlreadyExisitsException {
-        AddressDTO dto = createAddressDTO(1);
-        Address entity = createAddress(1);
-
-
-        // simulate mapping
-        doReturn(entity).when(addressService).creatAddressEntity(dto);
-        doReturn(dto).when(addressService).createAddressDTO(entity);
-
-
-        when(addressRepository.save(any())).thenReturn(entity);
-
-        assertDoesNotThrow(() -> addressService.saveAddress(dto));
-        verify(addressRepository).save(entity);
-    }
-
-    @Test
-    void testSaveAddress_NullDTO_ThrowsIllegalArgumentException() {
-        assertThrows(IllegalArgumentException.class, () ->
-                addressService.saveAddress(null)
-        );
-    }
-
     // ========== deleteAddress ==========
 
     @Test

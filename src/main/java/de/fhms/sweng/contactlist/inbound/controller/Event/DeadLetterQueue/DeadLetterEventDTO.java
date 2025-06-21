@@ -2,26 +2,21 @@ package de.fhms.sweng.contactlist.inbound.controller.Event.DeadLetterQueue;
 
 import java.time.Instant;
 
-
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 
-
-
+/**
+ * Data Transfer Object (DTO) representing an event that has been placed in the dead letter queue.
+ * Contains information about the failed event, including its type, payload, failure time, error message, and resolution status.
+ */
 public class DeadLetterEventDTO {
 
-   
     private int id;
-
     private String aggregateType;
     private int aggregateId;
     private EventType eventType;
-
- 
     private String payload;
-
     private Instant failedAt;
     private String errorMessage;
-
     private boolean resolved;
 
     public int getId() {
@@ -87,7 +82,4 @@ public class DeadLetterEventDTO {
     public void setResolved(boolean resolved) {
         this.resolved = resolved;
     }
-
-
-    
 }

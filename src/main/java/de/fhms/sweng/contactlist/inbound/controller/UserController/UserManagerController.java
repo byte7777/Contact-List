@@ -20,6 +20,11 @@ import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserManageService;
 import jakarta.validation.Valid;
 
+
+/**
+ * REST controller basic User function
+ * Provides endpoints such as register and login a User, add admin status and premium Status
+ */
 @RestController
 @RequestMapping("/rest/users")
 class UserManagerController {

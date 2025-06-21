@@ -10,73 +10,6 @@
 			"name": "Login, ChangePW, PremiumCheck & GetOne (mit JWT-Handling)",
 			"item": [
 				{
-					"name": "0. User Register",
-					"event": [
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									"\r",
-									"\r",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						},
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"if (pm.response.code === 200 || pm.response.code === 201) {\r",
-									"    const jwt = pm.response.text(); // JWT direkt aus dem Body lesen\r",
-									"    pm.environment.set(\"jwt\", jwt);\r",
-									"    console.log(\"JWT gespeichert:\", jwt);\r",
-									"} else {\r",
-									"    console.error(\"Registrierung fehlgeschlagen:\", pm.response.status);\r",
-									"}\r",
-									"\r",
-									""
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"auth": {
-							"type": "inherit"
-						},
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n  \"firstname\": \"Max\",\r\n  \"lastname\": \"Mustermann\",\r\n  \"email\": \"postmanTestNr3@exmaple.de\",\r\n  \"password\": \"password123\"\r\n}\r\n\r\n",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
-							"protocol": "http",
-							"host": [
-								"test-sweng-sweng-team09-contatllist-usermanager",
-								"wi-k8s",
-								"fh-muenster",
-								"de"
-							],
-							"path": [
-								"rest",
-								"users",
-								"register"
-							]
-						}
-					},
-					"response": []
-				},
-				{
 					"name": "1. Login User (plain JWT)",
 					"event": [
 						{
@@ -107,7 +40,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"email\": \"postmanTestNr4@exmaple.de\",\n    \"password\": \"password123\"\n}"
+							"raw": "{\n  \"email\": \"anna@example.com\",\n  \"password\": \"pass123\"\n}"
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
@@ -151,16 +84,22 @@
 						"header": [
 							{
 								"key": "Content-Type",
-								"value": "application/json"
+								"value": "application/json",
+								"disabled": true
 							},
 							{
 								"key": "Authorization",
-								"value": "Bearer {{jwt_token}}"
+								"value": "Bearer {{jwtMehrstuig2}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"postmanTestNr4@exmaple.de\",\n    \"pw\": \"password456\"\n}"
+							"raw": "{\n  \"email\": \"anna@example.com\",\n    \"pw\": \"password456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
@@ -207,12 +146,18 @@
 						"header": [
 							{
 								"key": "Content-Type",
-								"value": "application/json"
+								"value": "application/json",
+								"disabled": true
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"postmanTestNr4@exmaple.de\",\n    \"password\": \"password456\"\n}"
+							"raw": "{\n  \"email\": \"anna@example.com\",\n    \"password\": \"password456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
@@ -264,7 +209,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{jwt_token}}"
+								"value": "Bearer {{jwtMehrstuig2}}"
 							}
 						],
 						"url": {
@@ -311,7 +256,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{jwt_token}}"
+								"value": "Bearer {{jwtMehrstuig2}}"
 							}
 						],
 						"url": {
@@ -333,6 +278,66 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "Password wieder resetetn",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status ist 200 oder 204', function () {",
+									"    pm.expect([200, 204]).to.include(pm.response.code);",
+									"});",
+									"pm.test('Antwort vorhanden', function () {",
+									"    pm.expect(pm.response.text()).to.be.a('string');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwtMehrstuig2}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"anna@example.com\",\n    \"pw\": \"pass123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"change-pw",
+								""
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -346,7 +351,10 @@
 							"listen": "prerequest",
 							"script": {
 								"exec": [
-									"\r",
+									"// 1. Prüfe, ob Statuscode 200 oder 201 (Login erfolgreich)\r",
+									"pm.test(\"Statuscode ist 200 oder 201\", function () {\r",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+									"});\r",
 									"\r",
 									""
 								],
@@ -358,15 +366,19 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"if (pm.response.code === 200 || pm.response.code === 201) {\r",
-									"    const jwt = pm.response.text(); // JWT direkt aus dem Body lesen\r",
-									"    pm.environment.set(\"jwt\", jwt);\r",
-									"    console.log(\"JWT gespeichert:\", jwt);\r",
-									"} else {\r",
-									"    console.error(\"Registrierung fehlgeschlagen:\", pm.response.status);\r",
-									"}\r",
 									"\r",
-									""
+									"// 2. JWT aus dem Response-Body als Text holen\r",
+									"const jwt = pm.response.text().trim();\r",
+									"\r",
+									"// 3. Prüfen, ob das JWT nicht leer ist\r",
+									"pm.test(\"JWT ist vorhanden und kein leerer String\", function () {\r",
+									"    pm.expect(jwt).to.not.be.empty;\r",
+									"    pm.expect(jwt).to.match(/^[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+\\.[A-Za-z0-9-_]+$/); // JWT Format\r",
+									"});\r",
+									"\r",
+									"// 4. JWT als Umgebungsvariable speichern\r",
+									"pm.environment.set(\"jwtMehrStufig\", jwt);\r",
+									"console.log(\"JWT wurde als Umgebungsvariable gespeichert:\", jwt);"
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -381,7 +393,7 @@
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\r\n  \"firstname\": \"Max\",\r\n  \"lastname\": \"Mustermann\",\r\n  \"email\": \"userUpdate@example.de\",\r\n  \"password\": \"password123\"\r\n}\r\n\r\n",
+							"raw": "{\r\n  \"email\": \"anna@example.com\",\r\n  \"password\": \"pass123\"\r\n}\r\n\r\n",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -389,61 +401,10 @@
 							}
 						},
 						"url": {
-							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
 							"protocol": "http",
 							"host": [
 								"test-sweng-sweng-team09-contatllist-usermanager",
-								"wi-k8s",
-								"fh-muenster",
-								"de"
-							],
-							"path": [
-								"rest",
-								"users",
-								"register"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "1. Login User (plain JWT)",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test('Statuscode ist 200', function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"var jwt = pm.response.text();",
-									"pm.test('JWT ist nicht leer', function () {",
-									"    pm.expect(jwt).to.be.a('string').and.not.empty;",
-									"});",
-									"pm.environment.set('jwt_token', jwt);"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"email\": \"userUpdate@example.de\",\n  \"password\": \"password123\"\n}"
-						},
-						"url": {
-							"raw": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
-							"protocol": "http",
-							"host": [
-								"sweng-sweng-team09-contatllist-usermanager",
 								"wi-k8s",
 								"fh-muenster",
 								"de"
@@ -468,8 +429,8 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"var jsonData = pm.response.json();",
-									"pm.test('Vorname wurde auf Moritz geändert', function () {",
-									"    pm.expect(jsonData.firstName).to.eql('Moritz');",
+									"pm.test('Vorname wurde auf mogi geändert', function () {",
+									"    pm.expect(jsonData.firstName).to.eql('mogi');",
 									"});"
 								],
 								"type": "text/javascript",
@@ -482,7 +443,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{jwt_token}}"
+								"value": "Bearer {{jwtMehrStufig}}"
 							}
 						],
 						"url": {
@@ -516,8 +477,8 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"var jsonData = pm.response.json();",
-									"pm.test('Nachname wurde auf Mustermann geändert', function () {",
-									"    pm.expect(jsonData.lastName).to.eql('Mustermann');",
+									"pm.test('Nachname wurde auf Muellmann geändert', function () {",
+									"    pm.expect(jsonData.lastName).to.eql('Muellmann');",
 									"});"
 								],
 								"type": "text/javascript",
@@ -530,11 +491,11 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{jwt_token}}"
+								"value": "Bearer {{jwtMehrStufig}}"
 							}
 						],
 						"url": {
-							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/lastname/Musterman",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/lastname/muellmann",
 							"protocol": "http",
 							"host": [
 								"test-sweng-sweng-team09-contatllist-usermanager",
@@ -547,7 +508,7 @@
 								"users",
 								"update",
 								"lastname",
-								"Musterman"
+								"muellmann"
 							]
 						}
 					},
@@ -564,11 +525,11 @@
 									"    pm.response.to.have.status(200);",
 									"});",
 									"var jsonData = pm.response.json();",
-									"pm.test('Vorname ist jetzt Moritz', function () {",
-									"    pm.expect(jsonData.firstName).to.eql('Moritz');",
+									"pm.test('Vorname ist jetzt mogi', function () {",
+									"    pm.expect(jsonData.firstName).to.eql('mogi');",
 									"});",
-									"pm.test('Nachname ist jetzt Mustermann', function () {",
-									"    pm.expect(jsonData.lastName).to.eql('Mustermann');",
+									"pm.test('Nachname ist jetzt Muellmann', function () {",
+									"    pm.expect(jsonData.lastName).to.eql('Muellmann');",
 									"});"
 								],
 								"type": "text/javascript",
@@ -581,7 +542,7 @@
 						"header": [
 							{
 								"key": "Authorization",
-								"value": "Bearer {{jwt_token}}"
+								"value": "Bearer {{jwtMehrStufig}}"
 							}
 						],
 						"url": {

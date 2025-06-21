@@ -212,6 +212,8 @@ private String token;
     public void updateEmail_BadEmail() throws Exception {
         String badEmail = "notanemail";
 
+
+        
         mockMvc.perform(put("/rest/users/update/email/" + badEmail)
                 .header(HttpHeaders.AUTHORIZATION, token))
                 .andExpect(status().isBadRequest());

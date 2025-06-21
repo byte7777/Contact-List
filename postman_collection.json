@@ -50,7 +50,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\r\n  \"firstname\": \"Max\",\r\n  \"lastname\": \"Mustermann\",\r\n  \"email\": \"neuerTest3€example.de\",\r\n  \"password\": \"deinPasswort123\"\r\n}\r\n\r\n",
+					"raw": "{\r\n  \"firstname\": \"Max\",\r\n  \"lastname\": \"Mustermann\",\r\n  \"email\": \"neuerTesttt@example.de\",\r\n  \"password\": \"deinPasswort123\"\r\n}\r\n\r\n",
 					"options": {
 						"raw": {
 							"language": "json"

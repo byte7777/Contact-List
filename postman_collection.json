@@ -1150,53 +1150,6 @@
 			"response": []
 		},
 		{
-			"name": "admin login",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"// 1. Allgemeiner Status-Code Test\r",
-							"pm.test(\"Status-Code ist erfolgreich\", function () {\r",
-							"    pm.expect(pm.response.code).to.be.within(200, 299);\r",
-							"});"
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{ \r\n    \"email\": \"neuerTesttt@example.de\",\r\n    \"password\": \"deinPasswort\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
-					"protocol": "http",
-					"host": [
-						"test-sweng-sweng-team09-contatllist-usermanager",
-						"wi-k8s",
-						"fh-muenster",
-						"de"
-					],
-					"path": [
-						"rest",
-						"users",
-						"login"
-					]
-				}
-			},
-			"response": []
-		},
-		{
 			"name": "admin getOne",
 			"event": [
 				{

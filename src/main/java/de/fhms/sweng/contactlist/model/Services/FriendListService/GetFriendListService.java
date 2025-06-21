@@ -1,9 +1,9 @@
 package de.fhms.sweng.contactlist.model.Services.FriendListService;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+
 import java.util.List;
-import java.util.Set;
+
 import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
@@ -11,23 +11,20 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
+
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
 import de.fhms.sweng.contactlist.model.Exception.FriendListNotFound;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
-import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 
 @Service
 public class GetFriendListService {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(GetFriendListService.class);
-    @Autowired
-    private FriendListRepository friendListRepository;
+  
     @Autowired
     private UserRepository userRepository;
 

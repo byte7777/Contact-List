@@ -14,14 +14,14 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
+
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.env.Environment;
+
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.model.Role;
-import de.fhms.sweng.contactlist.outbound.UserRepository;
+
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.IOException;
 import jakarta.annotation.PostConstruct;
@@ -38,10 +38,7 @@ public class JwtProvider {
     private long validityTime;
 
     private PrivateKey privateKey;
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    private Environment env;
+  
     
     /**
      * Initializes the JwtProvider by loading the signing key unless the test profile is active.

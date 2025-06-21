@@ -1,6 +1,5 @@
 package de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue;
 
-import java.util.UUID;
 import java.util.List;
 import java.util.Optional;
 

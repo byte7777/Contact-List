@@ -3,7 +3,7 @@ package de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.cloud.openfeign.FallbackFactory;
-import org.springframework.stereotype.Component;
+
 
 import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
 import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;

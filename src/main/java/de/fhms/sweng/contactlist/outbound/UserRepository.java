@@ -8,7 +8,7 @@ import org.springframework.stereotype.Repository;
 import de.fhms.sweng.contactlist.model.User;
 
 @Repository
-public interface UserRepository extends JpaRepository<User, Integer>, CustomUserRepository {
+public interface UserRepository extends JpaRepository<User, Integer> {
     
     boolean existsById(Long id);
     void deleteById(Long id);

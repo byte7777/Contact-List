@@ -4,7 +4,6 @@ import java.time.Instant;
 import java.util.UUID;
 
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
-import jakarta.annotation.Generated;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;

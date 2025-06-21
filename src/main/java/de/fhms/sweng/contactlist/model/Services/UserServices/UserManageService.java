@@ -12,9 +12,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
-import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
@@ -28,8 +26,8 @@ import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.A
 import de.fhms.sweng.contactlist.model.FriendList;
 import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
+
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
 
@@ -42,17 +40,11 @@ public class UserManageService {
     @Autowired
     private UserRepository userRepository;
 
-    // Security components
-    @Autowired
-    private JwtProvider jwtProvider;
     @Autowired
     private AuthenticationManager authenticationManager; 
+
     @Autowired
     private PasswordEncoder passwordEncoder;
-
-    //Event Stuff ?
-    private OutboxRepository outboxRepository;
-    private ObjectMapper objectMapper;
 
     @Autowired
     private OutboxEventService eventPublisher;

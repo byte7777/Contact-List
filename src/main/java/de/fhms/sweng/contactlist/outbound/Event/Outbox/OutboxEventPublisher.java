@@ -14,7 +14,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue.DeadLetterEvent;
 import de.fhms.sweng.contactlist.model.EventPublisher.Outbox.OutboxEvent;
-import de.fhms.sweng.contactlist.model.Exception.OutboxDeliveryException;
 import de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue.DeadLetterRepository;
 import lombok.RequiredArgsConstructor;
 

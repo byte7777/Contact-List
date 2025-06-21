@@ -18,7 +18,6 @@ import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
-import jakarta.validation.constraints.Email;
 
 @Service
 @Transactional

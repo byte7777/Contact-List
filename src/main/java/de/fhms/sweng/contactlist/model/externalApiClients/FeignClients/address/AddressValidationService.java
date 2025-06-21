@@ -11,7 +11,6 @@ import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
-import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;
 import feign.RetryableException;
 
 @Service //NOCH IN DEN KLASSEN DIE DAS VERWENDEN ISVALID MITÜBERGEBEN VON ENTITY <-> DTO

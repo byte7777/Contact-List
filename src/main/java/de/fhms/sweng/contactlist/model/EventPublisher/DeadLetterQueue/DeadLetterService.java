@@ -2,7 +2,6 @@ package de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -117,23 +116,7 @@ public class DeadLetterService {
         return dtoList;
     }
 
-    /**
-     * Maps a DeadLetterEventDTO to a DeadLetterEvent entity.
-     *
-     * @param dto The DeadLetterEventDTO.
-     * @return The mapped DeadLetterEvent entity.
-     */
-    private DeadLetterEvent createEntity(DeadLetterEventDTO dto) {
-        DeadLetterEvent entity = new DeadLetterEvent();
-        entity.setId(dto.getId());
-        entity.setAggregateId(dto.getAggregateId());
-        entity.setEventType(dto.getEventType());
-        entity.setPayload(dto.getPayload());
-        entity.setFailedAt(dto.getFailedAt());
-        entity.setErrorMessage(dto.getErrorMessage());
-        entity.setResolved(dto.isResolved());
-        return entity;
-    }
+
 }
 
 

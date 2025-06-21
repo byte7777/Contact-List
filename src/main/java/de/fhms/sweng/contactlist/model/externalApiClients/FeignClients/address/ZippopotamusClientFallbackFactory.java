@@ -7,9 +7,7 @@ import java.util.Map;
 import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.stereotype.Component;
 
-import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;
-import feign.FeignException;
-import feign.RetryableException;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

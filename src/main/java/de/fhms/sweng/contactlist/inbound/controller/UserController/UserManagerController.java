@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import de.fhms.sweng.contactlist.inbound.Security.CustomUserDetails;
 import de.fhms.sweng.contactlist.inbound.Security.JwtProvider;
-import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
@@ -31,8 +30,7 @@ class UserManagerController {
     private UserManageService userService;
     @Autowired
     private JwtProvider jwtProvider;
-    @Autowired
-    private JwtValidator jwtValidator;
+
 
     /**
      * Registers a new user and returns a JWT token.
@@ -101,7 +99,6 @@ class UserManagerController {
         return updatedUser;
     }
 
-    //TODO GROSSE SICHERHEITSLÜCKE !!!
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/newAdmin")
     public String newAdmin(Authentication authorization) {

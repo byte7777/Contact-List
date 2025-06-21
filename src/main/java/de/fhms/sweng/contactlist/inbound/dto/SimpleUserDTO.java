@@ -3,7 +3,7 @@ package de.fhms.sweng.contactlist.inbound.dto;
 import java.time.LocalDate;
 
 import de.fhms.sweng.contactlist.model.Role;
-import jakarta.validation.constraints.Pattern;
+
 
 public class SimpleUserDTO {
 

@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.security.core.Authentication;
 
 import de.fhms.sweng.contactlist.inbound.Security.CustomUserDetails;
-import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserDeleteService;
 
 @RestController
@@ -18,8 +17,6 @@ public class DeleteUserController {
     
     @Autowired
     private UserDeleteService userService;
-    @Autowired
-    private JwtValidator jwtValidator;
 
     //TODO ADD CUSTOM USER ONLY FOR A POSTMAN TEST THAT IS MISSING FOR THIS API !!!
     

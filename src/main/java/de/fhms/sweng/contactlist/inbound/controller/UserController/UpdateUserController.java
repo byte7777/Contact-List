@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import de.fhms.sweng.contactlist.inbound.Security.CustomUserDetails;
-import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.UserServices.UserUpdateService;
 
@@ -19,8 +18,7 @@ public class UpdateUserController {
 
     @Autowired
     private UserUpdateService userService;
-    @Autowired
-    private JwtValidator jwtValidator;
+
     
    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("update/firstname/{newFirstName}")

@@ -1,6 +1,6 @@
 package de.fhms.sweng.contactlist.inbound.dto;
 
-import jakarta.annotation.Nullable;
+
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

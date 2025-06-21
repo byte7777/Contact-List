@@ -93,7 +93,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{ \r\n    \"email\": \"deinname@example.com\",\r\n    \"password\": \"deinPasswort123\"\r\n}",
+					"raw": "{ \r\n    \"email\": \"deinnamee@example.com\",\r\n    \"password\": \"deinPasswort123\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -652,7 +652,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{ \r\n    \"email\": \"deinname@example.com\",\r\n    \"password\": \"deinPasswort123\"\r\n}",
+					"raw": "{ \r\n    \"email\": \"deinnamee@example.com\",\r\n    \"password\": \"deinPasswort123\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -1391,7 +1391,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{ \r\n    \"email\": \"deinname@example.com\",\r\n    \"password\": \"deinPasswort123\"\r\n}",
+					"raw": "{ \r\n    \"email\": \"deinnamee@example.com\",\r\n    \"password\": \"deinPasswort123\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"

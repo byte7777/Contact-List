@@ -2,15 +2,9 @@ package de.fhms.sweng.contactlist.inbound.controller.Event.DeadLetterQueue;
 
 import java.time.Instant;
 
-import org.yaml.snakeyaml.events.Event;
 
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Lob;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
+
 
 
 public class DeadLetterEventDTO {

@@ -1,10 +1,5 @@
 package de.fhms.sweng.contactlist.model.Healthchecks;
 
-import org.springframework.boot.actuate.health.Health;
-import org.springframework.boot.actuate.health.HealthIndicator;
-import org.springframework.stereotype.Component;
-import org.springframework.web.reactive.function.client.WebClient;
-
 //TODO ANPASSEN
 
 /*@Component

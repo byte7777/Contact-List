@@ -7,7 +7,7 @@
 	},
 	"item": [
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+			"name": "Register",
 			"event": [
 				{
 					"listen": "prerequest",
@@ -76,7 +76,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+			"name": "Login",
 			"event": [
 				{
 					"listen": "test",
@@ -126,7 +126,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+			"name": "Password ändern",
 			"event": [
 				{
 					"listen": "test",
@@ -195,76 +195,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login Copy",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"// 1. Allgemeiner Status-Code Test\r",
-							"pm.test(\"Status-Code ist erfolgreich\", function () {\r",
-							"    pm.expect(pm.response.code).to.be.within(200, 299);\r",
-							"});"
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "apikey",
-					"apikey": [
-						{
-							"key": "value",
-							"value": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYXgubXVzdGVybWFubkBleGFtcGxlLmNvbSIsInJvbGUiOiJVU0VSIiwiaWQiOjEsImlhdCI6MTc0OTU2ODAzNywiZXhwIjoxNzQ5NTcxNjM3fQ.ZiquG3b_-5j1gPk9t38qrpfnZaXYOPm3XRp7DY5Sd2ckFxRvZGxMxQ8jjgmEYZBLdFezGfwNLO3QEaVrSS7sMZPTGeNfTFeIJvqHTPAKmQtiqVeQO3Mc4Ekh--xXRH9PehOwfAEJY-vV67KqyELVdKrnZY_3DNkFitQys-p_troVlAdLkQx23YAbxw6M8brr2Y3gKdBJhq33qIO6Y0CN_IFhUZmZTGjqZaFen9d748pvYyZ1qO57pJiGb4KaxeW7sbqc5sIyTeKbKxFZcEfj7m9LzXzGOHo8UDnjnPVlMQ-BEJvKscw4o4yAlme1AAt2zFLkoFRl-WlHCpRYX53mzQ",
-							"type": "string"
-						},
-						{
-							"key": "key",
-							"value": "Authentication",
-							"type": "string"
-						}
-					]
-				},
-				"method": "PUT",
-				"header": [
-					{
-						"key": "Authorization",
-						"value": "Bearer {{jwt}}",
-						"type": "text"
-					}
-				],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"pw\": \"deinPasswort123\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
-					"protocol": "http",
-					"host": [
-						"test-sweng-sweng-team09-contatllist-usermanager",
-						"wi-k8s",
-						"fh-muenster",
-						"de"
-					],
-					"path": [
-						"rest",
-						"users",
-						"change-pw",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+			"name": "get aufruf",
 			"event": [
 				{
 					"listen": "test",
@@ -313,7 +244,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/premium/",
+			"name": "premium hinzu",
 			"event": [
 				{
 					"listen": "test",
@@ -361,7 +292,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/firstname/neuer Name",
+			"name": "neuer name",
 			"event": [
 				{
 					"listen": "test",
@@ -416,7 +347,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/lastname/neuer name",
+			"name": "neuer nachname",
 			"event": [
 				{
 					"listen": "test",
@@ -462,7 +393,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/birthday/16.06.2003",
+			"name": "neuer GB",
 			"event": [
 				{
 					"listen": "test",
@@ -517,7 +448,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/age/21",
+			"name": "neues alter",
 			"event": [
 				{
 					"listen": "test",
@@ -572,7 +503,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/number/869586274",
+			"name": "neue Nummer",
 			"event": [
 				{
 					"listen": "test",
@@ -621,7 +552,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/update/notes/neue notes ",
+			"name": "neue notizen",
 			"event": [
 				{
 					"listen": "test",
@@ -670,56 +601,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"// 1. Allgemeiner Status-Code Test\r",
-							"pm.test(\"Status-Code ist erfolgreich\", function () {\r",
-							"    pm.expect(pm.response.code).to.be.within(200, 299);\r",
-							"});"
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "inherit"
-				},
-				"method": "GET",
-				"header": [
-					{
-						"key": "Authorization",
-						"value": "Bearer {{jwt}}",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
-					"protocol": "http",
-					"host": [
-						"test-sweng-sweng-team09-contatllist-usermanager",
-						"wi-k8s",
-						"fh-muenster",
-						"de"
-					],
-					"path": [
-						"rest",
-						"user",
-						"search",
-						"getOne",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
+			"name": "get (via email)",
 			"event": [
 				{
 					"listen": "test",
@@ -768,7 +650,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress?=",
+			"name": "get nur addresse",
 			"event": [
 				{
 					"listen": "test",
@@ -816,7 +698,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/1",
+			"name": "get simpleuser",
 			"request": {
 				"auth": {
 					"type": "inherit"
@@ -845,281 +727,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login Copy",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"// 1. Allgemeiner Status-Code Test\r",
-							"pm.test(\"Status-Code ist erfolgreich\", function () {\r",
-							"    pm.expect(pm.response.code).to.be.within(200, 299);\r",
-							"});"
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"auth": {
-					"type": "inherit"
-				},
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{ \r\n    \"email\": \"deinnamee@example.com\",\r\n    \"password\": \"deinPasswort123\"\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
-					"protocol": "http",
-					"host": [
-						"test-sweng-sweng-team09-contatllist-usermanager",
-						"wi-k8s",
-						"fh-muenster",
-						"de"
-					],
-					"path": [
-						"rest",
-						"users",
-						"login"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"// 1. Allgemeiner Status-Code Test\r",
-							"pm.test(\"Status-Code ist erfolgreich\", function () {\r",
-							"    pm.expect(pm.response.code).to.be.within(200, 299);\r",
-							"});\r",
-							"\r",
-							"// 2. Versuche, JSON zu parsen\r",
-							"let jsonData;\r",
-							"try {\r",
-							"    jsonData = pm.response.json();\r",
-							"    console.log(\"Antwort (JSON):\", jsonData);\r",
-							"\r",
-							"    // 3. Beispielhafte Feld-Tests – kannst du anpassen oder entfernen\r",
-							"    if (jsonData.firstname) {\r",
-							"        pm.test(\"Firstname ist vorhanden\", function () {\r",
-							"            pm.expect(jsonData.firstname).to.be.a(\"string\");\r",
-							"        });\r",
-							"    }\r",
-							"\r",
-							"    if (jsonData.token || jsonData.jwt) {\r",
-							"        const jwt = jsonData.token || jsonData.jwt;\r",
-							"        pm.environment.set(\"jwt\", jwt);\r",
-							"        console.log(\"JWT wurde gespeichert:\", jwt);\r",
-							"    }\r",
-							"\r",
-							"} catch (e) {\r",
-							"    console.warn(\"Antwort ist kein JSON:\", pm.response.text());\r",
-							"}\r",
-							"\r",
-							"// 4. Ausgabe von Request-Infos (optional, Debug)\r",
-							"console.log(\"Request-URL:\", pm.request.url.toString());\r",
-							"console.log(\"HTTP-Methode:\", pm.request.method);\r",
-							""
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"method": "GET",
-				"header": [
-					{
-						"key": "Authorization",
-						"value": "Bearer {{jwt}}",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
-					"protocol": "http",
-					"host": [
-						"test-sweng-sweng-team09-contatllist-usermanager",
-						"wi-k8s",
-						"fh-muenster",
-						"de"
-					],
-					"path": [
-						"rest",
-						"user",
-						"search",
-						"getOne",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"// 1. Allgemeiner Status-Code Test\r",
-							"pm.test(\"Status-Code ist erfolgreich\", function () {\r",
-							"    pm.expect(pm.response.code).to.be.within(200, 299);\r",
-							"});\r",
-							"\r",
-							"// 2. Versuche, JSON zu parsen\r",
-							"let jsonData;\r",
-							"try {\r",
-							"    jsonData = pm.response.json();\r",
-							"    console.log(\"Antwort (JSON):\", jsonData);\r",
-							"\r",
-							"    // 3. Beispielhafte Feld-Tests – kannst du anpassen oder entfernen\r",
-							"    if (jsonData.firstname) {\r",
-							"        pm.test(\"Firstname ist vorhanden\", function () {\r",
-							"            pm.expect(jsonData.firstname).to.be.a(\"string\");\r",
-							"        });\r",
-							"    }\r",
-							"\r",
-							"    if (jsonData.token || jsonData.jwt) {\r",
-							"        const jwt = jsonData.token || jsonData.jwt;\r",
-							"        pm.environment.set(\"jwt\", jwt);\r",
-							"        console.log(\"JWT wurde gespeichert:\", jwt);\r",
-							"    }\r",
-							"\r",
-							"} catch (e) {\r",
-							"    console.warn(\"Antwort ist kein JSON:\", pm.response.text());\r",
-							"}\r",
-							"\r",
-							"// 4. Ausgabe von Request-Infos (optional, Debug)\r",
-							"console.log(\"Request-URL:\", pm.request.url.toString());\r",
-							"console.log(\"HTTP-Methode:\", pm.request.method);\r",
-							""
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"method": "GET",
-				"header": [
-					{
-						"key": "Authorization",
-						"value": "Bearer {{jwt}}",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/get/",
-					"protocol": "http",
-					"host": [
-						"test-sweng-sweng-team09-contatllist-usermanager",
-						"wi-k8s",
-						"fh-muenster",
-						"de"
-					],
-					"path": [
-						"rest",
-						"user",
-						"search",
-						"get",
-						""
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"// 1. Erfolgreicher Status-Code\r",
-							"pm.test(\"Status-Code ist erfolgreich\", function () {\r",
-							"    pm.expect(pm.response.code).to.be.within(200, 299);\r",
-							"});\r",
-							"\r",
-							"// 2. Versuche, die Antwort als JSON zu lesen\r",
-							"let jsonData;\r",
-							"try {\r",
-							"    jsonData = pm.response.json();\r",
-							"    console.log(\"Antwort (JSON):\", jsonData);\r",
-							"\r",
-							"    // 3. Prüfung auf 'id'\r",
-							"    pm.test(\"ID ist vorhanden und eine Zahl\", function () {\r",
-							"        pm.expect(jsonData).to.have.property(\"id\");\r",
-							"        pm.expect(jsonData.id).to.be.a(\"number\");\r",
-							"    });\r",
-							"\r",
-							"    // 4. Prüfung auf Adressfelder (dürfen auch null sein)\r",
-							"    const fields = [\"street\", \"city\", \"state\", \"zipCode\", \"country\"];\r",
-							"    fields.forEach(field => {\r",
-							"        pm.test(`Feld '${field}' ist vorhanden`, function () {\r",
-							"            pm.expect(jsonData).to.have.property(field);\r",
-							"        });\r",
-							"    });\r",
-							"\r",
-							"} catch (e) {\r",
-							"    pm.test(\"Antwort ist kein gültiges JSON\", function () {\r",
-							"        throw new Error(\"Die Antwort konnte nicht als JSON geparsed werden.\");\r",
-							"    });\r",
-							"}\r",
-							"\r",
-							"// 5. Optional: Ausgabe von Meta-Infos\r",
-							"console.log(\"Request-URL:\", pm.request.url.toString());\r",
-							"console.log(\"HTTP-Methode:\", pm.request.method);\r",
-							""
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"method": "GET",
-				"header": [
-					{
-						"key": "Authorization",
-						"value": "Bearer {{jwt}}",
-						"type": "text"
-					}
-				],
-				"url": {
-					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/adress",
-					"protocol": "http",
-					"host": [
-						"test-sweng-sweng-team09-contatllist-usermanager",
-						"wi-k8s",
-						"fh-muenster",
-						"de"
-					],
-					"path": [
-						"rest",
-						"user",
-						"search",
-						"adress"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/id/1",
+			"name": "get simpleuser via emai",
 			"event": [
 				{
 					"listen": "test",
@@ -1167,76 +775,7 @@
 				"method": "GET",
 				"header": [],
 				"url": {
-					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/id/1",
-					"protocol": "http",
-					"host": [
-						"test-sweng-sweng-team09-contatllist-usermanager",
-						"wi-k8s",
-						"fh-muenster",
-						"de"
-					],
-					"path": [
-						"rest",
-						"user",
-						"search",
-						"getSimpleUser",
-						"id",
-						"1"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/email/deinname@example.com",
-			"event": [
-				{
-					"listen": "test",
-					"script": {
-						"exec": [
-							"// 1. Allgemeiner Status-Code Test\r",
-							"pm.test(\"Status-Code ist erfolgreich\", function () {\r",
-							"    pm.expect(pm.response.code).to.be.within(200, 299);\r",
-							"});\r",
-							"\r",
-							"// 2. Versuche, JSON zu parsen\r",
-							"let jsonData;\r",
-							"try {\r",
-							"    jsonData = pm.response.json();\r",
-							"    console.log(\"Antwort (JSON):\", jsonData);\r",
-							"\r",
-							"    // 3. Beispielhafte Feld-Tests – kannst du anpassen oder entfernen\r",
-							"    if (jsonData.firstname) {\r",
-							"        pm.test(\"Firstname ist vorhanden\", function () {\r",
-							"            pm.expect(jsonData.firstname).to.be.a(\"string\");\r",
-							"        });\r",
-							"    }\r",
-							"\r",
-							"    if (jsonData.token || jsonData.jwt) {\r",
-							"        const jwt = jsonData.token || jsonData.jwt;\r",
-							"        pm.environment.set(\"jwt\", jwt);\r",
-							"        console.log(\"JWT wurde gespeichert:\", jwt);\r",
-							"    }\r",
-							"\r",
-							"} catch (e) {\r",
-							"    console.warn(\"Antwort ist kein JSON:\", pm.response.text());\r",
-							"}\r",
-							"\r",
-							"// 4. Ausgabe von Request-Infos (optional, Debug)\r",
-							"console.log(\"Request-URL:\", pm.request.url.toString());\r",
-							"console.log(\"HTTP-Methode:\", pm.request.method);\r",
-							""
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			],
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/email/deinname@example.com",
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getSimpleUser/email/neuerTesttt@example.de",
 					"protocol": "http",
 					"host": [
 						"test-sweng-sweng-team09-contatllist-usermanager",
@@ -1250,14 +789,14 @@
 						"search",
 						"getSimpleUser",
 						"email",
-						"deinname@example.com"
+						"neuerTesttt@example.de"
 					]
 				}
 			},
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getOneFriend/101/102",
+			"name": "friendlist getOneFriend",
 			"event": [
 				{
 					"listen": "test",
@@ -1343,7 +882,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101",
+			"name": "get all friend",
 			"event": [
 				{
 					"listen": "test",
@@ -1416,7 +955,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/getAll/101/Max/Mustermann",
+			"name": "get friend name",
 			"event": [
 				{
 					"listen": "test",
@@ -1491,7 +1030,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendList/isFriends/101/102",
+			"name": "is in Friendlist",
 			"event": [
 				{
 					"listen": "test",
@@ -1552,7 +1091,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/newAdmin Copy",
+			"name": "admin upgrade",
 			"event": [
 				{
 					"listen": "test",
@@ -1604,7 +1143,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login ADMINLOGIN",
+			"name": "admin login",
 			"event": [
 				{
 					"listen": "test",
@@ -1628,7 +1167,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{ \r\n    \"email\": \"deinnamee@example.com\",\r\n    \"password\": \"deinPasswort123\"\r\n}",
+					"raw": "{ \r\n    \"email\": \"deinnamee@example.com\",\r\n    \"password\": \"deinPasswort\"\r\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -1654,7 +1193,7 @@
 			"response": []
 		},
 		{
-			"name": "http://test-sweng-sweng-team09-gateway.wi-k8s.fh-muenster.de/rest/user/search/admin/getOne/1",
+			"name": "admin getOne",
 			"event": [
 				{
 					"listen": "test",
@@ -1745,7 +1284,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/getOne/1",
+			"name": "admin search id",
 			"event": [
 				{
 					"listen": "test",
@@ -1820,7 +1359,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/address/get/1",
+			"name": "admin search  email",
 			"event": [
 				{
 					"listen": "test",
@@ -1899,7 +1438,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/firstname/Max",
+			"name": "admin search vorname",
 			"event": [
 				{
 					"listen": "test",
@@ -1982,7 +1521,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/lastname/Mustermann",
+			"name": "admin search  nachname",
 			"event": [
 				{
 					"listen": "test",
@@ -2058,7 +1597,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/age/25",
+			"name": "admin search alter",
 			"event": [
 				{
 					"listen": "test",
@@ -2134,7 +1673,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/birthday/01.01.1999",
+			"name": "admin search gb",
 			"event": [
 				{
 					"listen": "test",
@@ -2210,7 +1749,7 @@
 			"response": []
 		},
 		{
-			"name": "http://sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/admin/all/number/+491234567890",
+			"name": "admin search nummer",
 			"event": [
 				{
 					"listen": "test",

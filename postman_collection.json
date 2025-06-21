@@ -1,35 +1,53 @@
 {
+
 	"info": {
-		"_postman_id": "a1fe924e-edee-4a64-a849-503939682a8f",
-		"name": "PostmanTestSoftware",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "45536044"
+
+		"_postman_id": "4340aa4d-ccb2-4022-b5e7-5bfffa78353c",
+
+		"name": "postman_collection",
+
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+
 	},
+
 	"item": [
+
 		{
-			"name": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
-			"event": [
-				{
-					"listen": "prerequest",
-					"script": {
-						"exec": [
-							"const email = pm.environment.get(\"email\");\r",
-							"const password = pm.environment.get(\"password\");\r",
-							"\r",
-							"if (!email || !password) {\r",
-							"    throw new Error(\"Email und Passwort müssen gesetzt sein.\");\r",
-							"}\r",
-							"\r",
-							"const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;\r",
-							"if (!emailRegex.test(email)) {\r",
-							"    throw new Error(\"Ungültige E-Mail-Adresse.\");\r",
-							"}\r",
-							"\r",
-							""
-						],
-						"type": "text/javascript",
-						"packages": {}
-					}
-				}
-			]}]
+
+			"name": "DummyTest",
+
+			"request": {
+
+				"method": "GET",
+
+				"header": [],
+
+				"url": {
+
+					"raw": "www.fh-muenster.de",
+
+					"host": [
+
+						"www",
+
+						"fh-muenster",
+
+						"de"
+
+					]
+
+				},
+
+				"description": "Replace this test by your own test requests"
+
+			},
+
+			"response": []
+
+		}
+
+	],
+
+	"protocolProfileBehavior": {}
+
 }

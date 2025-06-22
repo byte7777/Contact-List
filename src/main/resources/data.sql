@@ -19,7 +19,7 @@ INSERT INTO users (
 ) VALUES (
     101, 'Anna', 'Mustermann', 25, '01.01.1999', '+491234567890', 'anna@example.com',
     '{bcrypt}$2a$10$PFuT.IAbU7xp5.cs3kfu.Ojqlla24draRk9We0brSV2i4j3chL80C',
-    'pass123.', 'USER', false, NULL, 0, 101
+    'pass123', 'USER', false, NULL, 0, 101
 );
 
 -- max 
@@ -29,7 +29,7 @@ INSERT INTO users (
 ) VALUES (
     102, 'Max', 'Beispiel', 30, '15.03.1994', '+49111222333', 'max@example.com',
     '{bcrypt}$2a$10$9964NcNOdPr0Od7BDp87L.VRufiuz3W56civ8x9iXZHU0A3lQLtZi',
-    'securepass.', 'USER', true, '2025-12-31', 5, 102
+    'securepass', 'USER', true, '2025-12-31', 5, 102
 );
 
 -- admin 
@@ -63,20 +63,6 @@ INSERT INTO user_friends (friend_list_id, friend_id) VALUES (203, 102);
 -- ================================
 -- Event-Log-Einträge
 -- ================================
-
---INSERT INTO event_log (id, aggregate_id, event_type, payload, failed_at, error_message, resolved) VALUES
- --(1001, 101, 'USER_UPDATED', '{"id":101,"newFields":{"firstname":"Anna"}}', NULL, NULL, false),
- --(1002, 102, 'USER_UPDATED', '{"id":102,"newFields":{"firstname":"Max"}}', NULL, NULL, false),
- --(1003, 103, 'USER_UPDATED', '{"id":103,"newFields":{"firstname":"Admin"}}', NULL, NULL, false);
-
---INSERT INTO outbox_event (id, aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at)
---VALUES (1, 10001, 'USER_UPDATED', '{"id":101,"newFields":{"firstname":"Anna"}}', '2025-06-22T12:00:00Z', false, 0, NULL);
-
---INSERT INTO outbox_event (id, aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at)
---VALUES (2, 100002, 'USER_UPDATED', '{"id":102,"newFields":{"firstname":"Max"}}', '2025-06-22T12:01:00Z', false, 0, NULL);
-
---INSERT INTO outbox_event (id, aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at)
---VALUES (3, 100003, 'USER_UPDATED', '{"id":103,"newFields":{"firstname":"Admin"}}', '2025-06-22T12:02:00Z', false, 0, NULL);
 
 INSERT INTO outbox_event (
     aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at

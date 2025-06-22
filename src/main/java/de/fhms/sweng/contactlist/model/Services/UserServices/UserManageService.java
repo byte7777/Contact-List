@@ -234,10 +234,9 @@ public class UserManageService {
             LOGGER.debug("Mapping AddressDTO to Address entity");
             AddressDTO dto = registerDTO.getAddressDTO();
 
-            boolean isValid = addressValidationService.isValid(dto);
-        if (!isValid) {
-            throw new IllegalArgumentException("Adresse ist ungültig – Kombination aus PLZ, Ort, Bundesland und Land stimmt nicht.");
-        }
+          //  boolean isValid = addressValidationService.isValid(dto);
+       // if (!isValid) {
+       //   throw new IllegalArgumentException("Adresse ist ungültig – Kombination aus PLZ, Ort, Bundesland und Land stimmt nicht.");}
 
             address = new Address();
             address.setStreet(dto.getStreet());

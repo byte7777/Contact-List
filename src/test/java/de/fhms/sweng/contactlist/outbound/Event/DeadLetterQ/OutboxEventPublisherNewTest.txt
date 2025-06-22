@@ -26,8 +26,7 @@ import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxEventPublisher;
 import de.fhms.sweng.contactlist.outbound.Event.Outbox.OutboxRepository;
 
 @SpringBootTest
-@Disabled // Entfernen, wenn du laufen lassen willst
-class OutboxEventPublisherTest {
+class OutboxEventPublisherNewTest {
 
     @Autowired
     private OutboxEventPublisher publisher;

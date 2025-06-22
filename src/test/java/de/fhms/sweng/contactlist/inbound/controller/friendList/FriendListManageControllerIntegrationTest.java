@@ -1,93 +1,49 @@
 package de.fhms.sweng.contactlist.inbound.controller.friendList;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-
-import de.fhms.sweng.contactlist.inbound.dto.FriendRequestDTO;
-import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
-import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.FriendList;
-import de.fhms.sweng.contactlist.model.User;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyInFriendListException;
-import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendListService;
-import de.fhms.sweng.contactlist.outbound.FriendListRepository;
-import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
-import de.fhms.sweng.contactlist.outbound.UserRepository;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.web.context.WebApplicationContext;
 
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
-@Transactional
+@AutoConfigureMockMvc
+@ActiveProfiles("test")
+@Disabled
 class FriendListManageControllerIntegrationTest {
 
     @Autowired
-    private WebApplicationContext context;
+    private MockMvc mockMvc;
+
     @Autowired
     private ObjectMapper objectMapper;
-    @Autowired
-    private FriendRequestRepository friendRequestRepo;
-    @Autowired
-    private FriendListRepository friendListRepository;
-    @Autowired
-    private UserRepository userRepository;
 
-    private MockMvc mockMvc;
-    private String aliceJwt;
+    @Autowired
+    private de.fhms.sweng.contactlist.outbound.FriendListRepository friendListRepository;
+
     private String annaJwt;
-    private UserDTO annaUserDTO;
 
     @BeforeEach
-    void setUp() throws Exception {
-        friendRequestRepo.deleteAll();
-        friendListRepository.deleteAll();
-        userRepository.deleteAll();
-
-        mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
-
-        // Alice registrieren
-        RegisterDTO alice = new RegisterDTO();
-        alice.setFirstname("Alice");
-        alice.setLastname("Sender");
-        alice.setEmail("alice@example.com");
-        alice.setPassword("password");
-        alice.setAge(30);
-        alice.setNotes("sender test");
-
-        mockMvc.perform(post("/rest/users/register")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(alice)))
-            .andExpect(status().isOk());
-
-        // Alice einloggen (wie gehabt)
-        LoginDTO loginAlice = new LoginDTO();
-        loginAlice.setEmail("alice@example.com");
-        loginAlice.setPassword("password");
-
-        MvcResult aliceLoginResult = mockMvc.perform(post("/rest/users/login")
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(loginAlice)))
-            .andExpect(status().isOk())
-            .andReturn();
-
-        aliceJwt = aliceLoginResult.getResponse().getContentAsString();
-
-        // Anna einloggen (ist schon in der Datenbank, laut data.sql)
-        LoginDTO loginAnna = new LoginDTO();
+    void setup() throws Exception {
+        // Annahme: Users wurden per SQL eingespielt (ids 101, 103)
+        // Anna einloggen und JWT holen
+        var loginAnna = new de.fhms.sweng.contactlist.inbound.dto.LoginDTO();
         loginAnna.setEmail("anna@example.com");
-        loginAnna.setPassword("pass123");
+        loginAnna.setPassword("pass123.");
 
         MvcResult annaLoginResult = mockMvc.perform(post("/rest/users/login")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -96,34 +52,39 @@ class FriendListManageControllerIntegrationTest {
             .andReturn();
 
         annaJwt = annaLoginResult.getResponse().getContentAsString();
-
-        // Anna-User laden für UserDTO (z. B. für Add/Remove)
-        User anna = userRepository.findByEmail("anna@example.com");
-        annaUserDTO = new UserDTO();
-        annaUserDTO.setId(anna.getId());
-        annaUserDTO.setEmail(anna.getEmail());
     }
 
     @Test
-    @Disabled
-    void aliceAddsAndRemovesAnnaAsFriend() throws Exception {
-        // Alice fügt Anna als Freund hinzu
-        mockMvc.perform(put("/rest/friendList/add-Friend/")
-                .header("Authorization", "Bearer " + annaJwt)
-                .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(annaUserDTO)))
-            .andExpect(status().isOk());
-            //.andExpect(jsonPath("$.friends[0].email").value("anna@example.com"));
+    void addAndRemoveFriend_success() throws Exception {
+        // === Add admin (103) zur Freundesliste von Anna (101) ===
+        UserDTO adminDto = new UserDTO();
+        adminDto.setId(103);
+        adminDto.setEmail("admin@example.com");
 
-        // Alice entfernt Anna wieder als Freund
-        mockMvc.perform(delete("/rest/friendList/remove-Friend/")
-                .header("Authorization", "Bearer " + annaJwt)
+        // Freund hinzufügen
+        MvcResult addResult = mockMvc.perform(put("/rest/friendList/add-Friend/")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + annaJwt)
                 .contentType(MediaType.APPLICATION_JSON)
-                .content(objectMapper.writeValueAsString(annaUserDTO)))
+                .content(objectMapper.writeValueAsString(adminDto)))
+            .andExpect(status().isOk())
+            .andReturn();
+
+        String responseAdd = addResult.getResponse().getContentAsString();
+        assertThat(responseAdd).contains("admin@example.com");
+
+        // Prüfe, dass Admin jetzt in Annas Freundesliste ist
+        var annasFriends = friendListRepository.findById(101).orElseThrow();
+        assertThat(annasFriends.getFriendList()).extracting("id").contains(103);
+
+        // === Freund wieder entfernen ===
+        mockMvc.perform(delete("/rest/friendList/remove-Friend/")
+                .header(HttpHeaders.AUTHORIZATION, "Bearer " + annaJwt)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(adminDto)))
             .andExpect(status().isOk());
+
+        // Prüfe, dass Admin jetzt nicht mehr in Annas Freundesliste ist
+        var updatedFriends = friendListRepository.findById(101).orElseThrow();
+        assertThat(updatedFriends.getFriendList()).extracting("id").doesNotContain(103);
     }
 }
-
-
-
-

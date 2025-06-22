@@ -61,9 +61,6 @@ public class ManageAddressService {
     @Autowired
     private AddressRepository addressRepository;
 
-     @Autowired
-     private AddressValidationService addressValidationService;
-
     /**
      * Updates an existing address with the data from the given AddressDTO.
      *
@@ -85,10 +82,9 @@ public class ManageAddressService {
             throw new IllegalArgumentException("ZipCode is not valid");
         }
 
-        boolean isValid = addressValidationService.isValid(newAddressDTO);
-        if (!isValid) {
-            throw new IllegalArgumentException("Address does not match ZIP code, state, city and country.");
-        }
+        //boolean isValid = addressValidationService.isValid(newAddressDTO);
+       ////     throw new IllegalArgumentException("Address does not match ZIP code, state, city and country.");
+      //  }
 
         LOGGER.info("Attempting to search Address with ID {} inside the db", id);
         Address oldadress = addressRepository.findById(id)

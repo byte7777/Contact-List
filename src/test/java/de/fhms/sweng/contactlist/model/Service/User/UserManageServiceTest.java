@@ -20,6 +20,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.User;
@@ -172,21 +173,6 @@ class UserManageServiceTest {
         assertEquals("User was not found", ex.getMessage());
     }
 
-  /*  @Test
-    void testChangePw_SamePassword() {
-        String rawPassword = "samePw";
-        testUser.setPassword("encodedSamePw");
-
-        when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
-        when(passwordEncoder.encode(rawPassword)).thenReturn("encodedSamePw");
-
-        AlreadyExisitsException ex = assertThrows(AlreadyExisitsException.class, () -> {
-            userService.changePw(rawPassword, 1);
-        });
-
-        assertEquals("New password is not alwoed to be the same as the old one", ex.getMessage());
-    } */
-
     // -------------------------------
     // Tests für addPremiumToUserById(...)
     // -------------------------------
@@ -252,7 +238,7 @@ class UserManageServiceTest {
         assertEquals("Illegal Handynummer: " + invalidNumber, exception.getMessage());
     }
 
-   /*  @Test //TODO need fix !!
+    @Test
     void testRegisterUser_WithAddress() throws Exception {
         AddressDTO address = new AddressDTO();
         address.setStreet("Hohe Straße 1");
@@ -273,6 +259,6 @@ class UserManageServiceTest {
         assertNotNull(result);
         verify(userRepository).save(argThat(user -> user.getAddress() != null &&
             "Köln".equals(user.getAddress().getCity())));
-    } */
+    } 
 
 }

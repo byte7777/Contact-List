@@ -21,7 +21,6 @@ public class FriendRequestController {
     @Autowired
     private FriendRequestService friendRequestService;
     
-    //TODO ADD POSTMAN
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/add/{senderID}/{receiverID}")
    // public FriendRequestDTO sendFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
@@ -29,21 +28,18 @@ public class FriendRequestController {
         return friendRequestService.sendFriendRequest(senderID, receiverID);
     }
 
-    //TODO ADD POSTMAN
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/cancel")
     public String cancelFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
         return friendRequestService.cancelFriendRequest(friendRequestDTO);
     }
 
-     //TODO ADD POSTMAN
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/accept")
     public FriendRequestDTO acceptFriendRequest(@RequestBody FriendRequestDTO friendRequestDTO) {
         return friendRequestService.acceptFriendRequest(friendRequestDTO);
     }
 
-     //TODO ADD POSTMAN
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @PutMapping("/get/{id}")
     public List<FriendRequestDTO> getAllFriendRequestForOneUser(@PathVariable int id) {

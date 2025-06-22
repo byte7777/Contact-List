@@ -2753,6 +2753,20 @@
 		},
 		{
 			"name": "deadletter delete",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Response contains 'Dead Letter was delete'\", function () {\r",
+							"    pm.expect(pm.response.text()).to.include(\"Dead Letter was delete\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
 			"request": {
 				"method": "DELETE",
 				"header": [
@@ -2764,7 +2778,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "pm.test(\"Response contains 'Dead Letter was delete'\", function () {\r\n    pm.expect(pm.response.text()).to.include(\"Dead Letter was delete\");\r\n});\r\n",
+					"raw": "\r\n",
 					"options": {
 						"raw": {
 							"language": "json"

@@ -16,11 +16,11 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"let json = pm.response.json();",
-									"pm.environment.set(\"JWTFRQUSER101\", json.jwt);",
+									"pm.environment.set(\"JWTFRQUSER101\", pm.response.text());",
 									"pm.test(\"JWT for User101 gespeichert\", function () {",
-									"   pm.expect(json.jwt).to.be.a('string');",
-									"});"
+									"   pm.expect(pm.response.text()).to.be.a('string').and.to.have.length.above(20);",
+									"});",
+									""
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -60,11 +60,11 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"let json = pm.response.json();",
-									"pm.environment.set(\"JWTFRQUSER103\", json.jwt);",
+									"pm.environment.set(\"JWTFRQUSER103\", pm.response.text());",
 									"pm.test(\"JWT for User103 gespeichert\", function () {",
-									"   pm.expect(json.jwt).to.be.a('string');",
-									"});"
+									"   pm.expect(pm.response.text()).to.be.a('string').and.to.have.length.above(20); // Länge nach Gefühl",
+									"});",
+									""
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -109,7 +109,7 @@
 									"pm.test(\"FriendRequest erstellt\", function () {",
 									"   pm.expect(json.senderId).to.eql(101);",
 									"   pm.expect(json.receiverId).to.eql(103);",
-									"   pm.expect(json.status).to.eql('PENDING');",
+									"   pm.expect(json.friendRequestStatus).to.eql('PENDING');",
 									"});"
 								],
 								"type": "text/javascript",
@@ -148,12 +148,14 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"let list = pm.response.json();",
-									"pm.test(\"Mindestens eine Anfrage vorhanden\", function () {",
-									"   pm.expect(list.length).to.be.gte(1);",
-									"   let found = list.some(req => req.senderId === 101 && req.receiverId === 103 && req.status === 'PENDING');",
-									"   pm.expect(found).to.be.true;",
-									"});"
+									"let json = pm.response.json();",
+									"pm.environment.set(\"friendRequestId\", json.id || json[0]?.id); // falls es ein Array ist",
+									"pm.test(\"FriendRequest erstellt\", function () {",
+									"    pm.expect(json.senderId || json[0]?.senderId).to.eql(101);",
+									"    pm.expect(json.receiverId || json[0]?.receiverId).to.eql(103);",
+									"    pm.expect(json.friendRequestStatus || json[0]?.friendRequestStatus).to.eql('PENDING');",
+									"});",
+									""
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -191,8 +193,10 @@
 							"script": {
 								"exec": [
 									"pm.test(\"FriendRequest was successfully decliended.\", function () {",
-									"   pm.expect(pm.response.text()).to.include('cancel');",
-									"});"
+									"   pm.expect(pm.response.text()).to.eql('FriendRequest was successfully decliended.');",
+									"});",
+									"",
+									""
 								],
 								"type": "text/javascript",
 								"packages": {}

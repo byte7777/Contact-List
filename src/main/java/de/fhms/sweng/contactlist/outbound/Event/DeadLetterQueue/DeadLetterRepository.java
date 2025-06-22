@@ -31,7 +31,7 @@ public interface DeadLetterRepository extends JpaRepository<DeadLetterEvent, Int
      * @param id the ID of the dead letter event
      * @return an Optional containing the DeadLetterEvent if found, or empty if not found
      */
-    Optional<DeadLetterEvent> findById(UUID id);
+    Optional<DeadLetterEvent> findById(Integer id);
 
-    void deleteById(UUID id);
+    void deleteById(Integer id);
 }

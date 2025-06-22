@@ -19,7 +19,6 @@ import de.fhms.sweng.contactlist.inbound.externalApi.FunController;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.JokeService;
 
 @ExtendWith(MockitoExtension.class)
-@SpringBootTest
 @ActiveProfiles("test")
 class FunControllerIntegrationTest {
 
@@ -36,8 +35,7 @@ class FunControllerIntegrationTest {
         mockMvc = MockMvcBuilders.standaloneSetup(funController).build();
     }
 
-    //TODO!!
-  /*  @Test
+   @Test
     void getJoke_ReturnsJokeString() throws Exception {
         // Arrange
         String expectedJoke = "Warum können Geister so schlecht lügen? Weil man durch sie hindurchsieht!";
@@ -47,6 +45,6 @@ class FunControllerIntegrationTest {
         mockMvc.perform(MockMvcRequestBuilders.get("/rest/fun/joke"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(expectedJoke));
-    } */
+    } 
 }
 

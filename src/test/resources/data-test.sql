@@ -67,3 +67,14 @@ INSERT INTO user_friends (friend_list_id, friend_id) VALUES (203, 102);
  -- (1001, 101, 'USER_UPDATED', '{"id":101,"newFields":{"firstname":"Anna"}}', NULL, NULL, false),
  -- (1002, 102, 'USER_UPDATED', '{"id":102,"newFields":{"firstname":"Max"}}', NULL, NULL, false),
  -- (10003, 103, 'USER_UPDATED', '{"id":103,"newFields":{"firstname":"Admin"}}', NULL, NULL, false);
+
+
+INSERT INTO outbox_event (id, aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at)
+VALUES (1, 101, 'USER_UPDATED', '{"id":101,"newFields":{"firstname":"Anna"}}', '2025-06-22T12:00:00Z', false, 0, NULL);
+
+INSERT INTO outbox_event (id, aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at)
+VALUES (2, 102, 'USER_UPDATED', '{"id":102,"newFields":{"firstname":"Max"}}', '2025-06-22T12:01:00Z', false, 0, NULL);
+
+INSERT INTO outbox_event (id, aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at)
+VALUES (3, 103, 'USER_UPDATED', '{"id":103,"newFields":{"firstname":"Admin"}}', '2025-06-22T12:02:00Z', false, 0, NULL);
+

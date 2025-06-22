@@ -24,7 +24,7 @@ public class OutboxEvent {
 
     @Id
     @GeneratedValue
-    private UUID id;
+    private int id;
 
     private int aggregateId;  
    
@@ -44,7 +44,7 @@ public class OutboxEvent {
      * Gets the unique identifier of the outbox event.
      * @return the event UUID
      */
-    public UUID getId() {
+    public int getId() {
         return id;
     }
 
@@ -52,7 +52,7 @@ public class OutboxEvent {
      * Sets the unique identifier of the outbox event.
      * @param id the event UUID
      */
-    public void setId(UUID id) {
+    public void setId(int id) {
         this.id = id;
     }
 

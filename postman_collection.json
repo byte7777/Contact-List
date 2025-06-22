@@ -7,6 +7,757 @@
 	},
 	"item": [
 		{
+			"name": "Login, ChangePW, PremiumCheck & GetOne (mit JWT-Handling)",
+			"item": [
+				{
+					"name": "1. Login User (plain JWT)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Statuscode ist 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"var jwt = pm.response.text();",
+									"pm.test('JWT ist nicht leer', function () {",
+									"    pm.expect(jwt).to.be.a('string').and.not.empty;",
+									"});",
+									"pm.environment.set('jwt_token', jwt);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"anna@example.com\",\n  \"password\": \"pass123\"\n}"
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2. Passwort ändern",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status ist 200 oder 204', function () {",
+									"    pm.expect([200, 204]).to.include(pm.response.code);",
+									"});",
+									"pm.test('Antwort vorhanden', function () {",
+									"    pm.expect(pm.response.text()).to.be.a('string');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwtMehrstuig2}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"anna@example.com\",\n    \"pw\": \"password456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"change-pw",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "3. Erneutes Login mit neuem Passwort (plain JWT)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Statuscode ist 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"var jwt = pm.response.text();",
+									"pm.test('Neues JWT ist nicht leer', function () {",
+									"    pm.expect(jwt).to.be.a('string').and.not.empty;",
+									"});",
+									"pm.environment.set('jwt_token', jwt);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"anna@example.com\",\n    \"password\": \"password456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4. Premium-Status prüfen",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Statuscode 200",
+									"pm.test('Statuscode ist 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"// Parse JSON",
+									"var jsonData = pm.response.json();",
+									"// Feld isPremiumUser ist true",
+									"pm.test('User ist PremiumUser', function () {",
+									"    pm.expect(jsonData.isPremiumUser).to.eql(true);",
+									"});",
+									"// (Optional) Feld premiumUntil vorhanden?",
+									"pm.test('premiumUntil ist vorhanden (darf auch null sein)', function () {",
+									"    pm.expect(jsonData).to.have.property('premiumUntil');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwtMehrstuig2}}"
+							}
+						],
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/premium/",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"premium",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "5. GetOne (mit neuem JWT)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Statuscode ist 200', function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"var jsonData = pm.response.json();",
+									"pm.test('Enthält userId', function () {",
+									"    pm.expect(jsonData.userId).to.exist;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwtMehrstuig2}}"
+							}
+						],
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"user",
+								"search",
+								"getOne",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Password wieder resetetn",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status ist 200 oder 204', function () {",
+									"    pm.expect([200, 204]).to.include(pm.response.code);",
+									"});",
+									"pm.test('Antwort vorhanden', function () {",
+									"    pm.expect(pm.response.text()).to.be.a('string');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{jwtMehrstuig2}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"anna@example.com\",\n    \"pw\": \"pass123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"change-pw",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "DeleteMehrstufigUserTest",
+			"item": [
+				{
+					"name": "Register User 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response enthält ein JWT als String\", function () {",
+									"    var jwt = pm.response.text();",
+									"    pm.expect(jwt).to.be.a(\"string\").and.not.empty;",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstname\": \"Anna\",\n  \"lastname\": \"Testerin\",\n  \"email\": \"anna.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Register User 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Response enthält ein JWT als String\", function () {",
+									"    var jwt = pm.response.text();",
+									"    pm.expect(jwt).to.be.a(\"string\").and.not.empty;",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"firstname\": \"Ben\",\n  \"lastname\": \"Tester\",\n  \"email\": \"ben.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User 1",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response enthält ein JWT als String\", function () {",
+									"    var jwt = pm.response.text();",
+									"    pm.expect(jwt).to.be.a(\"string\").and.not.empty;",
+									"});",
+									"",
+									"// Token für Folgeanfragen speichern",
+									"pm.environment.set('DeleteMehrstufigJWT', pm.response.json().token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"anna.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login User 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Response enthält ein JWT als String\", function () {",
+									"    var jwt = pm.response.text();",
+									"    pm.expect(jwt).to.be.a(\"string\").and.not.empty;",
+									"});",
+									"",
+									"pm.environment.set('DeleteMehrstufigJWT2', pm.response.json().token);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"ben.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User 1 by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"User wurde gelöscht\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    pm.expect(pm.response.text()).to.include(\"deleted\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{DeleteMehrstufigJWT}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/deleteUser",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"user",
+								"deleteUser"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete User 2 by Email",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"User by Email gelöscht\", function () {",
+									"    pm.response.to.have.status(200);",
+									"    pm.expect(pm.response.text()).to.include(\"deleted\");",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{DeleteMehrstufigJWT2}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"ben.mehrstufig+2@example.de\"\n}"
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/deleteUser/email",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"user",
+								"deleteUser",
+								"email"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Re-Login User 1 (sollte failen)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Login User 1 nach Delete fehlschlägt\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400,401,403,404]);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"anna.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}"
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Re-Login User 2 (sollte failen)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Login User 2 nach Delete fehlschlägt\", function () {",
+									"    pm.expect(pm.response.code).to.be.oneOf([400,401,403,404]);",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"ben.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
+						},
+						"url": {
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+							"protocol": "http",
+							"host": [
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
+							],
+							"path": [
+								"rest",
+								"users",
+								"login"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "Register",
 			"event": [
 				{
@@ -1776,6 +2527,142 @@
 						"all",
 						"number",
 						"+491234567890"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deadletter get",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// 1. Allgemeiner Status-Code Test\r",
+							"pm.test(\"Status-Code ist erfolgreich\", function () {\r",
+							"    pm.expect(pm.response.code).to.be.within(200, 299);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJuZXVlclRlc3R0dHRAZXhhbXBsZS5kZSIsInJvbGUiOiJBRE1JTiIsImlkIjoyLCJpYXQiOjE3NTA2MDE5NTgsImV4cCI6MTc1MDYwNTU1OH0.QYxS4E1wdaDXyFWr9aVkEzuQvPCU3dD-6hrubdsHDGJnxy8MxLMcA8cvQaDRS5LlNz0C78o0Y5Pkzro4_4dBV1zLEm_1w76XibEKMbn59wGYatY7ZvZs96Rqyfw-JdqxIt5WD_OTvVUSkkL_G9KEjkiMhzoLE3DK83XSxd4gmcJrro-IZCsnm7Cd3Gqp4yMJn0VC126y3m-3_RDfypKss33DB1FPwDy8mllO0iadgdsotcfuWZk8dj09OCPLXjpJPCLDOReI0n4XeB89Q5H6cKrrrnWATYwusZOp20KtvrS687RKdG-QdehNp6dHuwFIquWel8O3VU5pM6DnXKAfHw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/dead-events/get",
+					"protocol": "http",
+					"host": [
+						"test-sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"dead-events",
+						"get"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deadletter resend",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 404\", function () {\r",
+							"    pm.response.to.have.status(404);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJuZXVlclRlc3R0dHRAZXhhbXBsZS5kZSIsInJvbGUiOiJBRE1JTiIsImlkIjoyLCJpYXQiOjE3NTA2MDE5NTgsImV4cCI6MTc1MDYwNTU1OH0.QYxS4E1wdaDXyFWr9aVkEzuQvPCU3dD-6hrubdsHDGJnxy8MxLMcA8cvQaDRS5LlNz0C78o0Y5Pkzro4_4dBV1zLEm_1w76XibEKMbn59wGYatY7ZvZs96Rqyfw-JdqxIt5WD_OTvVUSkkL_G9KEjkiMhzoLE3DK83XSxd4gmcJrro-IZCsnm7Cd3Gqp4yMJn0VC126y3m-3_RDfypKss33DB1FPwDy8mllO0iadgdsotcfuWZk8dj09OCPLXjpJPCLDOReI0n4XeB89Q5H6cKrrrnWATYwusZOp20KtvrS687RKdG-QdehNp6dHuwFIquWel8O3VU5pM6DnXKAfHw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/dead-events/resend/301",
+					"protocol": "http",
+					"host": [
+						"test-sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"dead-events",
+						"resend",
+						"301"
+					],
+					"query": [
+						{
+							"key": "Authorization",
+							"value": "Bearer {{jwtAdmin}}",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deadletter delete",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer {{jwtAdmin}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "pm.test(\"Response contains 'Dead Letter was delete'\", function () {\r\n    pm.expect(pm.response.text()).to.include(\"Dead Letter was delete\");\r\n});\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/dead-events/delete/101",
+					"protocol": "http",
+					"host": [
+						"test-sweng-sweng-team09-contatllist-usermanager",
+						"wi-k8s",
+						"fh-muenster",
+						"de"
+					],
+					"path": [
+						"rest",
+						"dead-events",
+						"delete",
+						"101"
 					]
 				}
 			},

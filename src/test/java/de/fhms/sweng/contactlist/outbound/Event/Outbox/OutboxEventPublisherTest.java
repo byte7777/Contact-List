@@ -3,7 +3,6 @@ package de.fhms.sweng.contactlist.outbound.Event.Outbox;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -19,12 +18,7 @@ import static org.mockito.ArgumentMatchers.eq;
 import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.doNothing;
-import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 import org.mockito.MockitoAnnotations;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
@@ -42,7 +36,7 @@ import de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue.DeadLetterReposi
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 @SpringBootTest
-@Disabled
+@Disabled // Entfernen, wenn du die Tests laufen lassen willst!
 class OutboxEventPublisherTest {
 
     @Autowired
@@ -65,7 +59,7 @@ class OutboxEventPublisherTest {
         MockitoAnnotations.openMocks(this);
     }
 
-    private OutboxEvent createOutboxEvent(UUID id, int retryCount) {
+    private OutboxEvent createOutboxEvent(int id, int retryCount) {
         OutboxEvent event = new OutboxEvent();
         event.setId(id);
         event.setAggregateId(101);
@@ -80,7 +74,7 @@ class OutboxEventPublisherTest {
     @Test
     @Disabled
     void shouldPublishSuccessfullyAndMarkAsPublished() {
-        UUID eventId = UUID.randomUUID();
+        int eventId = 1;
         OutboxEvent event = createOutboxEvent(eventId, 0);
         when(outboxRepository.findPendingEvents()).thenReturn(List.of(event));
 
@@ -89,63 +83,56 @@ class OutboxEventPublisherTest {
         verifyNoInteractions(deadLetterRepository);
     }
 
-   /* @Test
+    /*  
+    @Test
     @Disabled //TODO
     void shouldRetryEventIfPublishingFailsButRetryCountBelowFive() {
         // Arrange
-        OutboxEvent event = createOutboxEvent(UUID.randomUUID(), 2); // retryCount = 2
-        when(outboxRepository.findPendingEvents()).thenReturn(List.of(event)); // Gibt Liste zurück!
+        OutboxEvent event = createOutboxEvent(2, 2); // retryCount = 2
+        when(outboxRepository.findPendingEvents()).thenReturn(List.of(event));
         doThrow(new AmqpException("Temporary error")).when(rabbitTemplate)
-            .convertAndSend(anyString(), anyString(), any(Object.class));      // Werft Exception IM LOOP
+            .convertAndSend(anyString(), anyString(), any(Object.class));
 
         // Act
         publisher.processOutboxEvents();
 
-        // Assert: Retry count sollte inkrementiert worden sein
+        // Assert
         assertEquals(3, event.getRetryCount(), "Retry count should be incremented by 1");
         assertNotNull(event.getLastTriedAt(), "LastTriedAt should be set");
 
-        // Es darf nicht als published markiert werden und nicht im DeadLetter landen
-        verify(outboxRepository, never()).markAsPublished(any());
+        verify(outboxRepository, never()).markAsPublished(anyInt());
         verify(deadLetterRepository, never()).save(any());
-        // Optional: Prüfen, dass keine Löschung stattfindet
-        verify(outboxRepository, never()).deleteById(any());
-    }  */
+        verify(outboxRepository, never()).deleteById(anyInt());
+    }  
+    */
 
-
-   @Test
-   @Disabled //TODO
+    @Test
+    @Disabled //TODO
     void shouldMoveToDeadLetterAfterFiveRetriesWithoutThrowing() {
         OutboxEvent event = new OutboxEvent();
-        event.setId(UUID.randomUUID());
+        int eventId = 3;
+        event.setId(eventId);
         event.setAggregateId(42);
         event.setEventType(EventType.USER_CREATED);
         event.setPayload("{\"test\":\"payload\"}");
         event.setRetryCount(4);   // WICHTIG!
         event.setCreatedAt(Instant.now());
-        event.setPublished(false); // WICHTIG!
-
+        event.setPublished(false);
 
         when(outboxRepository.findPendingEvents()).thenReturn(List.of(event));
         doThrow(new AmqpException("Permanent error"))
                 .when(rabbitTemplate).convertAndSend(anyString(), anyString(), any(Object.class));
-        when(outboxRepository.findById(any())).thenReturn(Optional.of(event));
-
+        when(outboxRepository.findById(anyInt())).thenReturn(Optional.of(event));
 
         publisher.processOutboxEvents();
 
-        // Jetzt MUSS save aufgerufen worden sein!
-        verify(deadLetterRepository).save(any(DeadLetterEvent.class)); // Für Captor:
-        // verify(deadLetterRepository).save(deadLetterCaptor.capture());
-        // DeadLetterEvent saved = deadLetterCaptor.getValue();
-        verify(outboxRepository).deleteById(event.getId());
-        verify(outboxRepository, never()).markAsPublished(any());
+        verify(deadLetterRepository).save(any(DeadLetterEvent.class));
+        verify(outboxRepository).deleteById(eventId);
+        verify(outboxRepository, never()).markAsPublished(anyInt());
 
         assertEquals(5, event.getRetryCount());
         assertNotNull(event.getLastTriedAt());
     }
-
-
 
     @Test
     void shouldDoNothingWhenNoPendingEventsExist() {
@@ -158,49 +145,45 @@ class OutboxEventPublisherTest {
 
     @Test
     void shouldNotProcessAlreadyPublishedEvents() {
-    OutboxEvent publishedEvent = createOutboxEvent(UUID.randomUUID(), 0);
-    publishedEvent.setPublished(true);
+        OutboxEvent publishedEvent = createOutboxEvent(4, 0);
+        publishedEvent.setPublished(true);
 
-    when(outboxRepository.findPendingEvents()).thenReturn(List.of(publishedEvent));
+        when(outboxRepository.findPendingEvents()).thenReturn(List.of(publishedEvent));
 
-    publisher.processOutboxEvents();
+        publisher.processOutboxEvents();
 
-    verify(rabbitTemplate, never()).convertAndSend(anyString(), anyString(), any(Object.class));
-    verify(outboxRepository, never()).markAsPublished(any());
-    verifyNoInteractions(deadLetterRepository);
-}
+        verify(rabbitTemplate, never()).convertAndSend(anyString(), anyString(), any(Object.class));
+        verify(outboxRepository, never()).markAsPublished(anyInt());
+        verifyNoInteractions(deadLetterRepository);
+    }
 
     @Test
     void shouldLogAndContinueIfOneEventFailsAndAnotherSucceeds() {
+        OutboxEvent successEvent = createOutboxEvent(5, 0);
+        successEvent.setPayload("{\"success\":true}");
+        OutboxEvent failEvent = createOutboxEvent(6, 4);
+        failEvent.setPayload("{\"fail\":true}");
 
-    OutboxEvent successEvent = createOutboxEvent(UUID.randomUUID(), 0);
-    successEvent.setPayload("{\"success\":true}");
-    OutboxEvent failEvent = createOutboxEvent(UUID.randomUUID(), 4);
-    failEvent.setPayload("{\"fail\":true}");
+        when(outboxRepository.findPendingEvents()).thenReturn(List.of(successEvent, failEvent));
 
-    when(outboxRepository.findPendingEvents()).thenReturn(List.of(successEvent, failEvent));
+        doNothing().when(rabbitTemplate).convertAndSend(
+                eq("usermanger.events.exchange"), eq("USER_CREATED"), eq(successEvent.getPayload()));
 
-   
-    doNothing().when(rabbitTemplate).convertAndSend(
-            eq("usermanger.events.exchange"), eq("USER_CREATED"), eq(successEvent.getPayload()));
+        doThrow(new AmqpException("Rabbit is sad")).when(rabbitTemplate).convertAndSend(
+                eq("usermanger.events.exchange"), eq("USER_CREATED"), eq(failEvent.getPayload()));
 
-    doThrow(new AmqpException("Rabbit is sad")).when(rabbitTemplate).convertAndSend(
-            eq("usermanger.events.exchange"), eq("USER_CREATED"), eq(failEvent.getPayload()));
+        publisher.processOutboxEvents();
 
-    publisher.processOutboxEvents();
-
-   // verify(outboxRepository).markAsPublished(successEvent.getId());
-   // verify(deadLetterRepository).save(any());
-    verify(outboxRepository).deleteById(failEvent.getId());
+        // verify(outboxRepository).markAsPublished(successEvent.getId());
+        // verify(deadLetterRepository).save(any());
+        verify(outboxRepository).deleteById(failEvent.getId());
     }
-
-
 
     @Test
     void shouldHandleMultipleRetriesAndDeadLetterEventsInSameRun() {
-        OutboxEvent retryEvent = createOutboxEvent(UUID.randomUUID(), 2);
+        OutboxEvent retryEvent = createOutboxEvent(7, 2);
         retryEvent.setPayload("{\"retry\":true}");
-        OutboxEvent deadEvent = createOutboxEvent(UUID.randomUUID(), 4);
+        OutboxEvent deadEvent = createOutboxEvent(8, 4);
         deadEvent.setPayload("{\"dead\":true}");
 
         when(outboxRepository.findPendingEvents()).thenReturn(List.of(retryEvent, deadEvent));
@@ -215,13 +198,12 @@ class OutboxEventPublisherTest {
 
         verify(deadLetterRepository).save(any());
         verify(outboxRepository).deleteById(deadEvent.getId());
-        verify(outboxRepository, never()).markAsPublished(any());
+        verify(outboxRepository, never()).markAsPublished(anyInt());
     }
 
-   @Test
+    @Test
     void shouldMoveToDeadLetterQueueAfterFifthFailureWithoutThrowing() {
-        // Arrange
-        UUID eventId = UUID.randomUUID();
+        int eventId = 9;
         OutboxEvent event = new OutboxEvent();
         event.setId(eventId);
         event.setAggregateId(42);
@@ -239,7 +221,6 @@ class OutboxEventPublisherTest {
         publisher.processOutboxEvents();
 
         // Assert
-        // Dead-letter wurde gespeichert
         verify(deadLetterRepository).save(deadLetterCaptor.capture());
         DeadLetterEvent deadLetter = deadLetterCaptor.getValue();
 
@@ -250,16 +231,10 @@ class OutboxEventPublisherTest {
         assertFalse(deadLetter.isResolved());
         assertNotNull(deadLetter.getFailedAt());
 
-        // Event wurde gelöscht
         verify(outboxRepository).deleteById(eventId);
+        verify(outboxRepository, never()).markAsPublished(anyInt());
 
-        // Kein publish-Marker
-        verify(outboxRepository, never()).markAsPublished(any());
-
-        // Retry-Status wurde erhöht
         assertEquals(5, event.getRetryCount());
         assertNotNull(event.getLastTriedAt());
     }
-
-
 }

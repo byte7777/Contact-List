@@ -46,7 +46,7 @@ public class UserDTO {
     private Role role;
     private boolean isPremiumUser; //for better methoden implemention 
     private LocalDate premiumUntil = null; 
-    private int messageCount = 0; //TODO: Implement message count into the createDTO methods
+    private int messageCount = 0; 
    
 
     // Parameterized constructor

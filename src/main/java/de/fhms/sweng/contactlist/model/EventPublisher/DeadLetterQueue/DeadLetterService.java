@@ -50,7 +50,7 @@ public class DeadLetterService {
      * @throws NotFoundException If the event is not found.
      * @throws RuntimeException If resending fails due to AMQP issues.
      */
-    public void resendEvent(UUID id) {
+    public void resendEvent(Integer id) {
         LOGGER.trace("Attempting to resend dead letter event with ID {}", id);
         DeadLetterEvent event = deadLetterRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Event not found"));
@@ -78,7 +78,7 @@ public class DeadLetterService {
      *
      * @param id The ID of the dead letter event to delete.
      */
-    public void deleteEvent(UUID id) {
+    public void deleteEvent(Integer id) {
         LOGGER.trace("Deleting dead letter event with ID {}", id);
         deadLetterRepository.deleteById(id);
         LOGGER.trace("Deleted dead letter event with ID {}", id);

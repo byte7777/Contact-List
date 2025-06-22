@@ -40,7 +40,6 @@ public class DeadLetterController {
         return deadLetterService.getUnresolvedEvents();
     }
 
-    //TODO ADD POSTMAN TEST
     /**
      * Resends a dead letter event by its UUID.
      *
@@ -49,12 +48,11 @@ public class DeadLetterController {
      */
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("resend/{id}")
-    public String resend(@PathVariable UUID id) {
+    public String resend(@PathVariable Integer id) {
         deadLetterService.resendEvent(id);
         return "Resend was successfully";
     }
 
-    //TODO ADD POSTMAN TEST
     /**
      * Deletes a dead letter event by its UUID.
      *
@@ -63,7 +61,7 @@ public class DeadLetterController {
      */
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @DeleteMapping("/delete/{id}")
-    public String delete(@PathVariable UUID id) {
+    public String delete(@PathVariable Integer id) {
         deadLetterService.deleteEvent(id);
         return "Dead Letter was delete";
     }

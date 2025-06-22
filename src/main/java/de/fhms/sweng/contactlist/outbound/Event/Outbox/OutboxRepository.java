@@ -31,5 +31,9 @@ public interface OutboxRepository extends JpaRepository<OutboxEvent, UUID> {
      */
     @Modifying
     @Query("UPDATE OutboxEvent e SET e.published = true WHERE e.id = :id")
-    void markAsPublished(@Param("id") UUID id);
+    void markAsPublished(@Param("id") int id);
+
+    void deleteById(int id);
+
+    Object findById(int anyInt);
 }

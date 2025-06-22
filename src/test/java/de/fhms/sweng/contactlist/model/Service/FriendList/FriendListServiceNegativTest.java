@@ -108,9 +108,34 @@ public class FriendListServiceNegativTest {
         assertEquals("oldFriend is null", ex.getMessage());
     } 
 
-    @Test //TODO FIX TEST !!
+ @Test
     void testDeleteUserFromFriendListFromId_UserNotInList_ThrowsException() {
+        // User 1 (Testuser) anlegen
+        User testUser = new User();
+        testUser.setId(1);
+        testUser.setFirstname("John");
+        testUser.setLastname("Doe");
+        testUser.setEmail("john@example.com");
+        testUser.setAge(30);
+
+        // User 2 (alter Freund) anlegen
+        User oldFriend = new User();
+        oldFriend.setId(2);
+        oldFriend.setFirstname("Jane");
+        oldFriend.setLastname("Doe");
+        oldFriend.setEmail("jane@example.com");
+        oldFriend.setAge(25);
+
+        // Leere Freundeslisten erstellen und setzen
+        FriendList testFriendList = new FriendList();
+        testUser.setFriendList(testFriendList);
+
+        FriendList oldFriendList = new FriendList();
+        oldFriend.setFriendList(oldFriendList);
+
+        // Mock-Setup für beide User
         when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
+        when(userRepository.findById(2)).thenReturn(Optional.of(oldFriend));
 
         UserDTO friendDTO = new UserDTO(2, "Jane", "Doe", "jane@example.com", 25);
 
@@ -118,6 +143,7 @@ public class FriendListServiceNegativTest {
                 userService.deleteUserFromFriendListFromId(1, friendDTO)
         );
         assertEquals("User is not in the friend list.", ex.getMessage());
-    } 
+    }
+
 
 }

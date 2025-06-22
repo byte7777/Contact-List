@@ -20,6 +20,39 @@ import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.A
  * Provides methods for updating, deleting, retrieving, and validating addresses.
  * Handles mapping between Address and AddressDTO objects and integrates with external address validation services.
  */
+/**
+ * Service class for managing Address entities.
+ * <p>
+ * Provides methods for updating, deleting, and retrieving addresses,
+ * as well as mapping between Address and AddressDTO objects.
+ * </p>
+ *
+ * <p>
+ * This service handles validation of address data, including ZIP code format
+ * and consistency between address fields (ZIP code, state, city, country).
+ * </p>
+ *
+ * <p>
+ * All operations are transactional and use the AddressRepository for persistence.
+ * </p>
+ *
+ * <p>
+ * Typical usage:
+ * <ul>
+ *   <li>Update an address by ID with new data</li>
+ *   <li>Delete an address by ID</li>
+ *   <li>Retrieve an address by ID</li>
+ *   <li>Map between Address and AddressDTO</li>
+ * </ul>
+ * </p>
+ *
+ * @author [Your Name]
+ * @version 1.0
+ * @see AddressRepository
+ * @see AddressValidationService
+ * @see Address
+ * @see AddressDTO
+ */
 @Service
 @Transactional
 public class ManageAddressService {
@@ -110,6 +143,13 @@ public class ManageAddressService {
         LOGGER.info("Successfully deleted address with ID {}", addressDTO.getId());
     }
 
+    
+    /**
+     * Retrieves an address from the database by its ID.
+     * @param id The ID of the address to retrieve.
+     * @return The AddressDTO object corresponding to the found address.
+     * @throws NotFoundException If the address is not found in the database.
+     */
      public AddressDTO getAddressById(int id) throws NotFoundException {
         LOGGER.trace("Started getAdressById for address ID {}", id);
         

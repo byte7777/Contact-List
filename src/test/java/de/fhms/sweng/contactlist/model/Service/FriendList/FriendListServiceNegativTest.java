@@ -100,7 +100,7 @@ public class FriendListServiceNegativTest {
 
     // ========== deleteUserFromFriendListFromId ==========
 
-     @Test //TODO FIX TEST !!
+     @Test 
     void testDeleteUserFromFriendListFromId_NullFriend_ThrowsException() {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () ->
                 userService.deleteUserFromFriendListFromId(1, null)

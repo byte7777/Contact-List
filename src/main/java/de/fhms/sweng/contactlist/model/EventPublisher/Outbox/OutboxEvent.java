@@ -5,6 +5,8 @@ import java.util.UUID;
 
 import de.fhms.sweng.contactlist.model.EventPublisher.EventType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Lob;
@@ -25,7 +27,10 @@ public class OutboxEvent {
     private UUID id;
 
     private int aggregateId;  
-    private EventType eventType;   
+   
+    @Enumerated(EnumType.STRING)
+    private EventType eventType;
+
    
     @Lob
     private String payload;   

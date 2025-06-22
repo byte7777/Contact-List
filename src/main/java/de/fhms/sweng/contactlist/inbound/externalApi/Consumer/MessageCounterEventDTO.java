@@ -24,11 +24,6 @@ public class MessageCounterEventDTO {
         this.messageCounter = messageCounter;
     }
 
-    @Override
-    public String toString() {
-        return "MessageCounterEvent{chatId=" + id + ", messageCounter=" + messageCounter + "}";
-    }
-
     /**
      * Gets the chat or event ID.
      *

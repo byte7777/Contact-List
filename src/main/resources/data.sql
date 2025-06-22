@@ -63,6 +63,16 @@ INSERT INTO user_friends (friend_list_id, friend_id) VALUES (203, 102);
 -- ================================
 
 --INSERT INTO event_log (id, aggregate_id, event_type, payload, failed_at, error_message, resolved) VALUES
- -- (1001, 101, 'USER_UPDATED', '{"id":101,"newFields":{"firstname":"Anna"}}', NULL, NULL, false),
- -- (1002, 102, 'USER_UPDATED', '{"id":102,"newFields":{"firstname":"Max"}}', NULL, NULL, false),
- -- (10003, 103, 'USER_UPDATED', '{"id":103,"newFields":{"firstname":"Admin"}}', NULL, NULL, false);
+ --(1001, 101, 'USER_UPDATED', '{"id":101,"newFields":{"firstname":"Anna"}}', NULL, NULL, false),
+ --(1002, 102, 'USER_UPDATED', '{"id":102,"newFields":{"firstname":"Max"}}', NULL, NULL, false),
+ --(1003, 103, 'USER_UPDATED', '{"id":103,"newFields":{"firstname":"Admin"}}', NULL, NULL, false);
+
+INSERT INTO outbox_event (id, aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at)
+VALUES ('b43eb5e4-0a74-4871-b86e-9ff04b8000a7', 101, 'USER_UPDATED', '{"id":101,"newFields":{"firstname":"Anna"}}', '2025-06-22T12:00:00Z', false, 0, NULL);
+
+INSERT INTO outbox_event (id, aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at)
+VALUES ('0a9d8b50-8762-4c3f-9c88-c6d4d6a9556e', 102, 'USER_UPDATED', '{"id":102,"newFields":{"firstname":"Max"}}', '2025-06-22T12:01:00Z', false, 0, NULL);
+
+INSERT INTO outbox_event (id, aggregate_id, event_type, payload, created_at, published, retry_count, last_tried_at)
+VALUES ('eab70de7-390b-46de-97a7-474c668dd70d', 103, 'USER_UPDATED', '{"id":103,"newFields":{"firstname":"Admin"}}', '2025-06-22T12:02:00Z', false, 0, NULL);
+

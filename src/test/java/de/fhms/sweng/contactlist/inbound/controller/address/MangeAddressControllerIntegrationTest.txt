@@ -1,0 +1,74 @@
+package de.fhms.sweng.contactlist.inbound.controller.address;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
+import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
+import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
+import de.fhms.sweng.contactlist.model.Address;
+import de.fhms.sweng.contactlist.model.User;
+import de.fhms.sweng.contactlist.outbound.AddressRepository;
+import de.fhms.sweng.contactlist.outbound.FriendListRepository;
+import de.fhms.sweng.contactlist.outbound.FriendRequestRepository;
+import de.fhms.sweng.contactlist.outbound.UserRepository;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.context.WebApplicationContext;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@SpringBootTest
+@Transactional
+public class MangeAddressControllerIntegrationTest {
+
+    @Autowired
+    private WebApplicationContext context;
+
+    @Autowired
+    private ObjectMapper objectMapper;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    private MockMvc mockMvc;
+    private String token;
+
+    @BeforeEach
+    void setUp() throws Exception {
+        mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
+
+        // Login für Admin (muss zu deiner Datenbank passen)
+        LoginDTO loginDTO = new LoginDTO();
+        loginDTO.setEmail("admin@example.com");
+        loginDTO.setPassword("admin123");
+
+        MvcResult loginResult = mockMvc.perform(post("/rest/users/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(loginDTO)))
+                .andExpect(status().isOk())
+                .andReturn();
+
+        token = loginResult.getResponse().getContentAsString(); 
+    }
+
+    @Test
+    void searchAddress_success() throws Exception {
+        mockMvc.perform(get("/rest/address/get/")
+                .header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk());
+    }
+}
+
+
+
+

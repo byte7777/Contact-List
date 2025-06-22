@@ -65,6 +65,11 @@ public class ManageFriendListService {
 
             //check friends from boths sides to the FriendList
            FriendList userFriendListFromFriend = newFriendEntity.getFriendList();
+            if (userFriendListFromFriend == null) {
+                userFriendListFromFriend = new FriendList();
+                newFriendEntity.setFriendList(userFriendListFromFriend);
+            }
+
            if (userFriendListFromFriend.contains(user)) {
                throw new AlreadyInFriendListException("User is already in the friend list."); } //if the user is already in the friendList
             
@@ -119,7 +124,7 @@ public class ManageFriendListService {
 
      //mapping from DTO TO USER for DB 
      @Generated("jacoco-exclude")
-     private UserDTO createUserDTO(User userEnitiy) {
+    public UserDTO createUserDTO(User userEnitiy) {
         return new UserDTO()
         .setId(userEnitiy.getId())
         .setFirstname(userEnitiy.getFirstname())
@@ -172,11 +177,7 @@ public class ManageFriendListService {
         .setFriends(usersFriendListDtos); 
     }
 
-    private List<User> createUserEntityList(List<UserDTO> userDTOs) {
-        return userDTOs.stream()
-            .map(this::createUser) 
-            .collect(Collectors.toList());
-    }
+ 
     
     
     

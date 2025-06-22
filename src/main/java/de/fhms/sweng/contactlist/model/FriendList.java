@@ -170,28 +170,4 @@ public class FriendList {
         return "FriendList [friendList=" + friendList + "]";
     }
 
-    /**
-     * Gets the size of the friend list.
-     * @return the number of friends
-     */
-    public int getFriendListSize() {
-        return friendList.size();
-    }
-
-    /**
-     * Checks if the friend list is empty.
-     * @return true if the friend list is empty, false otherwise
-     */
-    public boolean isFriendListEmpty() {
-        return friendList.isEmpty();
-    }
-
-    /**
-     * Checks if a user is in the friend list.
-     * @param user the user to check
-     * @return true if the user is in the friend list, false otherwise
-     */
-    public boolean isFriendInList(User user) {
-        return friendList.contains(user);
-    }
 }

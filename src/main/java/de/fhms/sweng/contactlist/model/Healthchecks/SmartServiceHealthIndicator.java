@@ -1,6 +1,5 @@
 package de.fhms.sweng.contactlist.model.Healthchecks;
 
-//TODO ANPASSEN
 
 /*@Component
 public class SmartServiceHealthIndicator implements HealthIndicator {

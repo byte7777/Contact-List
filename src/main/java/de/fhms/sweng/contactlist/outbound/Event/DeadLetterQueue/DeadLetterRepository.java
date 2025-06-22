@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -30,5 +31,7 @@ public interface DeadLetterRepository extends JpaRepository<DeadLetterEvent, Int
      * @param id the ID of the dead letter event
      * @return an Optional containing the DeadLetterEvent if found, or empty if not found
      */
-    Optional<DeadLetterEvent> findById(int id);
+    Optional<DeadLetterEvent> findById(UUID id);
+
+    void deleteById(UUID id);
 }

@@ -1,6 +1,7 @@
 package de.fhms.sweng.contactlist.inbound.controller.Event.DeadLetterQueue;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -28,7 +29,6 @@ public class DeadLetterController {
     private DeadLetterService deadLetterService;
 
 
-    //TODO ADD POSTMAN TEST
     /**
      * Lists all unresolved dead letter events.
      *
@@ -49,7 +49,7 @@ public class DeadLetterController {
      */
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @PostMapping("resend/{id}")
-    public String resend(@PathVariable int id) {
+    public String resend(@PathVariable UUID id) {
         deadLetterService.resendEvent(id);
         return "Resend was successfully";
     }
@@ -63,7 +63,7 @@ public class DeadLetterController {
      */
     @PreAuthorize("hasAuthority('ROLE_ADMIN')")
     @DeleteMapping("/delete/{id}")
-    public String delete(@PathVariable int id) {
+    public String delete(@PathVariable UUID id) {
         deadLetterService.deleteEvent(id);
         return "Dead Letter was delete";
     }

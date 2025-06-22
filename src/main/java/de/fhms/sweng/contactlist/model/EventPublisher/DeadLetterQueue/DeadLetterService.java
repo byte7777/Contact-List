@@ -2,6 +2,7 @@ package de.fhms.sweng.contactlist.model.EventPublisher.DeadLetterQueue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -49,7 +50,7 @@ public class DeadLetterService {
      * @throws NotFoundException If the event is not found.
      * @throws RuntimeException If resending fails due to AMQP issues.
      */
-    public void resendEvent(int id) {
+    public void resendEvent(UUID id) {
         LOGGER.trace("Attempting to resend dead letter event with ID {}", id);
         DeadLetterEvent event = deadLetterRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Event not found"));
@@ -77,7 +78,7 @@ public class DeadLetterService {
      *
      * @param id The ID of the dead letter event to delete.
      */
-    public void deleteEvent(int id) {
+    public void deleteEvent(UUID id) {
         LOGGER.trace("Deleting dead letter event with ID {}", id);
         deadLetterRepository.deleteById(id);
         LOGGER.trace("Deleted dead letter event with ID {}", id);

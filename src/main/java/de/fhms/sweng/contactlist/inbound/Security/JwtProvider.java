@@ -16,7 +16,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import org.springframework.beans.factory.annotation.Value;
-
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 
@@ -28,99 +27,81 @@ import jakarta.annotation.PostConstruct;
 
 /**
  * Component responsible for creating JWT tokens and loading the RSA private key used for signing.
+ * Handles loading the private key from a PEM file and provides methods to generate JWTs for users.
  */
 @Component
 public class JwtProvider {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(JwtProvider.class);
 
-    @Value("${security.jwt.token.expire-length:3600000}") //3600000 TODO CHANGE
+    @Value("${security.jwt.token.expire-length:3600000}") // Default: 1 hour
     private long validityTime;
 
     private PrivateKey privateKey;
-  
-    
-    /**
-     * Initializes the JwtProvider by loading the signing key unless the test profile is active.
-     * Throws an IllegalStateException if the key cannot be loaded.
-     */
-    /*  @PostConstruct
-     public void init() {
-        try {
-            // Load key depending on profile
-            if (isTestProfileActive()) {
-                LOGGER.warn("Test profile detected, signing key will NOT be loaded.");
-                return;
-            }
-            loadSigningKeys();
-        } catch (Exception e) {
-            throw new IllegalStateException("Error loading JWT signing key", e);
-        }
-    } */
 
     /**
-     * Checks if the 'test' profile is active.
-     *
-     * @return true if the test profile is active, false otherwise
-     */
-  /*   private boolean isTestProfileActive() {
-        return env.getActiveProfiles() != null &&
-                java.util.Arrays.asList(env.getActiveProfiles()).contains("test");
-    } */
-    
-    /**
-     * Loads the RSA private key from the classpath resource 'privateKey'.
+     * Loads the RSA private key from the classpath resource 'private_key.pem'.
+     * This method is called after the bean is constructed.
      *
      * @throws IOException              if reading the key file fails
      * @throws NoSuchAlgorithmException if the RSA algorithm is not available
      * @throws InvalidKeySpecException  if the key specification is invalid
-     * @throws java.io.IOException 
+     * @throws java.io.IOException      if an I/O error occurs
      */
     @PostConstruct
     protected void loadSigningKeys() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException {
         LOGGER.debug("Loading RSA private key from classpath resource 'private_key.pem'");
-        //read privateKey
-    InputStream inputStream = new ClassPathResource("private_key.pem").getInputStream();
-    String key = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
-    key = key.replaceAll("-----BEGIN (.*)-----", "")
-             .replaceAll("-----END (.*)-----", "")
-             .replaceAll("\\s", "");
-        byte[] encodedPrivateKey = Base64.getDecoder().decode(key);
+        try (InputStream inputStream = new ClassPathResource("private_key.pem").getInputStream()) {
+            String key = new String(inputStream.readAllBytes(), StandardCharsets.UTF_8);
+            LOGGER.trace("Raw private key content loaded from file.");
+            key = key.replaceAll("-----BEGIN (.*)-----", "")
+                     .replaceAll("-----END (.*)-----", "")
+                     .replaceAll("\\s", "");
+            LOGGER.trace("Private key PEM headers and whitespace removed.");
+            byte[] encodedPrivateKey = Base64.getDecoder().decode(key);
+            LOGGER.trace("Private key base64 decoded.");
 
-        //encode privateKey
-        KeyFactory keyFactory = KeyFactory.getInstance("RSA");
-        PKCS8EncodedKeySpec privateKeySpec = new PKCS8EncodedKeySpec(encodedPrivateKey);
-        this.privateKey = keyFactory.generatePrivate(privateKeySpec);
-        LOGGER.debug("RSA private key loaded successfully");
-    } 
+            KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+            PKCS8EncodedKeySpec privateKeySpec = new PKCS8EncodedKeySpec(encodedPrivateKey);
+            this.privateKey = keyFactory.generatePrivate(privateKeySpec);
+            LOGGER.debug("RSA private key loaded and parsed successfully.");
+        } catch (Exception e) {
+            LOGGER.error("Failed to load RSA private key: {}", e.getMessage(), e);
+            throw e;
+        }
+    }
 
     /**
      * Creates a JWT token containing user details.
+     * The token includes the user's ID, role, and email as claims.
      *
-     * @param id        the user's ID
-     * @param firstname the user's first name
-     * @param lastname  the user's last name
-     * @param email     the user's email address
+     * @param id    the user's ID
+     * @param email the user's email address
+     * @param role  the user's role
      * @return the signed JWT as a string
      */
     public String createJwt(int id, String email, Role role) {
         LOGGER.debug("Creating JWT for user with id: {}, email: {}, role: {}", id, email, role);
 
-       Map<String, Object> claims = new HashMap<>();
+        Map<String, Object> claims = new HashMap<>();
         claims.put("id", id);
         claims.put("role", role);
         claims.put("sub", email);
-    
+
         Date now = new Date();
         Date validity = new Date(now.getTime() + validityTime);
-        
-        return Jwts.builder()
+
+        LOGGER.trace("JWT claims set: {}", claims);
+        LOGGER.trace("JWT issued at: {}, expires at: {}", now, validity);
+
+        String jwt = Jwts.builder()
                 .claims(claims)
                 .issuedAt(now)
                 .expiration(validity)
                 .signWith(this.privateKey)
                 .compact();
+
+        LOGGER.debug("JWT successfully created for user id: {}", id);
+        return jwt;
     }
-
-
 }

@@ -104,15 +104,7 @@ void createAndLoginUser() throws Exception {
             .andExpect(jsonPath("$.id", notNullValue()));
     }
 
-    /*  //TODO /TODO DUMMER TEST GEHT NICHT !!!
-    @Test
-    void getUserAdressByIdAdmin_shouldReturnAddress() throws Exception {
-        mockMvc.perform(get("/rest/user/search/admin/address/get/" + 9999)
-                .header(HttpHeaders.AUTHORIZATION, "Bearer " + this.jwt))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.street").value("Musterstraße 1"));
-    }
-*/
+
 
     //search user with attrubites 
 

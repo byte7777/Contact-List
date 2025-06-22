@@ -1,5 +1,8 @@
 package de.fhms.sweng.contactlist.inbound.api.jokeapi;
 
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -7,7 +10,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 import de.fhms.sweng.contactlist.inbound.externalApi.FunController;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.JokeService;
@@ -31,7 +37,7 @@ class FunControllerIntegrationTest {
     }
 
     //TODO!!
-  /*   @Test
+  /*  @Test
     void getJoke_ReturnsJokeString() throws Exception {
         // Arrange
         String expectedJoke = "Warum können Geister so schlecht lügen? Weil man durch sie hindurchsieht!";

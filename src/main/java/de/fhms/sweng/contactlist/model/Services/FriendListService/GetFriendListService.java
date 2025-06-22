@@ -20,6 +20,11 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
 
+/**
+ * Service for retrieving and searching friends from a user's friend list.
+ * Provides methods to get a single friend, all friends, check friendship status,
+ * and search friends by name. Handles mapping between User and UserDTO.
+ */
 @Service
 public class GetFriendListService {
 

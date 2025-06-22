@@ -21,7 +21,7 @@ import org.springframework.test.web.servlet.MvcResult;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@Disabled //TODO FIX TEST !!
+ @Disabled //TODO FIX TEST !!
 @SpringBootTest
 @AutoConfigureMockMvc
 public class FriendControllerIntegrationTest {

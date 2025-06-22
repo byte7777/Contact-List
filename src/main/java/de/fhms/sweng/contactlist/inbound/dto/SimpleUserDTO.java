@@ -5,6 +5,10 @@ import java.time.LocalDate;
 import de.fhms.sweng.contactlist.model.Role;
 
 
+/**
+ * Data Transfer Object (DTO) representing a simplified user.
+ * Contains basic user information, contact details, friend list, address, role, and premium status.
+ */
 public class SimpleUserDTO {
 
      private int id;
@@ -21,7 +25,6 @@ public class SimpleUserDTO {
     private boolean isPremiumUser; //for better methoden implemention 
     private LocalDate premiumUntil = null;
 
-    
     public int getId() {
         return id;
     }

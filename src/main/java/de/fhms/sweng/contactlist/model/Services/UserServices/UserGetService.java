@@ -19,6 +19,12 @@ import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
 
+/**
+ * Service for retrieving user information from the database.
+ * Provides methods to fetch users by ID, email, name, age, birthday, and phone number.
+ * Supports mapping between User entities and DTOs, and includes validation for input formats.
+ * Handles premium status checks and ensures consistent data retrieval for various user attributes.
+ */
 @Service
 @Transactional
 public class UserGetService {
@@ -48,7 +54,7 @@ public class UserGetService {
         user.setPremiumUser(false);
         user.setPremiumUntil(null);
         userRepository.save(user);  // Status dauerhaft aktualisieren
-        } //TODO dazu noch gedanken machen wie man das am besten implementiert 
+        } 
         
         return createUserDTO(user);
     }
@@ -77,7 +83,7 @@ public class UserGetService {
         user.setPremiumUser(false);
         user.setPremiumUntil(null);
         userRepository.save(user);  // Status dauerhaft aktualisieren
-       } //TODO dazu noch gedanken machen wie man das am besten implementiert 
+       } 
        
        return createUserDTO(user);
     }
@@ -152,32 +158,6 @@ public class UserGetService {
         LOGGER.info("GET-Request of email of the User successful with ID {}", id);
         return createUserDTO(user);
     }
-
-    /* dead code ig ?? //TODO
-    /**
-     * Retrieves all users from the database.
-     *
-     * @return A list of all users.
-     *//* 
-    public List<UserDTO> getAllUsers() {
-        LOGGER.info("Fetching all users from the database");
-        List<User> userListEnlist = userRepository.findAll();
-        
-        //change from Entity to DTO
-        List <UserDTO> userListDTO = new ArrayList<UserDTO>();
-        for (User user: userListEnlist ) {
-            UserDTO userDTO = createUserDTO(user);
-            userListDTO.add(userDTO);
-        }
-        return userListDTO; 
-    } */ 
-    
-    //many User //many User //many User //many User //many User //many User //many User //many User 
-      //many User //many User //many User //many User //many User //many User //many User //many User 
-        //many User //many User //many User //many User //many User //many User //many User //many User 
-          //many User //many User //many User //many User //many User //many User //many User //many User 
-
-
 
     /**
      * Retrieves all users with the given first name from the database.

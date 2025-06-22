@@ -9,9 +9,18 @@ import io.swagger.v3.oas.models.security.SecurityRequirement;
 import io.swagger.v3.oas.models.security.SecurityScheme;
 import io.swagger.v3.oas.models.security.SecurityScheme.Type;
 
+/**
+ * Swagger/OpenAPI configuration for the application.
+ * Configures the OpenAPI documentation, including API info and JWT bearer authentication scheme.
+ */
 @Configuration
 public class SwaggerConfig {
 
+    /**
+     * Configures the OpenAPI bean with API information and security scheme for JWT bearer authentication.
+     *
+     * @return the customized OpenAPI instance
+     */
     @Bean
     public OpenAPI customOpenAPI() {
         return new OpenAPI()

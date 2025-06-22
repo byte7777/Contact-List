@@ -15,6 +15,11 @@ import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.AddressValidationService;
 
+/**
+ * Service for managing address entities.
+ * Provides methods for updating, deleting, retrieving, and validating addresses.
+ * Handles mapping between Address and AddressDTO objects and integrates with external address validation services.
+ */
 @Service
 @Transactional
 public class ManageAddressService {

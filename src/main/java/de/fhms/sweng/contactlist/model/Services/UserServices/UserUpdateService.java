@@ -21,94 +21,24 @@ import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
 
+/**
+ * Service for updating user information.
+ * Provides methods to update individual user fields such as first name, last name, age, birthday,
+ * phone number, email, and notes. Handles validation for each field and publishes update events.
+ * Supports mapping between User entities and UserDTOs.
+ */
 @Service
 @Transactional
 public class UserUpdateService {
 
     private final Logger LOGGER = LoggerFactory.getLogger(getClass());
 
-    
     @Autowired
     private UserRepository userRepository;
-
- 
 
     @Autowired
     private OutboxEventService eventPublisher ;
 
-      //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-    //update Sachen !!   //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!  //update Sachen !!
-
-    /**
-     * find a certain user and change the givin attribute 
-     * @param id the user with the id that gets a new name
-     * @param attributeName the new attribute
-     * @return the User with the updated attribute 
-     * @throws NotUpdatedExpetion when the db did not updatet the users firstname
-     */
-    /* 
-    public User updateUserAttributeById(int id, String attributeName, Object newValue) throws NotUpdatedExpetion {
-     LOGGER.trace("Attempting to update '{}' for user ID {} to {}", attributeName, id, newValue);
-
-        User user = userRepository.findById(id)
-        .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
-
-        Field field = User.class.getDeclaredField(attributeName);
-        field.setAccessible(true);
-        Object currentValue = field.get(user);
-
-        if (Objects.equals(currentValue, newValue)) {
-        throw new NotUpdatedExpetion("New value is not allowed to be the same as the old value for attribute: " + attributeName); }
-
-        //update the Field
-        field.set(user, newValue);
-        userRepository.save(user);
-        LOGGER.info("Successfully updated '{}' for user ID {}", attributeName, id);
-        return user;
-    }   
-
-    public User updateUserAttributesById(int id, Map<String, Object> updates) throws NotUpdatedExpetion {
-        LOGGER.trace("Attempting to update multiple attributes for user ID {}: {}", id, updates);
-    
-        User user = userRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("User was not found in the DB with ID: " + id));
-    
-        boolean updated = false;
-    
-        for (Map.Entry<String, Object> entry : updates.entrySet()) {
-            String fieldName = entry.getKey();
-            Object newValue = entry.getValue();
-    
-            try {
-                Field field = User.class.getDeclaredField(fieldName);
-                field.setAccessible(true);
-                Object currentValue = field.get(user);
-    
-                if (!Objects.equals(currentValue, newValue)) {
-                    field.set(user, newValue);
-                    updated = true;
-                    LOGGER.info("Updated field '{}' from '{}' to '{}'", fieldName, currentValue, newValue);
-                } else {
-                    LOGGER.info("Skipped field '{}' because the new value is equal to the old one", fieldName);
-                }
-            } catch (NoSuchFieldException e) {
-                LOGGER.warn("Field '{}' does not exist on User class", fieldName);
-            }
-        }
-    
-        if (!updated) {
-            throw new NotUpdatedExpetion("No values were updated – all new values matched the old ones.");
-        }
-    
-        userRepository.save(user);
-        LOGGER.info("Successfully updated multiple fields for user ID {}", id);
-        return user;
-    }
 
   /**
      * find a certain user and change the firstname by changeing the name via a update querry ////
@@ -176,24 +106,6 @@ public class UserUpdateService {
         return createUserDTO(user);
     }
 
-    /* 
-    /**
-     * find a certain user and change the firstname and lastname by changeing the name via a update querry ////
-     * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
-     * @param id the user with the id that gets a new name
-     * @param newFristName the new firstname
-     * @param newLastName the new Lastname
-     * @return the User with the updated name by reqeusting the updated user from the db
-     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ....
-     * @throws NotUpdatedExpetion when the db did not updatet the users fullname
-     *//* 
-    public UserDTO updateFullNameById (int id, String newFirstName, String newLastName) throws NotFoundException, NotUpdatedExpetion {
-        LOGGER.trace("Attempting to update lastname for user ID {} to {} {}", id, newFirstName, newLastName);
-        userUpdateService.updateFirstNameById(id, newLastName);
-        UserDTO user =  userUpdateService.updateLastNameById(id, newLastName);
-        return user;
-    }*/
-
     /**
      * find a certain user and change the age by changeing the age via a update querry ////
      * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
@@ -226,7 +138,6 @@ public class UserUpdateService {
         return createUserDTO(user);
     }
 
-
     /**
      * find a certain user and change the birthday by changeing the birthday via a update querry ////
      * für einzelnde Fedler macht es sinn einfach das eben via eines updates zu machen und nicht das aus der db alles zu holen, siehe weitere gedanken dazu bei Notizen.txt
@@ -257,7 +168,6 @@ public class UserUpdateService {
         LOGGER.info("Successfully updated birthday for user ID {}", id);
         return createUserDTO(user);
     }
-
 
     /**
      * find a certain user and change the number by changeing the number via a update querry ////
@@ -333,44 +243,74 @@ public class UserUpdateService {
         return createUserDTO(user);
     }
 
-   //mapping from DTO TO USER for DB 
+   /**
+    * Maps a User entity to a UserDTO.
+    *
+    * @param userEnitiy the User entity to map
+    * @return the mapped UserDTO
+    */
    @Generated("jacoco-exclude")
    private UserDTO createUserDTO(User userEnitiy) {
-    return new UserDTO()
-    .setId(userEnitiy.getId())
-    .setFirstname(userEnitiy.getFirstname())
-    .setLastname(userEnitiy.getLastname())
-    .setAge(userEnitiy.getAge())
-    .setBirthday(userEnitiy.getBirthday())
-    .setNumber(userEnitiy.getNumber())
-    .setPassword(userEnitiy.getPassword()) 
-    .setEmail(userEnitiy.getEmail())
-    .setNotes(userEnitiy.getNotes()); 
-}
- 
- private boolean isValidEmail(String email) {
-        // Regex erlaubt Umlaute im lokalen Teil
-        String emailRegex = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
-        return email.matches(emailRegex);
-    }
+       return new UserDTO()
+           .setId(userEnitiy.getId())
+           .setFirstname(userEnitiy.getFirstname())
+           .setLastname(userEnitiy.getLastname())
+           .setAge(userEnitiy.getAge())
+           .setBirthday(userEnitiy.getBirthday())
+           .setNumber(userEnitiy.getNumber())
+           .setPassword(userEnitiy.getPassword()) 
+           .setEmail(userEnitiy.getEmail())
+           .setNotes(userEnitiy.getNotes()); 
+   }
 
-    private boolean isValidNumber(String number) {
-    String phoneRegex = "^(\\+)?[0-9]{8,15}$";
-    return number != null && number.matches(phoneRegex);
-    }
+   /**
+    * Validates the format of an email address.
+    *
+    * @param email the email address to validate
+    * @return true if the email is valid, false otherwise
+    */
+   private boolean isValidEmail(String email) {
+       // Regex erlaubt Umlaute im lokalen Teil
+       String emailRegex = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$";
+       return email.matches(emailRegex);
+   }
 
-    private boolean isValidBirthday(String birthday) {
-    String birthdayRegex = "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
-    if (!birthday.matches(birthdayRegex)) return false;
-    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
-    try {
-        LocalDate.parse(birthday, formatter);
-        return true;
-    } catch (DateTimeParseException ex) {
-        return false; }
-    }
+   /**
+    * Validates the format of a phone number.
+    *
+    * @param number the phone number to validate
+    * @return true if the number is valid, false otherwise
+    */
+   private boolean isValidNumber(String number) {
+       String phoneRegex = "^(\\+)?[0-9]{8,15}$";
+       return number != null && number.matches(phoneRegex);
+   }
 
-    private boolean isValidAge(int age) {
+   /**
+    * Validates the format of a birthday string (dd.MM.yyyy).
+    *
+    * @param birthday the birthday string to validate
+    * @return true if the birthday is valid, false otherwise
+    */
+   private boolean isValidBirthday(String birthday) {
+       String birthdayRegex = "^(0[1-9]|[12][0-9]|3[01])\\.(0[1-9]|1[0-2])\\.\\d{4}$";
+       if (!birthday.matches(birthdayRegex)) return false;
+       DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+       try {
+           LocalDate.parse(birthday, formatter);
+           return true;
+       } catch (DateTimeParseException ex) {
+           return false;
+       }
+   }
+
+   /**
+    * Validates the age value.
+    *
+    * @param age the age to validate
+    * @return true if the age is between 0 and 119, false otherwise
+    */
+   private boolean isValidAge(int age) {
        return age >= 0 && age < 120;
-    }
+   }
 }

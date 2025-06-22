@@ -40,7 +40,7 @@ public class OutboxEventPublisher {
      * Retries failed events up to 5 times before marking them as failed.
      * Scheduled to run every minute.
      */
-    @Scheduled(fixedDelay = 60000) // every 1 minute //TODO anpassen!!!
+    @Scheduled(fixedDelay = 60000) // every 1 minute 
     @Transactional
     public void processOutboxEvents() {
         logger.trace("Starting processing of outbox events.");
@@ -78,7 +78,7 @@ public class OutboxEventPublisher {
                 deadLetterRepository.save(deadLetter);
                 outboxRepository.deleteById(event.getId());
 
-                //TODO ?? --> wenn er ne exp wirft, dann bricht ja der Loop ab und es geht nicht weiter !!
+                
                 //throw new OutboxDeliveryException("Event " + event.getId() + " failed after 5 retries.", e);
                 logger.error("Event {} failed after 5 retries and moved to DLQ", event.getId());
                 continue;

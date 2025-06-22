@@ -17,6 +17,11 @@ import de.fhms.sweng.contactlist.outbound.FriendListRepository;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.transaction.Transactional;
 
+/**
+ * Service for deleting users from the system.
+ * Handles removal of user records, updates friend lists, and publishes user deletion events.
+ * Provides methods to delete users by ID or email, ensuring consistency across related entities.
+ */
 @Service
 @Transactional
 public class UserDeleteService {

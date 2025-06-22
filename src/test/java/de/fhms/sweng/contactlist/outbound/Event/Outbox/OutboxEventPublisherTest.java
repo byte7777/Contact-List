@@ -213,20 +213,6 @@ class OutboxEventPublisherTest {
         verify(outboxRepository, never()).markAsPublished(any());
     }
 
-    //TODO maybe entferen, weil das problem ist, dass dieser Test gucken will ob eine exp geworfen wird und trotzdem weiter gemacht wird
-     /*@Test /* 
-    void shouldNotCrashIfRabbitThrowsUncheckedException() {
-        OutboxEvent event = createOutboxEvent(UUID.randomUUID(), 0);
-        when(outboxRepository.findPendingEvents()).thenReturn(List.of(event));
-        doThrow(new AmqpException("Unknown error")).when(rabbitTemplate)
-        .convertAndSend(anyString(), anyString(), any(Object.class));
-
-        RuntimeException thrown = assertThrows(RuntimeException.class,
-                () -> publisher.processOutboxEvents());
-
-        assertEquals("Unknown error", thrown.getMessage());
-    } */
-
    @Test
     void shouldMoveToDeadLetterQueueAfterFifthFailureWithoutThrowing() {
         // Arrange

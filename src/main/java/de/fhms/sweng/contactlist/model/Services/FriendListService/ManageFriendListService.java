@@ -19,6 +19,12 @@ import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
 
+/**
+ * Service for managing a user's friend list.
+ * Provides methods to add, remove, and manage friends in a user's friend list,
+ * including support for batch operations and mapping between User and UserDTO.
+ * Handles bidirectional friendship and ensures consistency in the database.
+ */
 @Service
 @Transactional
 public class ManageFriendListService {
@@ -108,73 +114,7 @@ public class ManageFriendListService {
         LOGGER.info("Successfully removed a friend with the ID {} from the friend list of user with ID {}", id, oldFriend.getId());
     }
 
-        /**
-     * Adds multiple new friends to the user's friend list by user ID.
-     *
-     * @param id The ID of the user whose friend list will be updated.
-     * @param newFriends A list of new friends (as UserDTO) to be added to the friend list.
-     * @return The updated FriendListDTO object.
-     * @throws NotFoundException If the user is not found in the database.
-     * @throws IllegalArgumentException If the list of new friends is null.
-     */
-    public FriendListDTO addManyUserToFriendListFromId(int id, List<UserDTO> newFriends) throws NotFoundException, IllegalArgumentException {
-        LOGGER.info("Attempting to add multiple friends to the friend list of user with ID {}", id);
-             //Check if user or friend is null 
-            if (newFriends == null) throw new IllegalArgumentException("newFriends are null");
-        
-            List<User> newFriendsList = createUserEntityList(newFriends);
-
-            //find User via der Id und throwed halt ne Expcetion bei nem Fehler
-            User user = userRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the DB."));
-
-            //check if the friend is already in FriendList
-            FriendList userFriendList = user.getFriendList();
-            for (User newFriend : newFriendsList) {
-                if (!userFriendList.contains(newFriend)) {
-                    userFriendList.add(newFriend);
-                }
-            }
-
-            //save the updated friend list to the database
-            friendListRepository.save(userFriendList);
-
-            LOGGER.info("Successfully added multiple friends to the friend list of user with ID {}", id);
-            return createFriendListDTO(userFriendList);
-    }
-
-    /**
-     * Removes multiple friends from the user's friend list by user ID.
-     *
-     * @param id The ID of the user whose friend list will be updated.
-     * @param oldFriends A list of friends (as UserDTO) to be removed from the friend list.
-     * @throws NotFoundException If the user is not found in the database.
-     * @throws IllegalArgumentException If the list of friends to be removed is null.
-     */
-    public void deleteManyUserFromFriendListFromId(int id, List<UserDTO> oldFriends) throws NotFoundException, IllegalArgumentException {
-        LOGGER.info("Attempting to delete multiple friends to the friend list of user with ID {}", id);
-        //Check if user or friend is null and if user is already in the Friendlist
-        if (oldFriends == null) throw new IllegalArgumentException("newFriends are null");
-
-        List<User> oldFriendsList = createUserEntityList(oldFriends);
-
-        //find User via der Id und throwed halt ne Expcetion bei nem Fehler
-        User user = userRepository.findById(id)
-            .orElseThrow(() -> new NotFoundException("User with id " + id + " was not found inside the DB."));
-
-        //check if the friend is already in FriendList
-        FriendList userFriendList = user.getFriendList();
-        for (User oldFriend : oldFriendsList) {
-            if (userFriendList.contains(oldFriend)) {
-                userFriendList.remove(oldFriend);
-            }
-        }
-
-        //save the updated friend list to the database
-        friendListRepository.save(userFriendList);
-
-    LOGGER.info("Successfully deleted multiple friends from the friend list of user with ID {}", id);  
-    }
+      
     
 
      //mapping from DTO TO USER for DB 
@@ -229,9 +169,8 @@ public class ManageFriendListService {
             .map(user -> this.createUserDTO(user))
             .collect(Collectors.toList());
         return new FriendListDTO()
-        .setFriends(usersFriendListDtos); //TODO
+        .setFriends(usersFriendListDtos); 
     }
-
 
     private List<User> createUserEntityList(List<UserDTO> userDTOs) {
         return userDTOs.stream()

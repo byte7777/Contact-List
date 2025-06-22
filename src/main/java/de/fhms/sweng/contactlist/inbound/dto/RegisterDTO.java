@@ -5,16 +5,22 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 
+/**
+ * Data Transfer Object (DTO) for user registration.
+ * Contains all necessary fields and validation annotations for registering a new user,
+ * including personal information, contact details, birthday, age, notes, and address.
+ */
 public class RegisterDTO {
 
     @NotBlank
-   // @Max(20)
+    @Size(min = 2, max = 40)
     private String firstname;
 
     @NotBlank
-   // @Max(20)
+    @Size(min = 2, max = 40)
     private String lastname;
 
     @Pattern(
@@ -39,14 +45,15 @@ public class RegisterDTO {
     )
     private String birthday;
 
-
     @Min(0)
     @Max(100)
     private int age;
 
+    @Size(max = 300)
     private String notes; 
 
     private AddressDTO addressDTO;
+
 
     public RegisterDTO() {}
 

@@ -4,11 +4,21 @@ import java.time.LocalDate;
 
 import de.fhms.sweng.contactlist.model.Role;
 import jakarta.validation.constraints.Pattern;
-
+import jakarta.validation.constraints.Size;
+/**
+Data Transfer Object (DTO) representing a user.
+Contains user information such as personal details, contact information, friend list, address, role, premium status, and message count.
+Includes validation annotations for fields like birthday, phone number, and email. */
 public class UserDTO {
+   
     private int id;
+   
+    @Size(min = 2, max = 40)
     private String firstname;
+   
+    @Size(min = 2, max = 40)
     private String lastname;
+   
     private int age; 
     @Pattern(
         regexp = "\"^(0[1-9]|[12][0-9]|3[01])\\\\.(0[1-9]|1[0-2])\\\\.\\\\d{4}$\";",
@@ -25,7 +35,10 @@ public class UserDTO {
         regexp = "^[\\wäöüÄÖÜß.-]+@[\\w.-]+\\.[a-zA-Z]{2,}$",
         message = "Invalid Email-Address")
     private String email;
+   
     private String password;
+   
+    @Size(max = 300)
     private String notes;
 
     private FriendListDTO friendListDTO; //every user has one friend list

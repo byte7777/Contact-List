@@ -13,6 +13,11 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToOne;
 
+/**
+ * Entity representing a user's friend list.
+ * Each user has exactly one FriendList, which contains a list of User friends.
+ * Provides methods to add, remove, and check friends, as well as utility methods for list management.
+ */
 @Entity
 public class FriendList {
 
@@ -20,13 +25,17 @@ public class FriendList {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    // Ein User besitzt genau eine FriendList
+    /**
+     * The user who owns this friend list.
+     * Each user has exactly one FriendList.
+     */
     @OneToOne(orphanRemoval = true)
     @JoinColumn(name = "user_id", unique = true)
     private User user;
 
-
-    // Liste der Freunde dieses Users
+    /**
+     * List of friends for this user.
+     */
     @ManyToMany
     @JoinTable(
         name = "user_friends",
@@ -34,66 +43,95 @@ public class FriendList {
         inverseJoinColumns = @JoinColumn(name = "friend_id"))
     private List<User> friendList = new ArrayList<>();
 
-    /* 
-    //for DB 
-    //ref to User -> one User can have 1 Friendlist
-    @OneToOne(mappedBy = "friendList", cascade = CascadeType.ALL)
-    @JoinColumn(name = "user_id")
-    private User user;  // Jeder User hat eine FriendList
-
-    @Id
-    @GeneratedValue
-    private int id;
-    
-    @ManyToMany
-    @JoinTable(
-        name = "user_friends",
-        joinColumns = @JoinColumn(name = "friendlist_id"),
-        inverseJoinColumns = @JoinColumn(name = "user_id"))
-    private List<User> friendList;  // Liste der Freunde des Users*/
-  
-
-    //getter/setter & constructor & java stuff
-
-       //constructor
-     public FriendList(List<User> friendList) {
+    /**
+     * Constructs a FriendList with the given list of friends.
+     * @param friendList the initial list of friends
+     */
+    public FriendList(List<User> friendList) {
         this.friendList = new ArrayList<>();
-}
+    }
+
+    /**
+     * Default constructor.
+     */
     public FriendList(){}
 
+    /**
+     * Gets the list of friends.
+     * @return the list of User friends
+     */
     public List<User> getFriendList() {
         return friendList;
     }
 
+    /**
+     * Adds a user to the friend list.
+     * @param user the user to add
+     * @return true if the user was added, false otherwise
+     */
     public boolean add(User user) {
         return friendList.add(user);
     }
 
+    /**
+     * Checks if the friend list contains the given user.
+     * @param user the user to check
+     * @return true if the user is in the friend list, false otherwise
+     */
     public boolean contains(User user) {
         if (user.getFriendList() == null) return false;
         return friendList.contains(user);
     }
 
+    /**
+     * Removes a user from the friend list.
+     * @param user the user to remove
+     */
     public void remove(User user) {
         friendList.remove(user);
     }
 
-      public int indexOf(User user) {
+    /**
+     * Gets the index of a user in the friend list.
+     * @param user the user to find
+     * @return the index of the user, or -1 if not found
+     */
+    public int indexOf(User user) {
         return friendList.indexOf(user); 
     }
 
+    /**
+     * Gets the user at the specified index in the friend list.
+     * @param index the index of the user
+     * @return the User at the given index
+     */
     public User get(int index) {
-    return friendList.get(index);
+        return friendList.get(index);
     }
 
+    /**
+     * Sets the friend list to the given list.
+     * @param friendList the new list of friends
+     * @return this FriendList instance
+     */
     public FriendList setFriendList(List<User> friendList) {
         this.friendList = friendList;
         return this;
     }
 
+    /**
+     * Gets the unique identifier of the friend list.
+     * @return the friend list ID
+     */
     public int getId() {
         return id;
     }
+
+    /**
+     * Sets the unique identifier of the friend list.
+     * @param id the friend list ID
+     * @return this FriendList instance
+     */
     public FriendList setId(int id) {
         this.id = id;
         return this;
@@ -132,38 +170,28 @@ public class FriendList {
         return "FriendList [friendList=" + friendList + "]";
     }
 
-
-
-    //methods ! ------------------------------------------------------------------------------------------
-
-/* 
-    //adds a friend to the List and returns it
-    public void addFriend(User user) throws de.fhms.sweng.contactlist.model.Exception.NotFoundException {
-       // if (user == null) {
-         //   throw new de.fhms.sweng.contactlist.model.Exception.NotFoundException("User is null");
-       // }
-        friendList.add(user);
-    }
-
-     //removes a friend to the List and returns it
-    public void removeFriend(User user) throws de.fhms.sweng.contactlist.model.Exception.NotFoundException{
-        if (user == null) {
-            throw new de.fhms.sweng.contactlist.model.Exception.NotFoundException("User is null");
-        }
-        friendList.remove(user);
-        
-    }*/
-
+    /**
+     * Gets the size of the friend list.
+     * @return the number of friends
+     */
     public int getFriendListSize() {
         return friendList.size();
     }
+
+    /**
+     * Checks if the friend list is empty.
+     * @return true if the friend list is empty, false otherwise
+     */
     public boolean isFriendListEmpty() {
         return friendList.isEmpty();
     }
+
+    /**
+     * Checks if a user is in the friend list.
+     * @param user the user to check
+     * @return true if the user is in the friend list, false otherwise
+     */
     public boolean isFriendInList(User user) {
         return friendList.contains(user);
     }
-   
-    
-
 }

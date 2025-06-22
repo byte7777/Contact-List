@@ -100,15 +100,15 @@ public class FriendListServiceNegativTest {
 
     // ========== deleteUserFromFriendListFromId ==========
 
-   /*  @Test //TODO FIX TEST !!
+     @Test //TODO FIX TEST !!
     void testDeleteUserFromFriendListFromId_NullFriend_ThrowsException() {
         IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () ->
                 userService.deleteUserFromFriendListFromId(1, null)
         );
-        assertEquals("newFriend is null", ex.getMessage());
-    } */
+        assertEquals("oldFriend is null", ex.getMessage());
+    } 
 
-   /* @Test //TODO FIX TEST !!
+    @Test //TODO FIX TEST !!
     void testDeleteUserFromFriendListFromId_UserNotInList_ThrowsException() {
         when(userRepository.findById(1)).thenReturn(Optional.of(testUser));
 
@@ -118,25 +118,6 @@ public class FriendListServiceNegativTest {
                 userService.deleteUserFromFriendListFromId(1, friendDTO)
         );
         assertEquals("User is not in the friend list.", ex.getMessage());
-    } */
+    } 
 
-    // ========== addManyUserToFriendListFromId ==========
-
-    @Test
-    void testAddManyUserToFriendListFromId_NullList_ThrowsException() {
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () ->
-                userService.addManyUserToFriendListFromId(1, null)
-        );
-        assertEquals("newFriends are null", ex.getMessage());
-    }
-
-    // ========== deleteManyUserFromFriendListFromId ==========
-
-    @Test
-    void testDeleteManyUserFromFriendListFromId_NullList_ThrowsException() {
-        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () ->
-                userService.deleteManyUserFromFriendListFromId(1, null)
-        );
-        assertEquals("newFriends are null", ex.getMessage());
-    }
 }

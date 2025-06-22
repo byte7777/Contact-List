@@ -13,26 +13,37 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+/**
+ * Service implementation for loading user-specific data for Spring Security.
+ * Retrieves user details from the database using the provided email address.
+ * Converts the user entity to a {@link CustomUserDetails} object with granted authorities.
+ */
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
-@Autowired
-private UserRepository userRepository;
+    @Autowired
+    private UserRepository userRepository;
     
-@Override
+    /**
+     * Loads the user by their email address.
+     *
+     * @param email the user's email address
+     * @return UserDetails for authentication and authorization
+     * @throws NotFoundException if the user is not found
+     */
+    @Override
     public UserDetails loadUserByUsername(String email) {
+        User user = userRepository.findByEmail(email);
+        if (user == null) {
+            throw new NotFoundException("User not found with email: " + email);
+        }
 
-    User user = userRepository.findByEmail(email);
-    if (user == null) {
-        throw new NotFoundException("User not found with email: " + email);
-    }
+        List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
 
-    List<GrantedAuthority> authorities = List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
-
-    return new CustomUserDetails(
-        user.getId(),
-        user.getEmail(),
-        user.getPassword(),
-        authorities
-    );
+        return new CustomUserDetails(
+            user.getId(),
+            user.getEmail(),
+            user.getPassword(),
+            authorities
+        );
     }
 }

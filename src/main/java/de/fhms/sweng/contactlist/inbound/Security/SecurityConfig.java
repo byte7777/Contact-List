@@ -18,22 +18,50 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 import jakarta.servlet.http.HttpServletResponse;
 
+/**
+ * Security configuration for the application.
+ * Configures authentication, authorization, session management, and security filters.
+ * <ul>
+ *   <li>Disables CORS and CSRF for stateless REST API.</li>
+ *   <li>Configures stateless session management.</li>
+ *   <li>Defines public and protected endpoints.</li>
+ *   <li>Adds JWT filter for authentication.</li>
+ *   <li>Allows H2 console and Swagger UI for development and documentation.</li>
+ * </ul>
+ */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
     @Autowired
     private JwtValidator jwtValidator;
 
-     @Bean
+    /**
+     * Provides a password encoder bean using Spring Security's delegating encoder.
+     *
+     * @return a PasswordEncoder instance
+     */
+    @Bean
     public PasswordEncoder passwordEncoder() {
         return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
+    /**
+     * Constructor for SecurityConfig.
+     *
+     * @param jwtValidator the JwtValidator used for JWT authentication
+     */
     @Autowired
     public SecurityConfig(JwtValidator jwtValidator) {
         this.jwtValidator = jwtValidator;
     }
 
+    /**
+     * Configures the authentication manager with a user details service and password encoder.
+     *
+     * @param userDetailsService the user details service
+     * @param passwordEncoder the password encoder
+     * @return the AuthenticationManager bean
+     */
     @Bean
     public AuthenticationManager authManager(
             UserDetailsService userDetailsService,
@@ -44,6 +72,21 @@ public class SecurityConfig {
         return new ProviderManager(authProvider);
     }
     
+    /**
+     * Configures the security filter chain for HTTP requests.
+     * <ul>
+     *   <li>Disables CORS and CSRF protection for stateless REST API.</li>
+     *   <li>Allows unauthenticated access to registration, login, Swagger, and H2 console endpoints.</li>
+     *   <li>Requires authentication for all other endpoints.</li>
+     *   <li>Adds a JWT filter before the username/password authentication filter.</li>
+     *   <li>Handles unauthorized access with a 401 error.</li>
+     *   <li>Disables frame options for H2 console support.</li>
+     * </ul>
+     *
+     * @param http the HttpSecurity object to configure
+     * @return the configured SecurityFilterChain
+     * @throws Exception if an error occurs during configuration
+     */
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
        return http
@@ -72,7 +115,7 @@ public class SecurityConfig {
             })
         )
         .addFilterBefore(new JwtFilter(jwtValidator), UsernamePasswordAuthenticationFilter.class)
-        .headers(headers -> headers.frameOptions(frame -> frame.disable())) // H2-Konsole erlaubt iFrames
+        .headers(headers -> headers.frameOptions(frame -> frame.disable())) // H2 console allows iFrames
     .build();
     } 
 }

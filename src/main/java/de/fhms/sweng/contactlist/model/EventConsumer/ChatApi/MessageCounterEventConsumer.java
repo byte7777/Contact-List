@@ -13,17 +13,34 @@ import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.User;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 
+/**
+ * Consumer configuration for handling message counter events from the chat API.
+ * Listens for {@link MessageCounterEventDTO} events and updates the message counter
+ * for the corresponding user in the database.
+ */
 @Configuration
 public class MessageCounterEventConsumer {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(MessageCounterEventConsumer.class);
+
     @Autowired
     private final UserRepository userRepository;
 
+    /**
+     * Constructs a new MessageCounterEventConsumer with the given UserRepository.
+     *
+     * @param userRepository the user repository used to update user data
+     */
     public MessageCounterEventConsumer(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
+    /**
+     * Defines a Consumer bean that processes MessageCounterEventDTO events.
+     * Updates the message counter for the user with the specified ID.
+     *
+     * @return a Consumer for MessageCounterEventDTO
+     */
     @Bean
     public Consumer<MessageCounterEventDTO> eventPublisher() {
         return eventinfo -> {

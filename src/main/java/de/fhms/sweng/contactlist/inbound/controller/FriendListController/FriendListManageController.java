@@ -51,23 +51,6 @@ public class FriendListManageController {
     }
 
     /**
-     * Adds multiple friends to the authenticated user's friend list.
-     *
-     * @param Authorization the JWT authorization header
-     * @param newFriends    the list of users to add as friends
-     * @return the updated FriendListDTO
-     */
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
-    @PutMapping("/add-Friends/")
-    public FriendListDTO addManyFriendsFromFriendList(@RequestHeader String Authorization, @RequestBody List<UserDTO> newFriends) {
-        logger.trace("Received request to add multiple friends to the friend list.");
-        int id = jwtValidator.getUserId(Authorization.substring(7));
-        FriendListDTO result = friendListService.addManyUserToFriendListFromId(id, newFriends);
-        logger.trace("Multiple friends added for user id {}: {}", id, newFriends);
-        return result;
-    }
-
-    /**
      * Removes a single friend from the authenticated user's friend list.
      *
      * @param Authorization the JWT authorization header
@@ -80,21 +63,6 @@ public class FriendListManageController {
         int id = jwtValidator.getUserId(Authorization.substring(7));
         friendListService.deleteUserFromFriendListFromId(id, oldFriend);
         logger.trace("Friend removed for user id {}: {}", id, oldFriend);
-    }
-
-    /**
-     * Removes multiple friends from the authenticated user's friend list.
-     *
-     * @param Authorization the JWT authorization header
-     * @param oldFriends    the list of users to remove from the friend list
-     */
-    @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
-    @DeleteMapping("/remove-Friends/")
-    public void removeManyFriendsFromFriendList(@RequestHeader String Authorization, @RequestBody List<UserDTO> oldFriends) {
-        logger.trace("Received request to remove multiple friends from the friend list.");
-        int id = jwtValidator.getUserId(Authorization.substring(7));
-        friendListService.deleteManyUserFromFriendListFromId(id, oldFriends);
-        logger.trace("Multiple friends removed for user id {}: {}", id, oldFriends);
     }
     
 }

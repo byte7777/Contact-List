@@ -23,6 +23,12 @@ import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
 
+/**
+ * Service for managing friend requests between users.
+ * Provides methods to send, accept, and cancel friend requests,
+ * as well as to check for existing requests and friendships.
+ * Handles mapping between FriendRequest and FriendRequestDTO/UserDTO.
+ */
 @Service
 @Transactional
 public class FriendRequestService {
@@ -31,13 +37,17 @@ public class FriendRequestService {
 
     @Autowired
     private UserRepository userRepository;
+
     @Autowired
     private FriendRequestRepository friendRequestRepository;
+
     @Autowired
     private FriendListRepository friendListRepository;
+
     @Autowired
     private ManageFriendListService friendListService;
 
+    
     /**
      * Sends a friend request from one user to another.
      *

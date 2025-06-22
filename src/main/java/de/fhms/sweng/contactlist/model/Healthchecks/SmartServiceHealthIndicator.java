@@ -9,7 +9,7 @@ public class SmartServiceHealthIndicator implements HealthIndicator {
 
     public SmartServiceHealthIndicator(WebClient.Builder webClientBuilder) {
         this.webClient = webClientBuilder.baseUrl("http://orderservice").build();
-    } //TODO anpassen 
+    } 
 
     @Override
     public Health health() {
@@ -17,7 +17,7 @@ public class SmartServiceHealthIndicator implements HealthIndicator {
             long startTime = System.nanoTime();
 
             // Beispiel: Test-Endpunkt aufrufen und Resultat prüfen
-            String response = webClient.post() //TODO aufruf anpassen 
+            String response = webClient.post() 
                     .uri("/api/test/validateOrder")
                     .bodyValue("{\"orderId\":12345}")
                     .retrieve()

@@ -31,6 +31,12 @@ import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.annotation.Generated;
 import jakarta.transaction.Transactional;
 
+/**
+ * Service for managing user accounts and user-related operations.
+ * Provides methods for registering, authenticating, updating, and promoting users,
+ * as well as handling premium status and password changes.
+ * Integrates with event publishing and address validation services.
+ */
 @Service
 @Transactional
 public class UserManageService {
@@ -95,7 +101,6 @@ public class UserManageService {
         payload.setNewFields(Map.of("firstname", userEntity.getFirstname()));
         payload.setNewFields(Map.of("lastname", userEntity.getLastname()));
         payload.setNewFields(Map.of("email", userEntity.getEmail()));
-       // payload.setNewFields(Map.of("password", user.getPassword())); //TODO anpassen
         payload.setNewFields(Map.of("role", userEntity.getRole()));
         
         eventPublisher.publish(userEntity.getId(), EventType.USER_CREATED, payload);

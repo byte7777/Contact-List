@@ -102,13 +102,13 @@ class GetUserControllerIntegrationTest {
                 .andExpect(jsonPath("$.id", notNullValue()));
     }
 
-    /*  //TODO
+
     @Test
     void testGetUserAdressById() throws Exception {
         mockMvc.perform(get("/rest/user/search/adress")
                 .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwt))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id", notNullValue()));
-    }*/
+    }
 
 }

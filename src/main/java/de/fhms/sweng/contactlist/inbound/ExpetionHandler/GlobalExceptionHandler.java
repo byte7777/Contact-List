@@ -37,47 +37,40 @@ import jakarta.persistence.QueryTimeoutException;
 /**
  * GlobalExceptionHandler is a centralized exception handling component for the application.
  * <p>
- * This class uses Spring's {@link org.springframework.web.bind.annotation.ControllerAdvice}
- * to intercept and handle exceptions thrown by controller methods across the application.
- * It provides specific handlers for various custom and standard exceptions, mapping them
- * to appropriate HTTP status codes and response bodies.
+ * It uses Spring's {@link org.springframework.web.bind.annotation.ControllerAdvice} to intercept and handle
+ * exceptions thrown by controllers, providing consistent error responses and HTTP status codes.
  * </p>
- *
  * <p>
- * The handled exceptions include:
+ * The handler covers a wide range of exception scenarios, including:
  * <ul>
- *   <li>IO and cryptographic exceptions related to JWT signing keys</li>
- *   <li>Resource not found and conflict exceptions (e.g., NotFoundException, AlreadyInFriendListException)</li>
- *   <li>Reflection-related exceptions for dynamic attribute updates</li>
- *   <li>Database and repository layer exceptions</li>
- *   <li>Authentication and external API errors</li>
- *   <li>Input validation and type mismatch errors</li>
- *   <li>Generic runtime and unhandled exceptions</li>
+ *     <li>Validation errors (e.g., {@link org.springframework.web.bind.MethodArgumentNotValidException})</li>
+ *     <li>Resource not found (e.g., NotFoundException, FriendListNotFound)</li>
+ *     <li>Conflict situations (e.g., AlreadyInFriendListException, AlreadyExisitsException)</li>
+ *     <li>Database and repository errors (e.g., {@link org.springframework.dao.DataIntegrityViolationException})</li>
+ *     <li>Authentication and authorization errors (e.g., {@link org.springframework.security.core.AuthenticationException})</li>
+ *     <li>Reflection and runtime errors (e.g., {@link java.lang.IllegalAccessException}, {@link java.lang.NoSuchFieldException})</li>
+ *     <li>External API and messaging errors (e.g., JsonProcessingException, ExternalApiRuntimeException)</li>
+ *     <li>Generic and uncaught exceptions</li>
  * </ul>
  * </p>
- *
  * <p>
- * Each handler method logs the exception (where appropriate) and returns a
- * {@link org.springframework.http.ResponseEntity} containing an error response object or message,
- * along with the corresponding HTTP status code.
+ * Each handler method returns a {@link org.springframework.http.ResponseEntity} containing an {@code ErrorResponse}
+ * object or a descriptive error message, along with the appropriate HTTP status code.
  * </p>
- *
  * <p>
- * This approach ensures consistent error handling and response formatting throughout the application.
- * </p>
- *
- * @see org.springframework.web.bind.annotation.ControllerAdvice
- * @see org.springframework.web.bind.annotation.ExceptionHandler
+ * This approach ensures that clients receive meaningful and standardized error information, improving
  */
 @ControllerAdvice
 public class GlobalExceptionHandler {
     
    private final Logger LOGGER = LoggerFactory.getLogger(getClass());
 
-   //TODO validate the methods 
-    //TODO validate the methods 
-     //TODO validate the methods 
-
+     /**
+     * Handles MethodArgumentNotValidException
+     * retuern a 500 HTTP Status response
+     * @param e The MethodArgumentNotValidException instance. 
+     * @return A ResponseEntity containing the error details with a 400 Bad Request HTTP STATUS
+     */
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationException(MethodArgumentNotValidException ex) {
          ErrorResponse error = new ErrorResponse(
@@ -87,7 +80,6 @@ public class GlobalExceptionHandler {
     
        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
-
 
      /**
      * Handles IOException, NoSuchAlgorithmException, InvalidKeySpecException, java.io.IOException which can caused by the loding the SigningKeys for JWT
@@ -110,7 +102,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
-
     /**
      * Handles NotFoundException and returns a 404 Not Found response.
      *
@@ -126,6 +117,7 @@ public class GlobalExceptionHandler {
         );
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
+
 
     /**
      * Handles AlreadyInFriendListException and returns a 409 Conflict response.
@@ -191,32 +183,60 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.CONFLICT);
     }
 
-    //TODO FIX THESE EXP TO THE RIGHT STATUS
-    //FOR REFLECTOION ERRORS FOR UPDATING FOR THE GENERIC METHOD updateAttributeById in userService
+     /**
+     * Handles IllegalArgumentException if the user inputes a wrong input format 
+     * Returns a 500 Internal Server Error response with a descriptive message.
+     *
+     * @param ex the IllegalArgumentException instance
+     * @return a ResponseEntity with error message and HTTP status
+     */
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgumentException (IllegalArgumentException  ex) {
+           ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.BAD_REQUEST.value(),  // 400 Conflict
+            ex.getMessage()
+        );
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
+    }
+
+      /**
+     * Handles IllegalAccessException thrown during reflection-based attribute updates.
+     * Returns a 500 Internal Server Error response with a descriptive message.
+     *
+     * @param ex the IllegalAccessException instance
+     * @return a ResponseEntity with error message and HTTP status
+     */
     @ExceptionHandler(IllegalAccessException.class)
     public ResponseEntity<String> handleIllegalAccessException(IllegalAccessException ex) {
-    return ResponseEntity
-            .status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body("Auf ein Feld oder eine Methode konnte nicht zugegriffen werden: " + ex.getMessage());
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("Could not access a field or method: " + ex.getMessage());
     }
 
-    //FOR REFLECTOION ERRORS FOR UPDATING FOR THE GENERIC METHOD updateAttributeById in userService
+ 
+    /**
+     * Handles NoSuchFieldException thrown during reflection-based attribute updates.
+     * Returns a 400 Bad Request response with a descriptive message.
+     *
+     * @param ex the NoSuchFieldException instance
+     * @return a ResponseEntity with error message and HTTP status
+     */
     @ExceptionHandler(NoSuchFieldException.class)
     public ResponseEntity<String> handleNoSuchFieldException(NoSuchFieldException ex) {
-    return ResponseEntity
-            .status(HttpStatus.BAD_REQUEST)
-            .body("Das angegebene Feld existiert nicht: " + ex.getMessage());
-    }
-
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<String> handleIllegalArgumentException(IllegalArgumentException ex) {
         return ResponseEntity
-        .status(HttpStatus.BAD_REQUEST)
-        .body("The givin inpute was invalid: " + ex.getMessage());
+                .status(HttpStatus.BAD_REQUEST)
+                .body("The specified field does not exist: " + ex.getMessage());
     }
 
 
-    //FOR DB ERORRS
+     /**
+     * Handles Repository Exceptions thrown during the repositorys
+     * Returns a 400 Bad Request response with a descriptive message.
+     *
+     * @param ex the RuntimeException instance
+     * @return a ResponseEntity with error message and HTTP status
+     */
     @ExceptionHandler({
     DataIntegrityViolationException.class,
     DataAccessResourceFailureException.class,
@@ -224,13 +244,13 @@ public class GlobalExceptionHandler {
     JpaObjectRetrievalFailureException.class,
     TransactionSystemException.class,
     OptimisticLockException.class
-})
-public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
-    LOGGER.error("Repository layer error: ", ex);
-    return ResponseEntity
-            .status(HttpStatus.INTERNAL_SERVER_ERROR)
-            .body("Intern DB Erorr");
-}
+    })
+    public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
+        LOGGER.error("Repository layer error: ", ex);
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body("Intern DB Erorr");
+    }
 
     /**
      * Handels a AuthenticationException that can be caused if the login fail
@@ -278,15 +298,34 @@ public ResponseEntity<String> handleRepositoryExceptions(RuntimeException ex) {
         return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
     }
 
+    /**
+     * Handles NumberFormatException.
+     * @param ex The Exception instance.
+     * @return A ResponseEntity containing the error details and HTTP status.
+     */
     @ExceptionHandler(NumberFormatException.class)
-    public ResponseEntity<String> handleNumberFormatException(NumberFormatException ex) {
-        return ResponseEntity.badRequest().body("Invalid format for path variable: " + ex.getMessage());
+    public ResponseEntity<ErrorResponse> handleNumberFormatException(NumberFormatException ex) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.BAD_REQUEST.value(),
+            "Invalid format for path variable: " + ex.getMessage()
+        );
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
-    
-    // Optional: allgemeiner Fehler-Handler
+
+    /**
+     * Handles MethodArgumentTypeMismatchException.
+     * @param ex The Exception instance.
+     * @return A ResponseEntity containing the error details and HTTP status.
+     */
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
-    public ResponseEntity<String> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
-        return ResponseEntity.badRequest().body("Invalid input: " + ex.getMessage());
+    public ResponseEntity<ErrorResponse> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        ErrorResponse error = new ErrorResponse(
+            LocalDateTime.now(),
+            HttpStatus.BAD_REQUEST.value(),
+            "Invalid input: " + ex.getMessage()
+        );
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST);
     }
 
     /**

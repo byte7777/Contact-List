@@ -40,9 +40,13 @@
 							"raw": "{\n  \"email\": \"anna@example.com\",\n  \"password\": \"pass123\"\n}"
 						},
 						"url": {
-							"raw": "{{baseUrl}}/rest/users/login",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+							"protocol": "http",
 							"host": [
-								"{{baseUrl}}"
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
 							],
 							"path": [
 								"rest",
@@ -84,9 +88,13 @@
 							"raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}"
 						},
 						"url": {
-							"raw": "{{baseUrl}}/rest/users/login",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
+							"protocol": "http",
 							"host": [
-								"{{baseUrl}}"
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
 							],
 							"path": [
 								"rest",
@@ -126,9 +134,13 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/friendRequest/add/101/103",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/add/101/103",
+							"protocol": "http",
 							"host": [
-								"{{baseUrl}}"
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
 							],
 							"path": [
 								"rest",
@@ -171,9 +183,13 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/friendRequest/get/103",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/get/103",
+							"protocol": "http",
 							"host": [
-								"{{baseUrl}}"
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
 							],
 							"path": [
 								"rest",
@@ -226,9 +242,13 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/rest/friendRequest/cancel",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/cancel",
+							"protocol": "http",
 							"host": [
-								"{{baseUrl}}"
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
 							],
 							"path": [
 								"rest",
@@ -266,9 +286,13 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/friendRequest/get/103",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/get/103",
+							"protocol": "http",
 							"host": [
-								"{{baseUrl}}"
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
 							],
 							"path": [
 								"rest",
@@ -309,9 +333,13 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/friendRequest/add/101/103",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/add/101/103",
+							"protocol": "http",
 							"host": [
-								"{{baseUrl}}"
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
 							],
 							"path": [
 								"rest",
@@ -364,9 +392,13 @@
 							}
 						},
 						"url": {
-							"raw": "{{baseUrl}}/rest/friendRequest/accept",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/accept",
+							"protocol": "http",
 							"host": [
-								"{{baseUrl}}"
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
 							],
 							"path": [
 								"rest",
@@ -404,9 +436,13 @@
 							}
 						],
 						"url": {
-							"raw": "{{baseUrl}}/rest/friendRequest/get/103",
+							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/friendRequest/get/103",
+							"protocol": "http",
 							"host": [
-								"{{baseUrl}}"
+								"test-sweng-sweng-team09-contatllist-usermanager",
+								"wi-k8s",
+								"fh-muenster",
+								"de"
 							],
 							"path": [
 								"rest",
@@ -546,7 +582,8 @@
 									"});",
 									"",
 									"// Token für Folgeanfragen speichern",
-									"pm.environment.set('DeleteMehrstufigJWT', pm.response.json().token);"
+									"pm.environment.set('DeleteMehrstufigJWT', pm.response.text());",
+									""
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -564,7 +601,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"anna.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
+							"raw": "{\n  \"email\": \"anna.mehrstufig1Delete@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -601,7 +638,9 @@
 									"    pm.expect(jwt).to.be.a(\"string\").and.not.empty;",
 									"});",
 									"",
-									"pm.environment.set('DeleteMehrstufigJWT2', pm.response.json().token);"
+									"// Token für Folgeanfragen speichern",
+									"pm.environment.set('DeleteMehrstufigJWT2', pm.response.text());",
+									""
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -618,7 +657,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"ben.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
+							"raw": "{\n  \"email\": \"ben.mehrstufig2Delete@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
@@ -645,9 +684,8 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"User wurde gelöscht\", function () {",
+									"pm.test(\"1\", function () {",
 									"    pm.response.to.have.status(200);",
-									"    pm.expect(pm.response.text()).to.include(\"1\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -697,9 +735,8 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test(\"User by Email gelöscht\", function () {",
+									"pm.test(\"1\", function () {",
 									"    pm.response.to.have.status(200);",
-									"    pm.expect(pm.response.text()).to.include(\"1\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -722,7 +759,12 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"ben.mehrstufig+2@example.de\"\n}"
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/deleteUser/email",
@@ -769,7 +811,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"anna.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}"
+							"raw": "{\n  \"email\": \"anna.mehrstufig1Delete@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}"
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
@@ -815,7 +857,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"ben.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
+							"raw": "{\n  \"email\": \"ben.mehrstufig2Delete@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",

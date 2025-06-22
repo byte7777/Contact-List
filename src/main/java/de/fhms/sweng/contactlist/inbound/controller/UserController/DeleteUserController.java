@@ -20,8 +20,6 @@ import de.fhms.sweng.contactlist.model.Services.UserServices.UserDeleteService;
 @RequestMapping("/rest/user")
 public class DeleteUserController {
 
-    //TODO ADD POSTMAN TEST FOR THIS APIs
-
     private static final Logger logger = LoggerFactory.getLogger(DeleteUserController.class);
 
     @Autowired

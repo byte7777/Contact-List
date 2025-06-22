@@ -31,7 +31,6 @@ import de.fhms.sweng.contactlist.outbound.UserRepository;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Disabled //TODO
 class FriendRequestControllerIntegrationTest {
 
     @Autowired
@@ -60,7 +59,7 @@ class FriendRequestControllerIntegrationTest {
     void setUp() throws Exception {
     friendRequestRepo.deleteAll();
     friendListRepository.deleteAll();
-    userRepository.deleteAll();
+     userRepository.deleteAll();
 
     // Sender registrieren
     RegisterDTO sender = new RegisterDTO();
@@ -110,6 +109,10 @@ class FriendRequestControllerIntegrationTest {
     // Benutzer aus DB holen (für IDs)
     senderUser = userRepository.findByEmail("alice@example.com");
     receiverUser = userRepository.findByEmail("bob@example.com");
+    System.out.println("Sender ID: " + senderUser.getId());
+    System.out.println("Receiver ID: " + receiverUser.getId());
+    System.out.println("JWT: " + userJwt);
+
 }
 
 
@@ -134,7 +137,6 @@ class FriendRequestControllerIntegrationTest {
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(friendRequestDTO)))
                 .andExpect(status().isOk());
-        // Ggf. im Repo prüfen, ob gelöscht etc.
     }
 
   @Test 

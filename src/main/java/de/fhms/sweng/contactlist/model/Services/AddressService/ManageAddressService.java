@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.Address;
-import de.fhms.sweng.contactlist.model.Exception.AlreadyExisitsException;
 import de.fhms.sweng.contactlist.model.Exception.NotFoundException;
 import de.fhms.sweng.contactlist.model.Exception.NotUpdatedExpetion;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;

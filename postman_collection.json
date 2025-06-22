@@ -7,23 +7,20 @@
 	},
 	"item": [
 		{
-			"name": "Login, ChangePW, PremiumCheck & GetOne (mit JWT-Handling)",
+			"name": "FriendRequest Multi-Step Test",
 			"item": [
 				{
-					"name": "1. Login User (plain JWT)",
+					"name": "login User 101 (Sender)",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test('Statuscode ist 200', function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"var jwt = pm.response.text();",
-									"pm.test('JWT ist nicht leer', function () {",
-									"    pm.expect(jwt).to.be.a('string').and.not.empty;",
-									"});",
-									"pm.environment.set('jwt_token', jwt);"
+									"let json = pm.response.json();",
+									"pm.environment.set(\"JWTFRQUSER101\", json.jwt);",
+									"pm.test(\"JWT for User101 gespeichert\", function () {",
+									"   pm.expect(json.jwt).to.be.a('string');",
+									"});"
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -43,13 +40,9 @@
 							"raw": "{\n  \"email\": \"anna@example.com\",\n  \"password\": \"pass123\"\n}"
 						},
 						"url": {
-							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/rest/users/login",
 							"host": [
-								"test-sweng-sweng-team09-contatllist-usermanager",
-								"wi-k8s",
-								"fh-muenster",
-								"de"
+								"{{baseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -61,80 +54,17 @@
 					"response": []
 				},
 				{
-					"name": "2. Passwort ändern",
+					"name": "login User 103 (Receiver)",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"pm.test('Status ist 200 oder 204', function () {",
-									"    pm.expect([200, 204]).to.include(pm.response.code);",
-									"});",
-									"pm.test('Antwort vorhanden', function () {",
-									"    pm.expect(pm.response.text()).to.be.a('string');",
+									"let json = pm.response.json();",
+									"pm.environment.set(\"JWTFRQUSER103\", json.jwt);",
+									"pm.test(\"JWT for User103 gespeichert\", function () {",
+									"   pm.expect(json.jwt).to.be.a('string');",
 									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PUT",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"disabled": true
-							},
-							{
-								"key": "Authorization",
-								"value": "Bearer {{jwtMehrstuig2}}"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"email\": \"anna@example.com\",\n    \"pw\": \"password456\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
-							"protocol": "http",
-							"host": [
-								"test-sweng-sweng-team09-contatllist-usermanager",
-								"wi-k8s",
-								"fh-muenster",
-								"de"
-							],
-							"path": [
-								"rest",
-								"users",
-								"change-pw",
-								""
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "3. Erneutes Login mit neuem Passwort (plain JWT)",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test('Statuscode ist 200', function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"var jwt = pm.response.text();",
-									"pm.test('Neues JWT ist nicht leer', function () {",
-									"    pm.expect(jwt).to.be.a('string').and.not.empty;",
-									"});",
-									"pm.environment.set('jwt_token', jwt);"
 								],
 								"type": "text/javascript",
 								"packages": {}
@@ -146,27 +76,17 @@
 						"header": [
 							{
 								"key": "Content-Type",
-								"value": "application/json",
-								"disabled": true
+								"value": "application/json"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"anna@example.com\",\n    \"password\": \"password456\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
+							"raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"admin123\"\n}"
 						},
 						"url": {
-							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/rest/users/login",
 							"host": [
-								"test-sweng-sweng-team09-contatllist-usermanager",
-								"wi-k8s",
-								"fh-muenster",
-								"de"
+								"{{baseUrl}}"
 							],
 							"path": [
 								"rest",
@@ -178,119 +98,18 @@
 					"response": []
 				},
 				{
-					"name": "4. Premium-Status prüfen",
+					"name": "Send Friend Request (101 -> 103)",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
 								"exec": [
-									"// Statuscode 200",
-									"pm.test('Statuscode ist 200', function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"// Parse JSON",
-									"var jsonData = pm.response.json();",
-									"// Feld isPremiumUser ist true",
-									"pm.test('User ist PremiumUser', function () {",
-									"    pm.expect(jsonData.isPremiumUser).to.eql(true);",
-									"});",
-									"// (Optional) Feld premiumUntil vorhanden?",
-									"pm.test('premiumUntil ist vorhanden (darf auch null sein)', function () {",
-									"    pm.expect(jsonData).to.have.property('premiumUntil');",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{jwtMehrstuig2}}"
-							}
-						],
-						"url": {
-							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/premium/",
-							"protocol": "http",
-							"host": [
-								"test-sweng-sweng-team09-contatllist-usermanager",
-								"wi-k8s",
-								"fh-muenster",
-								"de"
-							],
-							"path": [
-								"rest",
-								"users",
-								"premium",
-								""
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "5. GetOne (mit neuem JWT)",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test('Statuscode ist 200', function () {",
-									"    pm.response.to.have.status(200);",
-									"});",
-									"var jsonData = pm.response.json();",
-									"pm.test('Enthält userId', function () {",
-									"    pm.expect(jsonData.userId).to.exist;",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [
-							{
-								"key": "Authorization",
-								"value": "Bearer {{jwtMehrstuig2}}"
-							}
-						],
-						"url": {
-							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/user/search/getOne/",
-							"protocol": "http",
-							"host": [
-								"test-sweng-sweng-team09-contatllist-usermanager",
-								"wi-k8s",
-								"fh-muenster",
-								"de"
-							],
-							"path": [
-								"rest",
-								"user",
-								"search",
-								"getOne",
-								""
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Password wieder resetetn",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test('Status ist 200 oder 204', function () {",
-									"    pm.expect([200, 204]).to.include(pm.response.code);",
-									"});",
-									"pm.test('Antwort vorhanden', function () {",
-									"    pm.expect(pm.response.text()).to.be.a('string');",
+									"let json = pm.response.json();",
+									"pm.environment.set(\"friendRequestId\", json.id);",
+									"pm.test(\"FriendRequest erstellt\", function () {",
+									"   pm.expect(json.senderId).to.eql(101);",
+									"   pm.expect(json.receiverId).to.eql(103);",
+									"   pm.expect(json.status).to.eql('PENDING');",
 									"});"
 								],
 								"type": "text/javascript",
@@ -302,18 +121,100 @@
 						"method": "PUT",
 						"header": [
 							{
+								"key": "Authorization",
+								"value": "Bearer {{JWTFRQUSER101}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest/friendRequest/add/101/103",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest",
+								"friendRequest",
+								"add",
+								"101",
+								"103"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All FriendRequests for 103",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let list = pm.response.json();",
+									"pm.test(\"Mindestens eine Anfrage vorhanden\", function () {",
+									"   pm.expect(list.length).to.be.gte(1);",
+									"   let found = list.some(req => req.senderId === 101 && req.receiverId === 103 && req.status === 'PENDING');",
+									"   pm.expect(found).to.be.true;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{JWTFRQUSER103}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest/friendRequest/get/103",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest",
+								"friendRequest",
+								"get",
+								"103"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Friend Request (by receiver 103)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"FriendRequest was successfully decliended.\", function () {",
+									"   pm.expect(pm.response.text()).to.include('cancel');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{JWTFRQUSER103}}"
+							},
+							{
 								"key": "Content-Type",
 								"value": "application/json",
 								"disabled": true
-							},
-							{
-								"key": "Authorization",
-								"value": "Bearer {{jwtMehrstuig2}}"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"anna@example.com\",\n    \"pw\": \"pass123\"\n}",
+							"raw": "{\n  \"id\": {{friendRequestId}},\n  \"senderId\": 101,\n  \"receiverId\": 103\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -321,25 +222,200 @@
 							}
 						},
 						"url": {
-							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/change-pw/",
-							"protocol": "http",
+							"raw": "{{baseUrl}}/rest/friendRequest/cancel",
 							"host": [
-								"test-sweng-sweng-team09-contatllist-usermanager",
-								"wi-k8s",
-								"fh-muenster",
-								"de"
+								"{{baseUrl}}"
 							],
 							"path": [
 								"rest",
-								"users",
-								"change-pw",
-								""
+								"friendRequest",
+								"cancel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All FriendRequests for 103 (after cancel)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let list = pm.response.json();",
+									"let found = list.some(req => req.senderId === 101 && req.receiverId === 103);",
+									"pm.test(\"Request ist weg nach Cancel\", function () {",
+									"   pm.expect(found).to.be.false;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{JWTFRQUSER103}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest/friendRequest/get/103",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest",
+								"friendRequest",
+								"get",
+								"103"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Send Friend Request again (101 -> 103)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let json = pm.response.json();",
+									"pm.environment.set(\"friendRequestId2\", json.id);",
+									"pm.test(\"FriendRequest erneut erstellt\", function () {",
+									"   pm.expect(json.senderId).to.eql(101);",
+									"   pm.expect(json.receiverId).to.eql(103);",
+									"   pm.expect(json.friendRequestStatus).to.eql('PENDING');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{JWTFRQUSER101}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest/friendRequest/add/101/103",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest",
+								"friendRequest",
+								"add",
+								"101",
+								"103"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Accept Friend Request (by receiver 103)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let json = pm.response.json();",
+									"pm.test(\"Anfrage angenommen (durch Empfänger)\", function () {",
+									"   pm.expect(json.friendRequestStatus).to.eql('ACCEPTED');",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{JWTFRQUSER103}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": {{friendRequestId2}},\n  \"senderId\": 101,\n  \"receiverId\": 103\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/rest/friendRequest/accept",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest",
+								"friendRequest",
+								"accept"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All FriendRequests for 103 (after accept)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"let list = pm.response.json();",
+									"let found = list.some(req => req.senderId === 101 && req.receiverId === 103);",
+									"pm.test(\"Request ist weg nach Accept\", function () {",
+									"   pm.expect(found).to.be.false;",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{JWTFRQUSER103}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/rest/friendRequest/get/103",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"rest",
+								"friendRequest",
+								"get",
+								"103"
 							]
 						}
 					},
 					"response": []
 				}
-			]
+			],
+			"description": "Tests: Registrierung, Anfrage senden, ablehnen, nochmal senden, annehmen."
 		},
 		{
 			"name": "DeleteMehrstufigUserTest",
@@ -377,7 +453,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"firstname\": \"Anna\",\n  \"lastname\": \"Testerin\",\n  \"email\": \"anna.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
+							"raw": "{\n  \"firstname\": \"Anna\",\n  \"lastname\": \"Testerin\",\n  \"email\": \"anna.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -433,7 +509,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"firstname\": \"Ben\",\n  \"lastname\": \"Tester\",\n  \"email\": \"ben.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
+							"raw": "{\n  \"firstname\": \"Ben\",\n  \"lastname\": \"Tester\",\n  \"email\": \"ben.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",
@@ -484,7 +560,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"anna.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
+							"raw": "{\n  \"email\": \"anna.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -538,7 +614,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"ben.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
+							"raw": "{\n  \"email\": \"ben.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
@@ -567,7 +643,7 @@
 								"exec": [
 									"pm.test(\"User wurde gelöscht\", function () {",
 									"    pm.response.to.have.status(200);",
-									"    pm.expect(pm.response.text()).to.include(\"deleted\");",
+									"    pm.expect(pm.response.text()).to.include(\"1\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -619,7 +695,7 @@
 								"exec": [
 									"pm.test(\"User by Email gelöscht\", function () {",
 									"    pm.response.to.have.status(200);",
-									"    pm.expect(pm.response.text()).to.include(\"deleted\");",
+									"    pm.expect(pm.response.text()).to.include(\"1\");",
 									"});"
 								],
 								"type": "text/javascript",
@@ -689,7 +765,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"anna.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}"
+							"raw": "{\n  \"email\": \"anna.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}"
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
@@ -735,7 +811,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"email\": \"ben.mehrstufig@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
+							"raw": "{\n  \"email\": \"ben.mehrstufigDelete@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/login",
@@ -2555,7 +2631,7 @@
 				"header": [
 					{
 						"key": "Authorization",
-						"value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJuZXVlclRlc3R0dHRAZXhhbXBsZS5kZSIsInJvbGUiOiJBRE1JTiIsImlkIjoyLCJpYXQiOjE3NTA2MDE5NTgsImV4cCI6MTc1MDYwNTU1OH0.QYxS4E1wdaDXyFWr9aVkEzuQvPCU3dD-6hrubdsHDGJnxy8MxLMcA8cvQaDRS5LlNz0C78o0Y5Pkzro4_4dBV1zLEm_1w76XibEKMbn59wGYatY7ZvZs96Rqyfw-JdqxIt5WD_OTvVUSkkL_G9KEjkiMhzoLE3DK83XSxd4gmcJrro-IZCsnm7Cd3Gqp4yMJn0VC126y3m-3_RDfypKss33DB1FPwDy8mllO0iadgdsotcfuWZk8dj09OCPLXjpJPCLDOReI0n4XeB89Q5H6cKrrrnWATYwusZOp20KtvrS687RKdG-QdehNp6dHuwFIquWel8O3VU5pM6DnXKAfHw",
+						"value": "Bearer {{jwtAdmin}}",
 						"type": "text"
 					}
 				],

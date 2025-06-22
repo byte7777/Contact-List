@@ -16,7 +16,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
-
+import org.mockito.Mock;
 import org.springframework.amqp.AmqpException;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,7 +58,7 @@ class DeadLetterEventControllerIntegrationTest {
     @Autowired
     private DeadLetterService deadLetterService;
 
-    @MockBean
+    @Mock
     private RabbitTemplate rabbitTemplate; // <-- Mocked über Spring-Kontext
 
     private String jwt;

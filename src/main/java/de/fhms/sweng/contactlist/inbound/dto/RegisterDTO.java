@@ -16,11 +16,11 @@ import jakarta.validation.constraints.Size;
 public class RegisterDTO {
 
     @NotBlank
-    @Size(min = 2, max = 40)
+    //@Size(min = 2, max = 40)
     private String firstname;
 
     @NotBlank
-    @Size(min = 2, max = 40)
+    //@Size(min = 2, max = 40)
     private String lastname;
 
     @Pattern(
@@ -49,7 +49,7 @@ public class RegisterDTO {
     @Max(100)
     private int age;
 
-    @Size(max = 300)
+   // @Size(max = 300)
     private String notes; 
 
     private AddressDTO addressDTO;

@@ -493,7 +493,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"firstname\": \"Anna\",\n  \"lastname\": \"Testerin\",\n  \"email\": \"anna.mehrstufig7Delete@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
+							"raw": "{\n  \"firstname\": \"Anna\",\n  \"lastname\": \"Testerin\",\n  \"email\": \"anna.mehrstufig8Delete@example.de\",\n  \"password\": \"Secretpassw0rd1\"\n}",
 							"options": {
 								"raw": {
 									"language": "json"
@@ -703,7 +703,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"firstname\": \"Ben\",\n  \"lastname\": \"Tester\",\n  \"email\": \"ben.mehrstufig4Delete@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
+							"raw": "{\n  \"firstname\": \"Ben\",\n  \"lastname\": \"Tester\",\n  \"email\": \"ben.mehrstufig9Delete@example.de\",\n  \"password\": \"Secretpassw0rd2\"\n}"
 						},
 						"url": {
 							"raw": "http://test-sweng-sweng-team09-contatllist-usermanager.wi-k8s.fh-muenster.de/rest/users/register",

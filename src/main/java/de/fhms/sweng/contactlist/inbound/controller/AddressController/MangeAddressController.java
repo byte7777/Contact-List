@@ -69,7 +69,7 @@ public class MangeAddressController {
      * Retrieves the address for the authenticated user.
      *
      * @param Authorization the JWT authorization header
-     * @return the AddressDTO for the user
+     * @return the AddressDTO for the   user 
      */
     @PreAuthorize("((hasAuthority('ROLE_USER') and isAuthenticated()) or hasAuthority('ROLE_ADMIN'))")
     @GetMapping("/get/")

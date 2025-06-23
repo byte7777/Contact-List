@@ -14,8 +14,27 @@ import lombok.NoArgsConstructor;
 
 /**
  * Entity representing an event that has been placed in the dead letter queue.
+ * <p>
  * Stores information about failed events, including the event type, payload, failure time,
- * error message, and resolution status.
+ * error message, and resolution status. Used for tracking and managing events that could not
+ * be processed successfully, allowing for later inspection or reprocessing.
+ * </p>
+ *
+ * <p>
+ * Typical usage:
+ * <pre>
+ *     DeadLetterEvent event = new DeadLetterEvent();
+ *     event.setAggregateId(123);
+ *     event.setEventType(EventType.USER_CREATED);
+ *     event.setPayload("{...}");
+ *     event.setFailedAt(Instant.now());
+ *     event.setErrorMessage("Database unavailable");
+ *     event.setResolved(false);
+ * </pre>
+ * </p>
+ *
+ * @author michi
+ * @since 1.0
  */
 @Entity
 @Table(name = "dead_letter_event")
@@ -23,18 +42,42 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class DeadLetterEvent {
 
+    /**
+     * Unique identifier for the dead letter event.
+     */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
+    /**
+     * The ID of the aggregate (entity) associated with the event.
+     */
     private int aggregateId;
+
+    /**
+     * The type of the event that failed.
+     */
     private EventType eventType;
 
+    /**
+     * The payload of the failed event, typically as a JSON string.
+     */
     @Lob
     private String payload;
 
+    /**
+     * The timestamp when the event failed.
+     */
     private Instant failedAt;
+
+    /**
+     * The error message describing why the event failed.
+     */
     private String errorMessage;
+
+    /**
+     * Indicates whether the dead letter event has been resolved.
+     */
     private boolean resolved;
 
     /**

@@ -19,7 +19,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
 import de.fhms.sweng.contactlist.outbound.AddressRepository;

@@ -15,6 +15,7 @@ import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
 import de.fhms.sweng.contactlist.inbound.dto.FriendListDTO;
 import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
 import de.fhms.sweng.contactlist.model.Services.FriendListService.ManageFriendListService;
+import jakarta.persistence.DiscriminatorColumn;
 
 /**
  * REST controller for managing the user's friend list.

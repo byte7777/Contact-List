@@ -184,25 +184,6 @@ public class GetFriendListService {
         .setNotes(userEnitiy.getNotes()); 
 }
     /**
-     * Maps a UserDTO to a User entity 
-     *
-     * @param userEnitiy The User entity to map.
-     * @return The mapped UserDTO.
-     */
-  /*  private User createUser(UserDTO userDTO) {
-        return new User()
-        .setId(userDTO.getId())
-        .setFirstname(userDTO.getFirstname())
-        .setLastname(userDTO.getLastname())
-        .setAge(userDTO.getAge())
-        .setBirthday(userDTO.getBirthday())
-        .setNumber(userDTO.getNumber())
-        .setPassword(userDTO.getPassword()) 
-        .setEmail(userDTO.getEmail())
-        .setNotes(userDTO.getNotes()); 
-    } */
-
-    /**
      * Maps a list of User entities to a list of UserDTOs.
      *
      * @param user The list of User entities to map.

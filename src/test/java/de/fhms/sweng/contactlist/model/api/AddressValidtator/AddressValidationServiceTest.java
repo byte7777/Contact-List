@@ -15,8 +15,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
- import feign.Request;
-import feign.RetryableException;
 
 class AddressValidationServiceTest {
 

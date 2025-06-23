@@ -1,7 +1,6 @@
 package de.fhms.sweng.contactlist.inbound.controller.user;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -30,11 +29,8 @@ import java.util.Arrays;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import de.fhms.sweng.contactlist.inbound.Security.JwtValidator;
-import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.inbound.dto.LoginDTO;
 import de.fhms.sweng.contactlist.inbound.dto.RegisterDTO;
-import de.fhms.sweng.contactlist.inbound.dto.UserDTO;
-import de.fhms.sweng.contactlist.model.Role;
 import de.fhms.sweng.contactlist.outbound.UserRepository;
 import jakarta.transaction.Transactional;
 

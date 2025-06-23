@@ -65,7 +65,13 @@ public class UserDeleteService {
         eventPublisher.publish(id, EventType.USER_DELETED, payload);
     }
 
-
+    /**
+     * Deletes a User via the email. If the user is was not found in the db then it throws a new NotFoundExpetion. If the User Exisits it will be deleted.
+     *
+     * @param user that should be deleted
+     * @throws NotFoundException when the user is not found in the db
+     * @throws Exception for unecceptet db errors, so for general errors ex. DataAccessException, ConstraintViolationException, JpaSystemException, IllegalArgumentException ...
+     */ 
     public void deleteUserByEmail(String email) {
         LOGGER.trace("Started deleteUserByEmail for user email {}", email);
         if (email == null ) throw new IllegalArgumentException("email can not be empty");

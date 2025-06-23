@@ -14,18 +14,42 @@ import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.outbound.externAPI.address.ZippopotamusClient;
 import feign.RetryableException;
 
-@Service //NOCH IN DEN KLASSEN DIE DAS VERWENDEN ISVALID MITÜBERGEBEN VON ENTITY <-> DTO
+/**
+ * Service for validating addresses using the Zippopotamus external API.
+ * <p>
+ * This service checks if a given address (country, state, city, zip code) is valid
+ * by querying the Zippopotamus API. It uses retry logic for transient failures.
+ * </p>
+ *
+ * <p>
+ * If the zip code does not match any returned by the API for the given city/state/country,
+ * a warning is logged. If an exception occurs during validation, an error is logged and
+ * the method returns false.
+ * </p>
+ */
+@Service 
 public class AddressValidationService {
 
     private static final Logger logger = LoggerFactory.getLogger(AddressValidationService.class);
 
     private final ZippopotamusClient client;
 
+    /**
+     * Constructs the AddressValidationService with the required ZippopotamusClient.
+     * @param client the Feign client for Zippopotamus API
+     */
     @Autowired
     public AddressValidationService(ZippopotamusClient client) {
         this.client = client;
     }
 
+    /**
+     * Validates the given address by checking if the zip code matches the city/state/country
+     * using the Zippopotamus API. Retries up to 3 times on transient errors.
+     *
+     * @param address the address to validate
+     * @return true if the zip code matches the city/state/country, false otherwise
+     */
     @Retryable(include = RetryableException.class, maxAttempts = 3, backoff = @Backoff(delay = 200, maxDelay = 1000))
     public boolean isValid(AddressDTO address) {
         try {
@@ -53,4 +77,3 @@ public class AddressValidationService {
         }
     }
 }
-

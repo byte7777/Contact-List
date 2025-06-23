@@ -2,7 +2,6 @@ package de.fhms.sweng.contactlist.outbound.Event.DeadLetterQueue;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

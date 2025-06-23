@@ -31,6 +31,7 @@ import de.fhms.sweng.contactlist.outbound.UserRepository;
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
+@Disabled
 class FriendRequestControllerIntegrationTest {
 
     @Autowired

@@ -1,7 +1,6 @@
 package de.fhms.sweng.contactlist.inbound.controller.Event.DeadLetterQueue;
 
 import java.util.List;
-import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;

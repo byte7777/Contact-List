@@ -266,6 +266,13 @@ public class UserManageService {
         return user;
     }
 
+     /**
+     * Maps a entity. to a new UserDTO.
+     * 
+     *
+     * @param user The User to map.
+     * @return The mapped UserDTO.
+     */
     @Generated("jacoco-exclude")
     private UserDTO createUserDTO(User userEnitiy) {
     return new UserDTO()

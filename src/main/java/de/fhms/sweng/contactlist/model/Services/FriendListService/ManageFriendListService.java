@@ -25,6 +25,41 @@ import jakarta.transaction.Transactional;
  * including support for batch operations and mapping between User and UserDTO.
  * Handles bidirectional friendship and ensures consistency in the database.
  */
+/**
+ * Service class for managing the friend list of users.
+ * <p>
+ * Provides methods to add and remove friends from a user's friend list,
+ * ensuring bidirectional consistency and handling various edge cases such as
+ * duplicate entries and missing users.
+ * </p>
+ * <p>
+ * This service interacts with the {@link FriendListRepository} and {@link UserRepository}
+ * to persist changes and retrieve user and friend list data from the database.
+ * </p>
+ * <p>
+ * All operations are transactional and exceptions are thrown for invalid operations,
+ * such as adding a friend who is already present or removing a friend who does not exist.
+ * </p>
+ *
+ * <ul>
+ *   <li>{@link #addUserToFriendListFromId(int, UserDTO)}: Adds a new friend to a user's friend list.</li>
+ *   <li>{@link #deleteUserFromFriendListFromId(int, UserDTO)}: Removes a friend from a user's friend list.</li>
+ *   <li>Helper methods for mapping between entity and DTO representations.</li>
+ * </ul>
+ *
+ * <b>Exceptions:</b>
+ * <ul>
+ *   <li>{@link AlreadyInFriendListException} if a friend is already present or not present as required.</li>
+ *   <li>{@link NotFoundException} if a user or friend cannot be found in the database.</li>
+ *   <li>{@link IllegalArgumentException} if input parameters are invalid.</li>
+ * </ul>
+ *
+ * <b>Logging:</b>
+ * <ul>
+ *   <li>Logs trace and info messages for friend list operations.</li>
+ * </ul>
+ *
+ */
 @Service
 @Transactional
 public class ManageFriendListService {
@@ -119,11 +154,16 @@ public class ManageFriendListService {
         LOGGER.info("Successfully removed a friend with the ID {} from the friend list of user with ID {}", id, oldFriend.getId());
     }
 
-      
-    
-
-     //mapping from DTO TO USER for DB 
-     @Generated("jacoco-exclude")
+      /**
+     * Maps a {@link User} entity to a {@link UserDTO}.
+     * <p>
+     * Copies all relevant fields from the User entity to a new UserDTO instance.
+     * </p>
+     *
+     * @param userEnitiy the User entity to map
+     * @return a UserDTO with the mapped fields
+     */
+    @Generated("jacoco-exclude")
     public UserDTO createUserDTO(User userEnitiy) {
         return new UserDTO()
         .setId(userEnitiy.getId())
@@ -137,7 +177,16 @@ public class ManageFriendListService {
         .setNotes(userEnitiy.getNotes()); 
     }
 
-    //mapping from dto to user 
+    /**
+     * Maps a {@link UserDTO} to a {@link User} entity.
+     * <p>
+     * Copies all relevant fields from the UserDTO to a new User entity.
+     * If the UserDTO contains a FriendListDTO, it is also mapped.
+     * </p>
+     *
+     * @param userDTO the UserDTO to map
+     * @return a User entity with the mapped fields
+     */
     @Generated("jacoco-exclude")
     private User createUser(UserDTO userDTO) {
        User user = new User()
@@ -158,16 +207,33 @@ public class ManageFriendListService {
         return user;
     }
 
+    /**
+     * Maps a {@link FriendListDTO} to a {@link FriendList} entity.
+     * <p>
+     * Converts each UserDTO in the FriendListDTO to a User entity and adds them to the FriendList.
+     * </p>
+     *
+     * @param dto the FriendListDTO to map
+     * @return a FriendList entity with the mapped friends
+     */
     private FriendList mapToFriendList(FriendListDTO dto) {
-    FriendList list = new FriendList();
-    List<User> mappedFriends = dto.getFriends().stream()
-        .map(this::createUser) // falls du UserDTOs hast
-        .collect(Collectors.toList());
-    list.setFriendList(mappedFriends);
-    return list;
+        FriendList list = new FriendList();
+        List<User> mappedFriends = dto.getFriends().stream()
+            .map(this::createUser) // falls du UserDTOs hast
+            .collect(Collectors.toList());
+        list.setFriendList(mappedFriends);
+        return list;
     }
 
-
+    /**
+     * Maps a {@link FriendList} entity to a {@link FriendListDTO}.
+     * <p>
+     * Converts each User in the FriendList to a UserDTO and adds them to the FriendListDTO.
+     * </p>
+     *
+     * @param friendList the FriendList entity to map
+     * @return a FriendListDTO with the mapped friends
+     */
     private FriendListDTO createFriendListDTO(FriendList friendList) {
         List<User> usersFriendList = friendList.getFriendList();
         List<UserDTO> usersFriendListDtos = usersFriendList.stream()
@@ -175,11 +241,6 @@ public class ManageFriendListService {
             .collect(Collectors.toList());
         return new FriendListDTO()
         .setFriends(usersFriendListDtos); 
-    }
-
- 
-    
-    
-    
+    }  
 
 }

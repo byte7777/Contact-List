@@ -45,7 +45,6 @@ import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.A
  * </ul>
  * </p>
  *
- * @author [Your Name]
  * @version 1.0
  * @see AddressRepository
  * @see AddressValidationService
@@ -184,7 +183,8 @@ public class ManageAddressService {
             .setCity(address.getCity())
             .setState(address.getState())
             .setZipCode(address.getZipCode())
-            .setCountry(address.getCountry());
+            .setCountry(address.getCountry())
+            .setIsValid(address.getIsValid());
     }
 
     /**

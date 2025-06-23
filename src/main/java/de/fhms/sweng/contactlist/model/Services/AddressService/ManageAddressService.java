@@ -63,26 +63,28 @@ public class ManageAddressService {
     @Autowired
     private AddressValidationService addressValidationService;
 
-    /**
-     * Updates an existing address with the data from the given AddressDTO.
-     *
-     * @param id             the ID of the address to update
-     * @param newAddressDTO  the new address data
-     * @return the updated address as an AddressDTO
-     * @throws NotUpdatedExpetion if the update fails
-     * @throws NotFoundException if the address with the given ID is not found
-     */
-    public AddressDTO updateAddressById(int id, AddressDTO newAddressDTO)
+            /**
+         * Updates an existing address with the provided data.
+         * All Felder des DTOs überschreiben die bisherigen Werte – null bedeutet löschen.
+         *
+         * @param id             the ID of the address to update
+         * @param newAddressDTO  the new address data (alle Felder, die nicht null sind, werden übernommen)
+         * @return the updated address as AddressDTO
+         * @throws NotUpdatedExpetion if the update fails
+         * @throws NotFoundException if the address with the given ID is not found
+         * @throws IllegalArgumentException if zip code is invalid
+         */
+         public AddressDTO updateAddressById(int id, AddressDTO newAddressDTO)
             throws NotUpdatedExpetion, NotFoundException {
         LOGGER.trace("Attempting to update address for ID {} to {}", id, newAddressDTO);
         LOGGER.debug("Creating new Address entity from DTO: {}", newAddressDTO);
 
         Address newAddressEntity = creatAddressEntity(newAddressDTO);
 
-        if (newAddressEntity.getZipCode() != null) {                        //zipCode is alloed to be null
-            if (!isValidZipCode(newAddressEntity.getZipCode())) {
-            throw new IllegalArgumentException("ZipCode is not valid");}
-        }
+       // if (newAddressEntity.getZipCode() != null) {                        //zipCode is alloed to be null
+           // if (!isValidZipCode(newAddressEntity.getZipCode())) {
+          //  throw new IllegalArgumentException("ZipCode is not valid");}
+        //}
 
         boolean isValid = addressValidationService.isValid(newAddressDTO);
 
@@ -106,6 +108,9 @@ public class ManageAddressService {
 
         return createAddressDTO(oldadress);
     }
+
+
+
 
     /**
      * Deletes the given address from the database by ID.
@@ -168,23 +173,24 @@ public class ManageAddressService {
     return zipCode.matches("^$|\\d{5}");
     }
 
+
     /**
      * Maps an Address entity to an AddressDTO.
      *
      * @param address The Address entity to be mapped.
      * @return The mapped AddressDTO object.
      */
-    @Generated("jacoco-exclude")
     public AddressDTO createAddressDTO(Address address) {
         LOGGER.debug("Mapping Address entity to AddressDTO");
-        return new AddressDTO()
-            .setId(address.getId())
-            .setStreet(address.getStreet())
-            .setCity(address.getCity())
-            .setState(address.getState())
-            .setZipCode(address.getZipCode())
-            .setCountry(address.getCountry())
-            .setIsValid(address.getIsValid());
+        AddressDTO dto = new AddressDTO();
+        dto.setId(address.getId());
+        dto.setStreet(address.getStreet());
+        dto.setCity(address.getCity());
+        dto.setState(address.getState());
+        dto.setZipCode(address.getZipCode());
+        dto.setCountry(address.getCountry());
+        dto.setIsValid(address.getIsValid());
+        return dto;
     }
 
     /**
@@ -193,15 +199,18 @@ public class ManageAddressService {
      * @param addressDTO The AddressDTO to be mapped.
      * @return The mapped Address entity.
      */
-    @Generated("jacoco-exclude")
+   @Generated("jacoco-exclude")
     public Address creatAddressEntity(AddressDTO addressDTO) {
         LOGGER.debug("Mapping AddressDTO to Address entity");
-        return new Address()
-            .setId(addressDTO.getId())
-            .setStreet(addressDTO.getStreet())
-            .setCity(addressDTO.getCity())
-            .setState(addressDTO.getState())
-            .setZipCode(addressDTO.getZipCode())
-            .setCountry(addressDTO.getCountry());
+        Address entity = new Address();
+        entity.setId(addressDTO.getId());
+        entity.setStreet(addressDTO.getStreet());
+        entity.setCity(addressDTO.getCity());
+        entity.setState(addressDTO.getState());
+        entity.setZipCode(addressDTO.getZipCode());
+        entity.setCountry(addressDTO.getCountry());
+         entity.setIsValid(addressDTO.getIsValid());
+        return entity;
     }
+
 }

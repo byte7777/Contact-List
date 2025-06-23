@@ -19,17 +19,9 @@ import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.Z
     fallbackFactory = ZippopotamusClientFallbackFactory.class
 )
 public interface ZippopotamusClient {
-
-    /**
-     * Retrieves postal code information for the specified country, state, and city.
-     *
-     * @param country the country code (e.g., "de" for Germany)
-     * @param state   the state or region
-     * @param city    the city name
-     * @return a map containing postal code information and places
-     */
-    @GetMapping("/{country}/{state}/{city}")
-    Map<String, Object> getZipsForCity(@PathVariable("country") String country,
-                                       @PathVariable("state") String state,
-                                       @PathVariable("city") String city);
+    @GetMapping("/{country}/{zipCode}")
+    Map<String, Object> getZipsForPostcode(
+        @PathVariable("country") String country,
+        @PathVariable("zipCode") String zipCode
+    );
 }

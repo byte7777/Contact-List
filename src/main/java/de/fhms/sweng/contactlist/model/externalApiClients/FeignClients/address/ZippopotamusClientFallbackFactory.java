@@ -8,14 +8,12 @@ import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.stereotype.Component;
 
 import de.fhms.sweng.contactlist.outbound.externAPI.address.ZippopotamusClient;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
  * Fallback factory for the {@link ZippopotamusClient} Feign client.
- * Provides a fallback implementation for the address lookup client in case of errors or service unavailability.
- * Returns an empty list of places and a fallback message when the remote service cannot be reached.
+ * Provides a fallback implementation if the address API is unavailable.
  */
 @Component
 public class ZippopotamusClientFallbackFactory implements FallbackFactory<ZippopotamusClient> {
@@ -23,25 +21,22 @@ public class ZippopotamusClientFallbackFactory implements FallbackFactory<Zippop
     private static final Logger logger = LoggerFactory.getLogger(ZippopotamusClientFallbackFactory.class);
 
     /**
-     * Creates a fallback instance of {@link ZippopotamusClient} that returns default values
-     * and logs the cause of the fallback.
+     * Returns a fallback instance of {@link ZippopotamusClient} if the remote call fails.
      *
-     * @param cause the exception that triggered the fallback
+     * @param cause the exception that caused the fallback
      * @return a fallback implementation of ZippopotamusClient
      */
     @Override
     public ZippopotamusClient create(Throwable cause) {
-        return new ZippopotamusClient() {
-            @Override
-            public Map<String, Object> getZipsForCity(String country, String state, String city) {
-                logger.warn("Fallback aktiviert für getZipsForCity({}, {}, {}) – Fehler: {}", country, state, city, cause.toString());
-
-                Map<String, Object> fallback = new HashMap<>();
-                fallback.put("places", Collections.emptyList());
-                fallback.put("message", "Fallback aktiv: Rückwärtssuche nicht möglich");
-
-                return fallback;
-            }
+        return (country, zipCode) -> {
+            logger.warn(
+                "Fallback aktiviert für getZipsForPostcode({}, {}): {}",
+                country, zipCode, (cause != null ? cause.toString() : "unbekannt")
+            );
+            Map<String, Object> fallback = new HashMap<>();
+            fallback.put("places", Collections.emptyList());
+            fallback.put("message", "Fallback aktiv: Rückwärtssuche nicht möglich");
+            return fallback;
         };
     }
 }

@@ -2,8 +2,8 @@ package de.fhms.sweng.contactlist.model.api.AddressValidtator;
 
 import org.junit.jupiter.api.Test;
 
-import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.ZippopotamusClientFallbackFactory;
 import de.fhms.sweng.contactlist.outbound.externAPI.address.ZippopotamusClient;
+import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.ZippopotamusClientFallbackFactory;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -21,7 +21,7 @@ class ZippopotamusClientFallbackFactoryTest {
         ZippopotamusClient fallbackClient = factory.create(cause);
 
         // Act
-        Map<String, Object> result = fallbackClient.getZipsForCity("DE", "BW", "Stuttgart");
+        Map<String, Object> result = fallbackClient.getZipsForPostcode("DE", "70173");
 
         // Assert
         assertNotNull(result);
@@ -33,13 +33,11 @@ class ZippopotamusClientFallbackFactoryTest {
 
     @Test
     void testFallbackLogsWarning() {
-        // Da SLF4J nur nach außen loggt und nicht im Objekt prüfbar ist,
-        // können wir hier maximal "ohne Fehler" aufrufen.
+        // Logging kann nicht geprüft werden – aber es soll kein Fehler geworfen werden
         ZippopotamusClientFallbackFactory factory = new ZippopotamusClientFallbackFactory();
         ZippopotamusClient fallbackClient = factory.create(new Exception("Boom"));
 
-        // Wenn keine Exception geworfen wird, ist der Test bestanden.
-        assertDoesNotThrow(() -> fallbackClient.getZipsForCity("DE", "BW", "Musterstadt"));
+        // Sollte einfach durchlaufen
+        assertDoesNotThrow(() -> fallbackClient.getZipsForPostcode("DE", "99999"));
     }
 }
-

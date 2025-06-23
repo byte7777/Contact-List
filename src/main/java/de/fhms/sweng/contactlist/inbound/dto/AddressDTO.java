@@ -3,6 +3,7 @@ package de.fhms.sweng.contactlist.inbound.dto;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 /**
  * Data Transfer Object (DTO) representing an address.
@@ -29,26 +30,18 @@ public class AddressDTO {
 
     /**
      * The street name.
-     * Must be between 3 and 30 characters.
      */
-    @Min(3)
-    @Max(30)
     private String street;
 
     /**
      * The city name.
-     * Must be between 3 and 30 characters.
      */
-    @Min(3)
-    @Max(30)
     private String city;
 
     /**
      * The state or region.
      * Must be between 3 and 30 characters.
      */
-    @Min(3)
-    @Max(30)
     private String state;
 
     /**
@@ -60,9 +53,8 @@ public class AddressDTO {
 
     /**
      * The country code or name.
-     * (Note: @Max(2) is present, but typically used for numeric values. Consider revising if country is a string.)
+     * 
      */
-    @Max(2)
     private String country;
 
     /**
@@ -84,6 +76,22 @@ public class AddressDTO {
         this.state = state;
         this.zipCode = zipCode;
         this.country = country;
+    }
+
+    /**
+     * TO String methode 
+     */
+     @Override
+    public String toString() {
+        return "AddressDTO{" +
+            "id=" + id +
+            ", street='" + street + '\'' +
+            ", city='" + city + '\'' +
+            ", state='" + state + '\'' +
+            ", zipCode='" + zipCode + '\'' +
+            ", country='" + country + '\'' +
+            ", isValid=" + isValid +
+            '}';
     }
 
     /**

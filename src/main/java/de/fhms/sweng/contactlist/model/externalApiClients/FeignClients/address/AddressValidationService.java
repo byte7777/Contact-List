@@ -16,64 +16,55 @@ import feign.RetryableException;
 
 /**
  * Service for validating addresses using the Zippopotamus external API.
- * <p>
- * This service checks if a given address (country, state, city, zip code) is valid
- * by querying the Zippopotamus API. It uses retry logic for transient failures.
- * </p>
- *
- * <p>
- * If the zip code does not match any returned by the API for the given city/state/country,
- * a warning is logged. If an exception occurs during validation, an error is logged and
- * the method returns false.
- * </p>
+ * Uses the two-parameter endpoint country/zipCode.
  */
-@Service 
+@Service
 public class AddressValidationService {
 
     private static final Logger logger = LoggerFactory.getLogger(AddressValidationService.class);
 
     private final ZippopotamusClient client;
 
-    /**
-     * Constructs the AddressValidationService with the required ZippopotamusClient.
-     * @param client the Feign client for Zippopotamus API
-     */
     @Autowired
     public AddressValidationService(ZippopotamusClient client) {
         this.client = client;
     }
 
     /**
-     * Validates the given address by checking if the zip code matches the city/state/country
-     * using the Zippopotamus API. Retries up to 3 times on transient errors.
-     *
-     * @param address the address to validate
-     * @return true if the zip code matches the city/state/country, false otherwise
+     * Validates the address by checking if the city in the API result matches the provided city.
+     * @param address The address to validate.
+     * @return true if city matches, false otherwise.
      */
     @Retryable(include = RetryableException.class, maxAttempts = 3, backoff = @Backoff(delay = 200, maxDelay = 1000))
     public boolean isValid(AddressDTO address) {
         try {
-            Map<String, Object> cityResponse = client.getZipsForCity(
-                address.getCountry(),
-                address.getState(),
-                address.getCity()
+            Map<String, Object> zipResponse = client.getZipsForPostcode(
+                    address.getCountry(),
+                    address.getZipCode()
             );
 
-            List<Map<String, String>> zipPlaces = (List<Map<String, String>>) cityResponse.get("places");
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> places = (List<Map<String, Object>>) zipResponse.get("places");
 
-            boolean zipMatch = zipPlaces.stream().anyMatch(p ->
-                address.getZipCode().equals(p.get("post code"))
-            );
-
-            if (!zipMatch) {
-                logger.warn("PLZ {} wurde nicht für Stadt {} in {} gefunden", address.getZipCode(), address.getCity(), address.getState());
+            if (places == null || places.isEmpty()) {
+                logger.warn("Keine Orte für {} {} gefunden", address.getCountry(), address.getZipCode());
+                return false;
             }
 
-            return zipMatch;
+            boolean cityMatch = places.stream().anyMatch(p -> {
+                Object cityObj = p.get("place name");
+                return cityObj != null && address.getCity() != null
+                        && address.getCity().equalsIgnoreCase(cityObj.toString());
+            });
 
+            if (!cityMatch) {
+                logger.warn("Stadt {} wurde nicht für PLZ {} gefunden", address.getCity(), address.getZipCode());
+            }
+
+            return cityMatch;
         } catch (Exception e) {
             logger.error("Fehler bei der Zippopotamus-Validierung (Adresse wird trotzdem akzeptiert): {}", e.getMessage());
-            return false; // oder true, wenn du lieber immer positiv validieren willst
+            return false;
         }
     }
 }

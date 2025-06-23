@@ -42,6 +42,10 @@ public class MangeAddressController {
     @PutMapping("/change/entireAddress")
     public AddressDTO changeAddress(@RequestBody AddressDTO addressDTO, @RequestHeader String Authorization) {
         logger.trace("Received request to change address for user.");
+        logger.info("Empfangenes AddressDTO: {}", addressDTO);
+        logger.debug("Felder: street={}, city={}, state={}, zipCode={}, country={}", 
+        addressDTO.getStreet(), addressDTO.getCity(),addressDTO.getState(),addressDTO.getZipCode(),addressDTO.getCountry());
+        
         int id = jwtValidator.getUserId(Authorization.substring(7));
         AddressDTO updated = mangeAddressService.updateAddressById(id, addressDTO);
         logger.trace("Address updated for user id {}: {}", id, updated);

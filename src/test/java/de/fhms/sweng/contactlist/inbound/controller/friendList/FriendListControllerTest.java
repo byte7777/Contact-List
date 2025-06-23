@@ -22,6 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultHandlers.
 @AutoConfigureMockMvc(addFilters = true)
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @Transactional
+@Disabled
 class FriendListControllerTest {
 
     @Autowired

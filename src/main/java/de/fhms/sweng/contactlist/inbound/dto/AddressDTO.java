@@ -43,6 +43,8 @@ public class AddressDTO {
     @Max(2)
     private String country;
 
+    private Boolean isValid;
+
    // private boolean isValid;
 
     public AddressDTO(String street, String city, String state, String zipCode, String country) {

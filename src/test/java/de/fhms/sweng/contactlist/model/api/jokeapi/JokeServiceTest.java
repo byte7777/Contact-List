@@ -14,7 +14,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.JokeService;
-import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.WitzApiClient;
+import de.fhms.sweng.contactlist.outbound.externAPI.Joke.WitzApiClient;
 import feign.RetryableException;
 
 @ExtendWith(MockitoExtension.class)
@@ -36,7 +36,7 @@ class JokeServiceTest {
         // Arrange
         JokeDTO mockJoke = new JokeDTO();
         mockJoke.setText("Warum können Geister so schlecht lügen? Weil man durch sie hindurchsieht!");
-        when(witzApiClient.getRandomJoke()).thenReturn(mockJoke);
+        when(witzApiClient.getRandomJoke()).thenReturn(new JokeDTO[] { mockJoke });
 
         // Act
         String result = jokeService.getRandomJoke();

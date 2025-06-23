@@ -12,6 +12,25 @@ import jakarta.persistence.OneToOne;
  * Contains fields for street, city, state, zip code, and country.
  * Used for mapping address information to users in the database.
  */
+/**
+ * Represents a physical address associated with a user.
+ * <p>
+ * This entity contains information such as street, city, state, zip code, country,
+ * and a validity flag. It is mapped to a database table and is associated with a
+ * {@link User} entity in a one-to-one relationship.
+ * </p>
+ *
+ * <p>
+ * Example usage:
+ * <pre>
+ *     Address address = new Address("Main St", "Springfield", "IL", "62704", "USA")
+ *         .setIsValid(true);
+ * </pre>
+ * </p>
+ *
+ * @author (your name)
+ * @since 1.0
+ */
 @Entity
 public class Address {
 
@@ -26,6 +45,22 @@ public class Address {
     private String state;
     private String zipCode;
     private String country;
+    private Boolean isValid;
+
+    /**
+     * get for isValid 
+     */
+    public Boolean getIsValid() {
+        return isValid;
+    }
+
+    /**
+     * setter for isValid
+     */
+    public Address setIsValid(Boolean isValid) {
+        this.isValid = isValid;
+        return this;
+    }
 
     /**
      * Constructs an Address with all fields.

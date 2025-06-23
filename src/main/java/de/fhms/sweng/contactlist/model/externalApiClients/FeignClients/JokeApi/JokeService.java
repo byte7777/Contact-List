@@ -7,6 +7,7 @@ import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 
 import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
+import de.fhms.sweng.contactlist.outbound.externAPI.Joke.WitzApiClient;
 import feign.RetryableException;
 
 /**
@@ -40,14 +41,14 @@ public class JokeService {
     backoff = @Backoff(delay = 100, maxDelay = 500))
     public String getRandomJoke() {
         logger.info("Attempting to fetch a random joke from the external API.");
-        JokeDTO joke = null;
+        JokeDTO[] joke = null;
         try {
             joke = witzApiClient.getRandomJoke();
         } catch (RetryableException e) {
             logger.error("Failed to fetch a joke from the API: {}", e.getMessage());
             throw e;
         }
-        String result = joke != null ? joke.getText() : "Kein Witz gefunden!";
+        String result = (joke != null && joke.length > 0 && joke[0] != null) ? joke[0].getText() : "Kein Witz gefunden!";
         logger.info("Fetched joke: {}", result);
         return result;
     }

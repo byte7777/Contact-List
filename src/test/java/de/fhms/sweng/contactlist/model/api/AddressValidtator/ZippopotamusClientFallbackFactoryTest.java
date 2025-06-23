@@ -2,8 +2,8 @@ package de.fhms.sweng.contactlist.model.api.AddressValidtator;
 
 import org.junit.jupiter.api.Test;
 
-import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.ZippopotamusClient;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.ZippopotamusClientFallbackFactory;
+import de.fhms.sweng.contactlist.outbound.externAPI.address.ZippopotamusClient;
 
 import static org.junit.jupiter.api.Assertions.*;
 

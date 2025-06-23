@@ -7,6 +7,7 @@ import org.springframework.cloud.openfeign.FallbackFactory;
 
 import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
 import de.fhms.sweng.contactlist.model.Exception.ExternalApiRuntimeException;
+import de.fhms.sweng.contactlist.outbound.externAPI.Joke.WitzApiClient;
 import feign.FeignException;
 import feign.RetryableException;
 
@@ -31,7 +32,7 @@ public class WitzApiClientFallbackFactory implements FallbackFactory<WitzApiClie
 
         return new WitzApiClient() {
             @Override
-            public JokeDTO getRandomJoke() {
+            public JokeDTO[] getRandomJoke() {
                 if (
                     cause instanceof RetryableException ||                             // e.g., Network errors, Timeouts
                     (cause instanceof FeignException.ServiceUnavailable) ||           // 503 - Service not available
@@ -45,10 +46,10 @@ public class WitzApiClientFallbackFactory implements FallbackFactory<WitzApiClie
                 }
 
                 logger.info("Returning fallback joke due to non-critical error.");
-                JokeDTO fallback = new JokeDTO();
-                fallback.setText("Fallback-Witz: Warum können Java-Entwickler keine Witze erzählen? Weil sie keinen Sinn für Syntax haben.");
-                logger.info("Fallback joke: {}", fallback.getText());
-                return fallback;
+                JokeDTO fallbackJoke = new JokeDTO();
+                fallbackJoke.setText("Fallback-Witz: Warum können Java-Entwickler keine Witze erzählen? Weil sie keinen Sinn für Syntax haben.");
+                logger.info("Fallback joke: {}", fallbackJoke.getText());
+                return new JokeDTO[] { fallbackJoke };
             }
         };
     }

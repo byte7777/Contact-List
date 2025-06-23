@@ -9,7 +9,7 @@ import java.util.Map;
 
 import de.fhms.sweng.contactlist.inbound.dto.AddressDTO;
 import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.AddressValidationService;
-import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.address.ZippopotamusClient;
+import de.fhms.sweng.contactlist.outbound.externAPI.address.ZippopotamusClient;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

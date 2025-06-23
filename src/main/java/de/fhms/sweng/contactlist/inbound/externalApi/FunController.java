@@ -14,7 +14,7 @@ import de.fhms.sweng.contactlist.model.externalApiClients.FeignClients.JokeApi.J
  * Provides an endpoint to fetch random jokes.
  */
 @RestController
-@RequestMapping("rest/fun")
+@RequestMapping("/rest/fun")
 public class FunController {
 
     private static final Logger logger = LoggerFactory.getLogger(FunController.class);

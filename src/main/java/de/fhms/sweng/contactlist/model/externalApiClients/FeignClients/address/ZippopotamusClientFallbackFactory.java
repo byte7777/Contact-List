@@ -7,6 +7,8 @@ import java.util.Map;
 import org.springframework.cloud.openfeign.FallbackFactory;
 import org.springframework.stereotype.Component;
 
+import de.fhms.sweng.contactlist.outbound.externAPI.address.ZippopotamusClient;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

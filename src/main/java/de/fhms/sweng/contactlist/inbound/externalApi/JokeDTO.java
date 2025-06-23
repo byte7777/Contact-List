@@ -6,7 +6,7 @@ package de.fhms.sweng.contactlist.inbound.externalApi;
  */
 public class JokeDTO {
 
-    private String text;
+    private String joke;
     private String language;
 
     public JokeDTO() {}
@@ -17,7 +17,7 @@ public class JokeDTO {
      * @return the joke text
      */
     public String getText() {
-        return text;
+        return joke;
     }
 
     /**
@@ -26,7 +26,7 @@ public class JokeDTO {
      * @param text the joke text to set
      */
     public void setText(String text) {
-        this.text = text;
+        this.joke = text;
     }
 
     /**

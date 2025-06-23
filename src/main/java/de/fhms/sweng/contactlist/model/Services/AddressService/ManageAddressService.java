@@ -61,6 +61,9 @@ public class ManageAddressService {
     @Autowired
     private AddressRepository addressRepository;
 
+    @Autowired
+    private AddressValidationService addressValidationService;
+
     /**
      * Updates an existing address with the data from the given AddressDTO.
      *
@@ -72,19 +75,17 @@ public class ManageAddressService {
      */
     public AddressDTO updateAddressById(int id, AddressDTO newAddressDTO)
             throws NotUpdatedExpetion, NotFoundException {
-
         LOGGER.trace("Attempting to update address for ID {} to {}", id, newAddressDTO);
         LOGGER.debug("Creating new Address entity from DTO: {}", newAddressDTO);
 
         Address newAddressEntity = creatAddressEntity(newAddressDTO);
 
-        if (!isValidZipCode(newAddressEntity.getZipCode())) {
-            throw new IllegalArgumentException("ZipCode is not valid");
+        if (newAddressEntity.getZipCode() != null) {                        //zipCode is alloed to be null
+            if (!isValidZipCode(newAddressEntity.getZipCode())) {
+            throw new IllegalArgumentException("ZipCode is not valid");}
         }
 
-        //boolean isValid = addressValidationService.isValid(newAddressDTO);
-       ////     throw new IllegalArgumentException("Address does not match ZIP code, state, city and country.");
-      //  }
+        boolean isValid = addressValidationService.isValid(newAddressDTO);
 
         LOGGER.info("Attempting to search Address with ID {} inside the db", id);
         Address oldadress = addressRepository.findById(id)
@@ -98,6 +99,8 @@ public class ManageAddressService {
                 .setState(newAddressEntity.getState())
                 .setStreet(newAddressEntity.getStreet())
                 .setZipCode(newAddressEntity.getZipCode());
+
+        oldadress.setIsValid(isValid);
 
         LOGGER.debug("Saving updated address: {}", oldadress);
         addressRepository.save(oldadress);

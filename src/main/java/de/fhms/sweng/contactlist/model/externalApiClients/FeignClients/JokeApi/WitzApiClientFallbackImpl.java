@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory;
 
 
 import de.fhms.sweng.contactlist.inbound.externalApi.JokeDTO;
+import de.fhms.sweng.contactlist.outbound.externAPI.Joke.WitzApiClient;
 
 /**
  * Fallback implementation for the {@link WitzApiClient}.
@@ -33,11 +34,12 @@ public class WitzApiClientFallbackImpl implements WitzApiClient {
      * @return a {@link JokeDTO} containing a default joke
      */
     @Override
-    public JokeDTO getRandomJoke() {
+    public JokeDTO[] getRandomJoke() {
         logger.warn("Fallback triggered for getRandomJoke due to: {}", cause != null ? cause.getMessage() : "Unknown error");
-        JokeDTO fallbackJoke = new JokeDTO();
-        fallbackJoke.setText("Chuck Norris kann eine NullPointerException dereferenzieren.");
-        logger.info("Returning fallback joke: {}", fallbackJoke.getText());
+        JokeDTO joke = new JokeDTO();
+        joke.setText("Chuck Norris kann eine NullPointerException dereferenzieren.");
+        JokeDTO[] fallbackJoke = new JokeDTO[] { joke };
+        logger.info("Returning fallback joke: {}", joke.getText());
         return fallbackJoke;
     }
 }

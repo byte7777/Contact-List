@@ -34,7 +34,7 @@ public class MangeAddressController {
     /**
      * Updates the entire address for the authenticated user.
      *
-     * @param addressDTO     the new address data
+     * @param addressDTO  the new address data
      * @param Authorization  the JWT authorization header
      * @return the updated AddressDTO
      */
